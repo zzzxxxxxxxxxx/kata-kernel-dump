@@ -44,6 +44,22 @@ b8 01 00 00 80        mov    eax,0x80000001
 0f 22 c0              mov    cr0,rax       ; PG
 ```
 
+## 复现
+
+```sh
+cd poc
+make e61                                   # 编译带扩展的版本
+make dump N=16                             # 打印 _text 前 128 字节
+make dump-bin N=512                        # 生成 text.bin + text.asm
+make dump BASE=0xffffffff81000000 N=4      # 自定义地址与长度
+```
+
+`e61` 支持三个环境变量入口：
+
+- `PROBE_ADDR=0x...`：读单个 8 字节
+- `SCAN_BASE=0x... SCAN_N=n`：区间扫描，只打印落在内核地址范围内的值
+- `DUMP_BASE=0x... DUMP_N=n`：连续 dump，逐 8 字节原样输出
+
 ## 文件
 
 - `text_ffffffff81000000_4k.bin`：原始字节（4096 字节）
