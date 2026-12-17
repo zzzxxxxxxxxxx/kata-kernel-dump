@@ -1,0 +1,4 @@
+NSTREAM=1
+KBASE=0xffffffff81000000
+SECTIONS=text
+OUTDIR=/host/out_text1

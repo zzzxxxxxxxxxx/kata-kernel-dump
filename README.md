@@ -69,6 +69,30 @@ make dump BASE=0xffffffff81000000 N=4      # 自定义地址与长度
 
 每 8 字节读取 = 删 250 + 建 250 条 netlink 消息 ≈ 100 ms。4 KB 耗时约 50 秒；全量 18 MB 推算约 60 小时，故只做定向 dump。
 
+## 优化版 dump：`poc/kdump`
+
+`poc/kdump.c` 使用 128 字节 `msg_msg` 回收 `struct nft_chain`，把 `chain->name` 指向任意地址，再用 `GETRULE` 字符串返回连续读取；默认单流（`NSTREAM=1`）保证 SLUB 槽位稳定复用。
+
+支持自动发现并 dump：内核 `text/rodata/data/bss`（含 `__static_call_text` trampoline 合成、长无 NUL 区域跳过）以及所有已加载模块的 core 内存类型（`text/data/rodata/ro_after_init`）。不依赖 `CONFIG_KALLSYMS_ALL`：通过 `__ksymtab` 扫描 `iomem_resource` 树获取内核段边界；模块在 `/sys/module/*/sections` 无权限时通过 `m_start` 代码定位 `modules` 链表替代。
+
+本地 QEMU KVM 主线 6.6.95 验证：内核全段 + `testmod.ko` 共约 40 MB，~37.5 秒（约 1.1 MB/s），`manifest.txt` 记录每个段的地址、长度、缺失字节数。
+
+```sh
+# 编译静态二进制
+gcc -O2 -static -w -o poc/kdump poc/kdump.c
+
+# 本地 QEMU 测试（需要已构建 build/linux-6.6.95/arch/x86/boot/bzImage）
+cd qemu
+EXE=../poc/kdump KO=../testmod/testmod.ko ./run.sh env_kdump_all_mod_fb.txt 120
+
+# 在目标 sandbox 中运行（输出到自己有权限的目录）
+NSTREAM=1 SECTIONS=all OUTDIR=/tmp/kdout ./kdump
+```
+
+Marker 自动选择：`/proc/version` 含 `bck.4` / `-amd64` / `Debian` 时使用 `poc/markers_target.h`（从本仓库目标 `.text` 前 4 KB dump 生成），否则使用本地 mainline 的 `poc/markers.h`；可用 `MARKERS=target|local` 强制指定。未指定 `KBASE` 时自动取 kallsyms 中的 `_text`。
+
+输出目录包含每个段的 `.bin` 以及 `manifest.txt`（格式：`name addr len missing=N file=name.bin`）。
+
 ## 参考
 
 - CVE-2026-23111 公开 PoC：`Knz-source/CVE-2026-23111-POC-noddlenpottato`

@@ -1,0 +1,4 @@
+NSTREAM=8
+RANGES=0xffffffff81000000:256
+OUTFILE=/host/test.bin
+OUTHEX=0
