@@ -1,0 +1,5 @@
+NSTREAM=1
+KBASE=0xffffffff81000000
+SECTIONS=modules
+OUTDIR=/host/out_mod_fb
+MOD_SYSFS=0
