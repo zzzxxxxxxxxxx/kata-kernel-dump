@@ -1,4 +1,0 @@
-NSTREAM=1
-KBASE=0xffffffff81000000
-SECTIONS=modules
-OUTDIR=/host/out_mod
