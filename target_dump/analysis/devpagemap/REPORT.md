@@ -20,8 +20,8 @@
 - 地址换算：`runtime VA = 0xffff87ff81000000 + file_offset`；`link VA = runtime VA - 0x780000000000`。dump 中指针已按运行时地址重定位。
 - 输入重复 dump 核对：原始两次 dump 的 sha256 相同（`6cbdf830fccff299bcb1773d9e55c79e353373e905caeabf014f98bdb3f4dedd`），不是新的独立样本；修复后 `target_dump/direct.bin` sha256 为 `542a22375f70b02e7fcb2fad0a5d48e63e86bb45dcdc1120a7fc97727089af14`。
 - 损坏模型（由 lead 与本组核对）：与干净 BTF 比对同一长度文件有 28465 字节差异（约 0.495%），全部为同偏移字节替换而非缺失/插入；典型为 `0x00` 零化、NOP 或 RIP-relative 指令前缀/操作数被零化，以及少数字节等于两字节前的值。因此修复策略为**原位单字节替换**，绝不删除或移动字节。
-- 方法：干净 BTF 解析类型与函数名 → 用已知本地 6.6.95 源码/BTF 结构定位函数与字符串 → 以运行时基址反汇编、引用扫描、`xa`/`dev_pagemap` 结构偏移分析 → 逐处验证字节后修补 `patches.json` → `build_work.py` 构建工作副本与 `build_synth_elf.py` 生成合成 ELF → `rizin 0.9.1 + rz-ghidra 0.9.0-1.1` 反编译。
-- 合成 ELF `lazy_synth.elf` 以运行时基址 `0xffff87ff81000000` 为基址，`.text` `[0,0x1000000)`、`.data` `[0x1000000,0x3400000)`，并注入目标函数/助手函数符号；原始产物在 `_work/`，最终副本在分析目录根。
+- 方法：干净 BTF 解析类型与函数名 → 用已知本地 6.6.95 源码/BTF 结构定位函数与字符串 → 以运行时基址反汇编、引用扫描、`xa`/`dev_pagemap` 结构偏移分析 → 逐处验证字节后修补 `artifacts/patches.json` → 构建工作副本与合成 ELF → `rizin 0.9.1 + rz-ghidra 0.9.0-1.1` 反编译。
+- 反编译用合成 ELF 以运行时基址 `0xffff87ff81000000` 为基址，`.text` `[0,0x1000000)`、`.data` `[0x1000000,0x3400000)`，并注入目标函数/助手函数符号；大型合成 ELF、工作副本与构建脚本已在仓库清理时移除，当前保留 `decompiled/` 反编译输出与 `artifacts/patches.*`。
 
 ## 2. 组件定位与用途
 
@@ -280,7 +280,7 @@
    - `page = vmemmap_base + pfn*0x40`；读 `page->flags`，计算 `zone = NODE_DATA(page_to_nid(page))->node_zones[page_zone_id(page)]`；`remove_pfn_range_from_zone(zone,pfn,0x200)`（`0xffff87ff81d08ff0`）；`vendor_81335b40(pfn)`；`mem_hotplug_done()`；`kfree(erased)`；`active_subsections--`；继续下一项。
 5. 全部 section 回收后：`mem_hotplug_begin()`；`kernel_physical_mapping_remove(range.start, range.end+1-range.start)`（`0xffff87ff810726b0`）；`mem_hotplug_done()`；
 6. `untrack_pfn(NULL, start_pfn, size, true)`（`0xffff87ff8107cd20`）；`pgmap_array_delete(&pgmap->range)`（内部含 `synchronize_rcu`）；`percpu_ref_exit(&pgmap->ref)`；`pgmap->flags &= ~2`；`devmap_managed_enable_put(pgmap)`；`xa_destroy(&lazy->active)`；`kfree(lazy->ready)`；`kfree(lazy)`。
-7. 反编译边界说明：函数正确结束于 0x3618df（`call __stack_chk_fail` 前有 `ret` 路径）；0x3618e0 起是 `memfd_create`，Ghidra 因缺少函数边界把它吞入并产生垃圾分支。原始 `c/dev_pagemap_release_lazy.c` 仅在核心逻辑部分可信，尾部应忽略；`curated_lazy.c` 已按真实边界整理。
+7. 反编译边界说明：函数正确结束于 0x3618df（`call __stack_chk_fail` 前有 `ret` 路径）；0x3618e0 起是 `memfd_create`，Ghidra 因缺少函数边界把它吞入并产生垃圾分支。原始 `decompiled/c/dev_pagemap_release_lazy.c` 仅在核心逻辑部分可信，尾部应忽略；`decompiled/curated_lazy.c` 已按真实边界整理。
 
 ### 6.8 查询、验证与页释放相关函数
 
@@ -370,7 +370,7 @@
 1. **零化 NOP/填充**：at 16B 对齐函数入口常见 `0f 1f 44 00 00 90`，坏点帧可能变成 `00 1f 44 00 00 90`（首字节 `0f`→`00`）或 `0f 1f 44 00 00 00`（第二个 `90`→`00`）；也有 2 字节 `66 90` 变成 `00 90`。修复为 `0f` / `90` / `66`；依据是 16B 对齐入口常见 NOP 模式 + 附近指令流。
 2. **NOP 后的指令首字节被零化**：如 `0f 1f 44 00 00 90 48 85 ...` 变成 `... 00 48 ...`；`48 89`、`48 8b`、`49 89`、`41 57`、`e8` 调用、`ba`/`b8` 立即数前缀、`f6`/`a8` test、`75`/`0f 84` 分支等都可能首字节/前缀被置 0；修复值取自后续字节形成的合法指令（`48/49/41/44/4c/4d`、`e8`、`ba`、`f6`、`75`、`31` 等）。
 3. **RIP-relative/立即数中的复制错误**：如 `0x360cff` 原 `ba 48 00 48 00`（`mov edx,0x48` 应为 `ba 48 00 00 00`），第三字节 `48` 是两字节前值的复制，改回 `00`；这类“读出字节等于真值两字节前”的模式在 lead 的 28465 差异统计中占多数。
-4. **不删字节/不移位**：所有补丁均验证长度、文件和 VA 不变，`build_work.py` 校验原字节后只替换指定 offset。禁止基于局部模式全局批量删除 0x00。
+4. **不删字节/不移位**：所有补丁均验证长度、文件和 VA 不变，逐条校验原字节后只替换指定 offset（重建工作副本的脚本已随大型中间产物清理）。禁止基于局部模式全局批量删除 0x00。
 5. **置信度定义**：`high` = 有多重证据（后续指令流自洽、目标地址/符号、RIP 目标、16B 对齐、调用约定匹配）；`medium-high` = 指令流强自洽但依赖复制模式推断（如 #26 的 `48`→`00`）。
 
 ### 10.2 补丁清单（共 63 条，全部为原位单字节替换）
@@ -441,7 +441,7 @@
 | 62 | `0xffff87ff81874735` | `874735` | `00`→`90` | high | pmem_attach_disk 16B 对齐入口 NOP 后 90 被零化 (0f 1f 44 00 00 00 55 -> 0f 1f 44 00 00 90 55) |
 | 63 | `0xffff87ff81874a2f` | `874a2f` | `00`→`48` | high | pmem_attach_disk 读取 dax_ops 的 lea rsi 的 REX.W 前缀 0x48 被零化，目标为 dax_operations@0xffff87ff8231f340；修复后可确认 alloc_dax(pmem,&pmem_dax_ops) |
 
-补丁清单文件：`patches.json`（本表源数据）、`patches.csv`（便于表格处理）。
+补丁清单文件：`artifacts/patches.json`（本表源数据）、`artifacts/patches.csv`（便于表格处理）。
 
 ### 10.3 修复后的效果与仍未解决/不确定的地方
 
@@ -453,11 +453,11 @@
 
 ## 11. 反编译质量与产物说明
 
-- `c/*.c`（23 个）：使用最新 `lazy_synth.elf` 的 rizin + rz-ghidra 原始输出，文件头标注 `### name @ entry`。质量分级：
+- `decompiled/c/*.c`（23 个）：使用分析用合成 ELF 的 rizin + rz-ghidra 原始输出，文件头标注 `### name @ entry`。质量分级：
   - 可读/可直接参考：`dev_pagemap_create_lazy.c`、`dev_pagemap_ensure_lazy.c`、`dev_pagemap_add_lazy_stats.c`、`dev_pagemap_lazy_stat_show.c`、`get_dev_pagemap.c`、`pgmap_pfn_valid.c`、`free_zone_device_page.c`、`pmem_pagemap_memory_failure.c`、`pmem_dax_direct_access.c`、`devm_memremap_pages.c`、`pgmap_array_has_entry.c`、`pgmap_array_insert.c`、`__pmem_clear_poison.c`；
   - 需人工裁剪/校正：`dev_pagemap_release_lazy.c`（尾部吞入 memfd_create）、`dev_pagemap_lazy_sysfs_release.c`（tiny tail jmp 被内联成大量垃圾）、`pgmap_array_delete.c`（尾部 synchronize_rcu 缺符号）、`pmem_lazy_release.c`（tail jmp 与 release 重复/垃圾）、`pmem_recovery_write.c`（栈/分支噪声）；
   - 不可靠（非核心/未修完）：`memremap_pages.c`、`memunmap_pages.c`、`zone_device_page_init.c`、`dev_pagemap_lazy_percpu_release.c`/`dev_pagemap_percpu_release.c`（`complete` 被内联成 spin/list/wake，但语义为 complete）。
-- `curated_lazy.c`：人工整理的行为级伪代码（非原始源码），覆盖 sysfs/统计、create/ensure/release、查询校验、free page、pmem/dax 集成与普通 devm 路径对照；用于报告主体阅读，精确字节以 `patches.json` 和原始反汇编为准。
+- `decompiled/curated_lazy.c`：人工整理的行为级伪代码（非原始源码），覆盖 sysfs/统计、create/ensure/release、查询校验、free page、pmem/dax 集成与普通 devm 路径对照；用于报告主体阅读，精确字节以 `artifacts/patches.json` 和原始反汇编为准。
 - `dev_pagemap_lazy_sysfs_init` 无 `.c` 文件（代码缺失，仅报告说明）。
 
 ## 12. 关键证据索引（函数/符号）
@@ -495,31 +495,32 @@
 
 ## 13. 产物与可复现命令
 
-输出目录：`target_dump/analysis/devpagemap/`
+输出目录：`target_dump/analysis/devpagemap/{scripts,decompiled,artifacts}/` 以及本目录的 `REPORT.md`、`DEVPAGEMAP_LAZY_PORT.md`。
 
-- `REPORT.md`：本报告。
-- `patches.json` / `patches.csv`：63 条补丁（VA、file offset、old/new、reason、confidence）。
-- `direct_lazy_work.bin`：修复后 54,525,952 字节内核 dump 副本（sha256 `47c303021df0725def35cce2d5643bee5a260a4d51fb543d30a2a8d05bcd286a`）。
-- `lazy_synth.elf`：用于反编译的合成 ELF（sha256 `9db3e4f35c71ff756d3a6a021fbb6cafc7d82deba6e705ada05d4cc1bcf4e4ca`，9638 符号）。
-- `c/*.c`：23 个关键函数的原始 rz-ghidra 反编译输出。
-- `curated_lazy.c`：人工整理的行为级伪代码。
-- `_work/`：工作副本、`build_work.py`、`build_synth_elf.py`、`decompile_all.rz`、`decomp_funcs.tsv`、扫描器、日志等。
+- `artifacts/patches.json` / `artifacts/patches.csv`：63 条补丁（VA、file offset、old/new、reason、confidence）。
+- `decompiled/c/*.c`：23 个关键函数的原始 rz-ghidra 反编译输出。
+- `decompiled/curated_lazy.c`：人工整理的行为级伪代码。
+- `scripts/btf_detail.py`、`scripts/parse_btf.py`：基于 `target_dump/btf_sysfs.bin` 的 BTF 类型/函数查询辅助脚本。
+- `scripts/find_refs.py`、`scripts/find_rip.c`、`scripts/xrefscan.c`：在原始 dump 中检索字符串/指针引用的辅助工具；Python 脚本按 `__file__` 定位输入，C 工具默认从仓库根目录读取 `target_dump/direct.bin`。
 - 输入原始文件未修改：`target_dump/direct.bin`（sha256 `542a22375f70b02e7fcb2fad0a5d48e63e86bb45dcdc1120a7fc97727089af14`）；干净 BTF `target_dump/btf_sysfs.bin`（sha256 `72854f4a819efb402b74093078dfeca8bfa2f85d8593541fbcf76db348200158`）。
+- 说明：修复后的工作副本 `direct_lazy_work.bin`（sha256 `47c303021df0725def35cce2d5643bee5a260a4d51fb543d30a2a8d05bcd286a`）、用于反编译的合成 ELF `lazy_synth.elf`（sha256 `9db3e4f35c71ff756d3a6a021fbb6cafc7d82deba6e705ada05d4cc1bcf4e4ca`，9638 符号）以及原 `_work/` 下构建脚本、日志等大型中间产物已清理；需要重建时可依据 `artifacts/patches.json` 与上述输入自行还原。
 
 可复现命令（在工作目录 `/home/zzx/projects/kata-kernel-dump`）：
 
 ```bash
 cd /home/zzx/projects/kata-kernel-dump
-# 1) 校验 patches.json 并重建工作副本（脚本会校验原字节，防止误改）
-python3 target_dump/analysis/devpagemap/_work/build_work.py
-# 2) 重建合成 ELF（用于 rizin/rz-ghidra）
-python3 target_dump/analysis/devpagemap/_work/build_synth_elf.py
-# 3) 批量反编译核心函数（输出到 c/）
-cd target_dump/analysis/devpagemap
-rz-ghidra 路径/接口请按 _work/decompile_all.rz 的 rizin 命令执行；示例单函数：
-rizin -q -e scr.color=0 -c 's 0xffff87ff813611f0; af; pdg' lazy_synth.elf
-# 原文对照示例（raw 文件需基址）：
-rizin -q -e scr.color=0 -a x86 -b 64 -m 0xffff87ff81000000 -c 's 0xffff87ff81360d80; pd 120' direct_lazy_work.bin
+# 1) 查询 BTF 类型/函数信息（读取 target_dump/btf_sysfs.bin）
+python3 target_dump/analysis/devpagemap/scripts/parse_btf.py
+python3 target_dump/analysis/devpagemap/scripts/btf_detail.py
+# 2) 在原始 dump 中检索字符串/指针引用（读取 target_dump/direct.bin）
+python3 target_dump/analysis/devpagemap/scripts/find_refs.py
+# 3) C 检索辅助工具需在仓库根目录编译运行
+gcc -O2 -o /tmp/find_rip target_dump/analysis/devpagemap/scripts/find_rip.c && /tmp/find_rip
+gcc -O2 -o /tmp/xrefscan target_dump/analysis/devpagemap/scripts/xrefscan.c && \
+  /tmp/xrefscan 0xffff87ff81360d80
+# 4) 在原始 dump 上反汇编示例（raw 文件需指定运行时基址）：
+rizin -q -e scr.color=0 -a x86 -b 64 -m 0xffff87ff81000000 \
+  -c 's 0xffff87ff81360d80; pd 120' target_dump/direct.bin
 ```
 
-> 说明：本报告中的 `c/*.c` 为 Ghidra 插件原始输出，含少量反编译噪声/边界瑕疵；阅读时优先采用 `curated_lazy.c` 与对应地址的反汇编交叉验证。
+> 说明：本报告中的 `decompiled/c/*.c` 为 Ghidra 插件原始输出，含少量反编译噪声/边界瑕疵；阅读时优先采用 `decompiled/curated_lazy.c` 与对应地址的反汇编交叉验证。

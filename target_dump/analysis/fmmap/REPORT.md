@@ -1,7 +1,7 @@
 # fmmap / virtio_fmmap 模块行为分析与损坏字节修复报告
 
 分析对象：`6.6.95.bck.4-rc6-amd64`（GCC 12.2.0）内核配套厂商模块 `fmmap` 与 `virtio_fmmap`。
-原始 dump 位于 `target_dump/modules/extracted/`，本报告所有修改仅写入 `target_dump/analysis/fmmap/fixed/`，未修改原始文件。
+原始 dump 位于 `target_dump/modules/extracted/`，本报告所有修改仅写入 `target_dump/analysis/fmmap/artifacts/fixed/`，未修改原始文件。
 内核侧 `dev_pagemap_lazy` 由其他 agent 负责，本报告只从模块侧说明可观察到的交互接口。
 
 ## 0. 结论摘要
@@ -21,10 +21,10 @@
 - 目标干净内核 BTF：`target_dump/btf_sysfs.bin`。
 
 本目录核心产物：
-- `fixed/`：修复后的模块段副本（`fmmap.text/data/rodata/ro_ai.bin`，`virtio_fmmap.text/data/rodata.bin`）。
-- `patches.tsv`、`patches.json`：18 条补丁清单（VA、原字节、新字节、原因、置信度）。
-- `fmmap_fixed_synth.elf`、`virtio_fmmap_fixed_synth.elf`：按模块自身 `core_kallsyms` 符号表重建的合成 ELF（text 段 st_size>0 的符号已提升为 FUNC）。
-- `fmmap_fixed_decomp.c`、`virtio_fmmap_fixed_decomp.c`、`decomp/`：rz-ghidra 反编译结果；`*_fixed_disasm.txt`：反汇编。
+- `artifacts/fixed/`：修复后的模块段副本（`fmmap.text/data/rodata/ro_ai.bin`，`virtio_fmmap.text/data/rodata.bin`）。
+- `artifacts/patches.tsv`、`artifacts/patches.json`：18 条补丁清单（VA、原字节、新字节、原因、置信度）。
+- `artifacts/fmmap_fixed_synth.elf`、`artifacts/virtio_fmmap_fixed_synth.elf`：按模块自身 `core_kallsyms` 符号表重建的合成 ELF（text 段 st_size>0 的符号已提升为 FUNC）。
+- `decompiled/fmmap_fixed_decomp.c`、`decompiled/virtio_fmmap_fixed_decomp.c`、`decompiled/decomp/`：rz-ghidra 反编译结果；`decompiled/*_fixed_disasm.txt`：反汇编。
 
 ## 2. 损坏字节修复
 
@@ -380,29 +380,30 @@ PFN 数组：node+0x88 起每 16 字节一项，取每项前 8 字节（pfn）�
 
 ## 7. 可复现命令
 
-在本目录下执行（依赖 rizin 0.9.1 与 rz-ghidra 0.9.0 插件）：
+在仓库根目录执行（依赖 rizin 0.9.1 与 rz-ghidra 0.9.0 插件）：
 
 ```bash
-cd /home/zzx/projects/kata-kernel-dump/target_dump/analysis/fmmap
-# 1) 按 patches.tsv 从原始段生成 fixed/（脚本校验 old 字节，不修改原始 dump）
-python3 apply_patches.py
-# 2) 用 fixed/ 段和模块 core_kallsyms 重建合成 ELF
-python3 build_fixed.py
+cd /home/zzx/projects/kata-kernel-dump
+# 1) 按 artifacts/patches.tsv 从原始段生成 artifacts/fixed/（脚本校验 old 字节，不修改原始 dump）
+python3 target_dump/analysis/fmmap/scripts/apply_patches.py
+# 2) 用 artifacts/fixed/ 段和模块 core_kallsyms 重建合成 ELF
+python3 target_dump/analysis/fmmap/scripts/build_fixed.py
 # 3) rz-ghidra 反编译（生成 *_fixed_decomp.c 与完整 pdg 文本）
-python3 decompile_fixed.py
+python3 target_dump/analysis/fmmap/scripts/decompile_fixed.py
 # 单独反汇编检查
-rizin -q -e scr.color=0 -c 'aaa; s 0xffffffffc020f170; pdf' virtio_fmmap_fixed_synth.elf
+rizin -q -e scr.color=0 -c 'aaa; s 0xffffffffc020f170; pdf' \
+  target_dump/analysis/fmmap/artifacts/virtio_fmmap_fixed_synth.elf
 ```
 
-说明：`apply_patches.py` 读取 `target_dump/modules/extracted/` 的原始段并应用 `patches.tsv`（逐条校验 old 字节）写出 `fixed/`；`build_fixed.py` 读取 `fixed/` 与模块自身 `core_kallsyms` 重建两个合成 ELF；`decompile_fixed.py` 对固定后的 ELF 调用 rz-ghidra 生成 `.c` 和完整 `pdg` 文本。旧脚本 `build_elf.py` 仅用于最初的原始段探测，不属于最终修复流程。
+说明：`apply_patches.py` 读取 `target_dump/modules/extracted/` 的原始段并应用 `artifacts/patches.tsv`（逐条校验 old 字节）写出 `artifacts/fixed/`；`build_fixed.py` 读取 `artifacts/fixed/` 与模块自身 `core_kallsyms` 重建两个合成 ELF；`decompile_fixed.py` 对固定后的 ELF 调用 rz-ghidra 生成 `.c` 和完整 `pdg` 文本。
 
 ## 8. 交付文件清单
 
 - `REPORT.md`（本文件）
-- `patches.tsv` / `patches.json`：18 条补丁（VA、old/new、原因、置信度）
-- `fixed/fmmap.{text,data,rodata,ro_ai}.bin`、`fixed/virtio_fmmap.{text,data,rodata}.bin`
-- `fmmap_fixed_synth.elf`、`virtio_fmmap_fixed_synth.elf`（含修正后的 module 符号表；text 函数符号已设 FUNC）
-- `fmmap_fixed_decomp.c`、`virtio_fmmap_fixed_decomp.c`、`decomp/`（逐函数 `.c`）
-- `fmmap_fixed_disasm.txt`、`virtio_fmmap_fixed_disasm.txt`
-- `ksym_export.json`（目标内核 `__ksymtab` 解析结果，用于解析外部内核符号）
-- `apply_patches.py`、`build_fixed.py`、`decompile_fixed.py`、`build_elf.py`（复现/分析脚本）
+- `artifacts/patches.tsv` / `artifacts/patches.json`：18 条补丁（VA、old/new、原因、置信度）
+- `artifacts/fixed/fmmap.{text,data,rodata,ro_ai}.bin`、`artifacts/fixed/virtio_fmmap.{text,data,rodata}.bin`
+- `artifacts/fmmap_fixed_synth.elf`、`artifacts/virtio_fmmap_fixed_synth.elf`（含修正后的 module 符号表；text 函数符号已设 FUNC）
+- `decompiled/fmmap_fixed_decomp.c`、`decompiled/virtio_fmmap_fixed_decomp.c`、`decompiled/decomp/`（逐函数 `.c`）
+- `decompiled/fmmap_fixed_disasm.txt`、`decompiled/virtio_fmmap_fixed_disasm.txt`
+- `artifacts/ksym_export.json`（目标内核 `__ksymtab` 解析结果，用于解析外部内核符号）
+- `scripts/apply_patches.py`、`scripts/build_fixed.py`、`scripts/decompile_fixed.py`（复现/分析脚本）
