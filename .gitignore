@@ -1,34 +1,9 @@
-/build/
-/qemu/hostshare/
-/qemu/root/
-/qemu/initrd.cpio.gz
-/qemu/out*.txt
-/qemu/probe2
-/qemu/probe_open
-/qemu/probe_mod
-/qemu/pmem_test
-/qemu/pmem.img
-/qemu/fsroot/
-/testmod/*.o
-/testmod/*.ko
-/testmod/*.mod
-/testmod/*.mod.c
-/testmod/modules.order
-/testmod/.*.cmd
-/testmod/Module.symvers
 /poc/e61
 /poc/fastdump
 /poc/kdump
 __pycache__/
 *.pyc
 
-# 大型修复后 dump / 中间产物（保留在工作区，不纳入 git）
+# 大型 dump / 干净 BTF（保留在工作区，不纳入 git）
 /target_dump/direct.bin
-/target_dump/btf/
-/target_dump/analysis/devpagemap/_work/*.bin
-/target_dump/analysis/devpagemap/_work/*.elf
-/target_dump/analysis/devpagemap/direct_lazy_work.bin
-/target_dump/analysis/devpagemap/lazy_synth.elf
-/target_dump/analysis/devpagemap/find_rip
-/target_dump/analysis/devpagemap/xrefscan
-/target_dump/analysis/devpagemap/_work/ripscan
+/target_dump/btf_sysfs.bin

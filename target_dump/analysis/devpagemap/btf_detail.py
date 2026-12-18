@@ -1,5 +1,5 @@
 import struct
-p='target_dump/btf/btf_sysfs.bin'
+p='target_dump/btf_sysfs.bin'
 d=open(p,'rb').read()
 magic,ver,flags,hdr_len,type_off,type_len,str_off,str_len=struct.unpack_from('<HBBIIIII',d,0)
 types_blob=d[hdr_len+type_off:hdr_len+type_off+type_len]

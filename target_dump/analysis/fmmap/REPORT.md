@@ -18,7 +18,7 @@
 输入：
 - `target_dump/modules/extracted/fmmap.{text,data,rodata,ro_ai}.bin`，text VA `0xffffffffc0201000`，data `0xffffffffc0204000`，rodata `0xffffffffc0206000`，ro_ai `0xffffffffc0208000`，module struct `0xffffffffc0204300`。
 - `target_dump/modules/extracted/virtio_fmmap.{text,data,rodata}.bin`，text VA `0xffffffffc020f000`，data `0xffffffffc0211000`，rodata `0xffffffffc0213000`，module struct `0xffffffffc0211140`。
-- 目标干净内核 BTF：`target_dump/btf/btf_sysfs.bin`。
+- 目标干净内核 BTF：`target_dump/btf_sysfs.bin`。
 
 本目录核心产物：
 - `fixed/`：修复后的模块段副本（`fmmap.text/data/rodata/ro_ai.bin`，`virtio_fmmap.text/data/rodata.bin`）。
