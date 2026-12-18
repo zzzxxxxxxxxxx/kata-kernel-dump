@@ -69,8 +69,6 @@ make dump BASE=0xffffffff81000000 N=4      # 自定义地址与长度
 
 相关文件：
 
-- [text_ffffffff81000000_4k.bin](</home/zzx/projects/kata-kernel-dump/text_ffffffff81000000_4k.bin>)：原始字节（4096 字节）
-- [text_ffffffff81000000_4k.asm](</home/zzx/projects/kata-kernel-dump/text_ffffffff81000000_4k.asm>)：原始反汇编
 - [poc/EXPLOITATION.md](</home/zzx/projects/kata-kernel-dump/poc/EXPLOITATION.md>)：利用链与 kernel walk/ROP 说明
 
 原始实现每 8 字节读取需要删 250 + 建 250 条 netlink 消息，约 100 ms/8B；4 KiB 约 50 秒，全量 18 MiB 推算约 60 小时。
