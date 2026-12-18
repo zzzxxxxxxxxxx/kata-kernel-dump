@@ -23,7 +23,7 @@
 ## 统一损坏模型
 
 - 目标 dump 的错误是**固定长度、原位单字节替换**，不存在插入/删除或整体地址平移；绝不能通过删字节/移位修复。
-- 直接对比干净 `/sys/kernel/btf/vmlinux` 与 `direct_fixed.bin` 的 BTF 切片，差异约 0.495%，常见模式为：读失败写 `0x00`、被两字节前的值复制覆盖（`d[i]=t[i-2]`）、以及少量非零字节被替换。
+- 直接对比干净 `/sys/kernel/btf/vmlinux` 与 `target_dump/direct.bin` 的 BTF 切片，差异约 0.495%，常见模式为：读失败写 `0x00`、被两字节前的值复制覆盖（`d[i]=t[i-2]`）、以及少量非零字节被替换。
 - 修复规则：只在同一 VA/文件偏移做单字节替换；用 RIP 相对目标、指令对齐、符号 16B 对齐、调用/跳转闭环、链表自洽、字符串/结构体语义逐处验证。
 - 函数入口常见真实序列为 `0f 1f 44 00 00 90`（5 字节 ftrace NOP + 1 字节 `0x90`）；损坏后变为 `00 1f 44 00 00 00` 或 `0f 1f 44 00 00 00`；修复保持字节位置，分别补回 `0f` / `90`。
 
@@ -64,7 +64,7 @@
 
 ## 验证与复现
 
-各组目录中保留了可复现脚本（`rebuild.py`、`apply_patches.py`、`build_fixed.py`、`build_work.py` 等）。所有修复均以原始段为输入并校验 old 字节、补丁 diff 与合成 ELF 重建结果；未修改 `target_dump/modules/extracted/` 与 `target_dump/fixed/direct_fixed.bin` 等原始输入。
+各组目录中保留了可复现脚本（`rebuild.py`、`apply_patches.py`、`build_fixed.py`、`build_work.py` 等）。所有修复均以原始段为输入并校验 old 字节、补丁 diff 与合成 ELF 重建结果；未修改 `target_dump/modules/extracted/` 与 `target_dump/direct.bin` 等输入。
 
 ## 主线移植
 

@@ -2,7 +2,7 @@
 #include <stdint.h>
 #include <stdlib.h>
 int main(){
- FILE*f=fopen("target_dump/fixed/direct_fixed.bin","rb");
+ FILE*f=fopen("target_dump/direct.bin","rb");
  long sz=54525952; unsigned char*d=malloc(sz); fread(d,1,sz,f); fclose(f);
  uint64_t base=0xffffffff81000000ULL; long end=0x1000000;
  struct { const char* n; uint64_t off; } T[]={

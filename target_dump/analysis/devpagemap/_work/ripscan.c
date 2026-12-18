@@ -3,7 +3,7 @@
 #include <stdint.h>
 #include <stdlib.h>
 int main(int argc,char**argv){
- FILE*f=fopen("/home/zzx/projects/kata-kernel-dump/target_dump/fixed/direct_fixed.bin","rb");
+ FILE*f=fopen("/home/zzx/projects/kata-kernel-dump/target_dump/direct.bin","rb");
  long sz=54525952; unsigned char*d=malloc(sz); fread(d,1,sz,f); fclose(f);
  uint64_t base=0xffff87ff81000000ULL;
  for(int a=1;a<argc;a++){
