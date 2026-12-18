@@ -6,7 +6,7 @@
 
 - [poc/kdump.c](</home/zzx/projects/kata-kernel-dump/poc/kdump.c>)：基于 CVE-2026-23111 的快速任意读 dump 工具（内核全段 + 已加载模块）。
 - [target_dump/analysis/README.md](</home/zzx/projects/kata-kernel-dump/target_dump/analysis/README.md>)：目标内核四个厂商组件（Elkeid、HPVS、fmmap、dev_pagemap_lazy）的分析索引；[OPEN_SOURCE_CHECK.md](</home/zzx/projects/kata-kernel-dump/target_dump/analysis/OPEN_SOURCE_CHECK.md>) 为开源来源核查。
-- [docs/DEVPAGEMAP_LAZY_PORT.md](</home/zzx/projects/kata-kernel-dump/docs/DEVPAGEMAP_LAZY_PORT.md>)：`dev_pagemap_lazy` 主线移植、QEMU 测试结果与目标收益测算；补丁：[dev_pagemap_lazy_6.6.95.patch](</home/zzx/projects/kata-kernel-dump/dev_pagemap_lazy_6.6.95.patch>)。
+- [target_dump/analysis/devpagemap/DEVPAGEMAP_LAZY_PORT.md](</home/zzx/projects/kata-kernel-dump/target_dump/analysis/devpagemap/DEVPAGEMAP_LAZY_PORT.md>)：`dev_pagemap_lazy` 主线移植、QEMU 测试结果与目标收益测算；补丁：[dev_pagemap_lazy_6.6.95.patch](</home/zzx/projects/kata-kernel-dump/dev_pagemap_lazy_6.6.95.patch>)。
 > 大型原始 dump（`target_dump/direct.bin`、`direct.bin.zip`、`fixed/`、`new/`、`btf/` 等）保留在本地工作区，已由 `.gitignore` 排除，不纳入 git。
 
 ## 1. 目标内核与初始 dump
@@ -108,7 +108,7 @@ Marker 自动选择：`/proc/version` 含 `bck.4` / `-amd64` / `Debian` 时使�
 
 ## 4. `dev_pagemap_lazy` 主线移植
 
-已把目标内建的 `dev_pagemap_lazy` 移植到主线 Linux 6.6.95，补丁为 [dev_pagemap_lazy_6.6.95.patch](</home/zzx/projects/kata-kernel-dump/dev_pagemap_lazy_6.6.95.patch>)。测试方法、结果与收益计算详见 [docs/DEVPAGEMAP_LAZY_PORT.md](</home/zzx/projects/kata-kernel-dump/docs/DEVPAGEMAP_LAZY_PORT.md>)。
+已把目标内建的 `dev_pagemap_lazy` 移植到主线 Linux 6.6.95，补丁为 [dev_pagemap_lazy_6.6.95.patch](</home/zzx/projects/kata-kernel-dump/dev_pagemap_lazy_6.6.95.patch>)。测试方法、结果与收益计算详见 [DEVPAGEMAP_LAZY_PORT.md](</home/zzx/projects/kata-kernel-dump/target_dump/analysis/devpagemap/DEVPAGEMAP_LAZY_PORT.md>)。
 
 核心结果：2 GiB virtio-pmem 上，`virtio_pmem.lazy_pagemap=1` 启动后 MemFree 相对 baseline 增加约 31.9 MiB；读取 64 MiB 文件后仅激活 33/1024 个 subsection，`active_subsections=33`、`active_bytes=69206016`、`failures=0`；卸载与 sysfs unbind 正常。
 

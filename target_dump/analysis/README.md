@@ -68,4 +68,4 @@
 
 ## 主线移植
 
-`dev_pagemap_lazy` 已移植到主线 Linux 6.6.95，移植说明、QEMU 测试与目标收益测算见 [docs/DEVPAGEMAP_LAZY_PORT.md](</home/zzx/projects/kata-kernel-dump/docs/DEVPAGEMAP_LAZY_PORT.md>)，补丁见 [dev_pagemap_lazy_6.6.95.patch](</home/zzx/projects/kata-kernel-dump/dev_pagemap_lazy_6.6.95.patch>)。
+`dev_pagemap_lazy` 已移植到主线 Linux 6.6.95，移植说明、QEMU 测试与目标收益测算见 [devpagemap/DEVPAGEMAP_LAZY_PORT.md](</home/zzx/projects/kata-kernel-dump/target_dump/analysis/devpagemap/DEVPAGEMAP_LAZY_PORT.md>)，补丁见 [dev_pagemap_lazy_6.6.95.patch](</home/zzx/projects/kata-kernel-dump/dev_pagemap_lazy_6.6.95.patch>)。
