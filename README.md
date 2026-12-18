@@ -112,3 +112,9 @@ Marker 自动选择：`/proc/version` 含 `bck.4` / `-amd64` / `Debian` 时使�
 
 - CVE-2026-23111 公开 PoC：`Knz-source/CVE-2026-23111-POC-noddlenpottato`
 - 上游修复点：`net/netfilter/nf_tables_api.c` 的 `nft_map_catchall_activate()` 中 `nft_set_elem_active()` 判定缺少/多余 `!`
+
+## 许可
+
+- 根目录 [LICENSE](</home/zzx/projects/kata-kernel-dump/LICENSE>)（MIT）：本仓库自有的分析报告、文档与脚本。
+- [poc/LICENSE](</home/zzx/projects/kata-kernel-dump/poc/LICENSE>)（BSD-3-Clause）：`poc/` 下的原始 PoC 代码，版权归原作者 Lucca Magalhães。
+- [dev_pagemap_lazy_6.6.95.patch](</home/zzx/projects/kata-kernel-dump/dev_pagemap_lazy_6.6.95.patch>)：针对 Linux 内核的补丁，按 GPL-2.0-only 提供，许可证全文见 [LICENSES/GPL-2.0-only.txt](</home/zzx/projects/kata-kernel-dump/LICENSES/GPL-2.0-only.txt>)。
