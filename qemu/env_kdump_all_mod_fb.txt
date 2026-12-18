@@ -1,5 +1,0 @@
-NSTREAM=1
-KBASE=0xffffffff81000000
-SECTIONS=all
-OUTDIR=/host/out_all_mod_fb
-MOD_SYSFS=0

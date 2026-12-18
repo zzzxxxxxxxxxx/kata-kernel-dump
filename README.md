@@ -7,11 +7,7 @@
 - [poc/kdump.c](</home/zzx/projects/kata-kernel-dump/poc/kdump.c>)：基于 CVE-2026-23111 的快速任意读 dump 工具（内核全段 + 已加载模块）。
 - [target_dump/analysis/README.md](</home/zzx/projects/kata-kernel-dump/target_dump/analysis/README.md>)：目标内核四个厂商组件（Elkeid、HPVS、fmmap、dev_pagemap_lazy）的分析索引；[OPEN_SOURCE_CHECK.md](</home/zzx/projects/kata-kernel-dump/target_dump/analysis/OPEN_SOURCE_CHECK.md>) 为开源来源核查。
 - [docs/DEVPAGEMAP_LAZY_PORT.md](</home/zzx/projects/kata-kernel-dump/docs/DEVPAGEMAP_LAZY_PORT.md>)：`dev_pagemap_lazy` 主线移植、QEMU 测试结果与目标收益测算；补丁：[dev_pagemap_lazy_6.6.95.patch](</home/zzx/projects/kata-kernel-dump/dev_pagemap_lazy_6.6.95.patch>)。
-- [qemu/](</home/zzx/projects/kata-kernel-dump/qemu/>)：本地 QEMU KVM 测试框架（`run.sh`、`init.c`、`pmem_test.c` 与各环境文件）。
-- [testmod/](</home/zzx/projects/kata-kernel-dump/testmod/>)：模块 dump 测试模块。
-- [dump/](</home/zzx/projects/kata-kernel-dump/dump/>)：目标内核最初 96 KiB `.text` 分块 dump。
-
-> 大型原始 dump（`target_dump/direct.bin`、`direct.bin.zip`、`fixed/`、`new/`、`btf/` 等）和构建目录 `build/` 保留在本地工作区，已由 `.gitignore` 排除，不纳入 git。
+> 大型原始 dump（`target_dump/direct.bin`、`direct.bin.zip`、`fixed/`、`new/`、`btf/` 等）保留在本地工作区，已由 `.gitignore` 排除，不纳入 git。
 
 ## 1. 目标内核与初始 dump
 
@@ -90,10 +86,6 @@ make dump BASE=0xffffffff81000000 N=4      # 自定义地址与长度
 ```sh
 # 编译静态二进制
 gcc -O2 -static -w -o poc/kdump poc/kdump.c
-
-# 本地 QEMU 测试（需要已构建 build/linux-6.6.95/arch/x86/boot/bzImage）
-cd qemu
-EXE=../poc/kdump KO=../testmod/testmod.ko ./run.sh env_kdump_all_mod_fb.txt 120
 
 # 在目标 sandbox 中运行（输出到自己有权限的目录）
 NSTREAM=1 SECTIONS=all OUTDIR=/tmp/kdout ./kdump

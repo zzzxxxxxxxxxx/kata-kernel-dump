@@ -1,6 +1,6 @@
 # dev_pagemap_lazy 主线 6.6.95 移植与测试
 
-目标内核（`6.6.95.bck.4-rc6-amd64`）内建了 `dev_pagemap_lazy`：`virtio_pmem` 的 pmem 区域在启动时只建立直接映射和 `dev_pagemap` 骨架，访问到 2 MiB subsection 时才建立对应 vmemmap 与 `ZONE_DEVICE` 页。目录 [target_dump/analysis/devpagemap/REPORT.md](</home/zzx/projects/kata-kernel-dump/target_dump/analysis/devpagemap/REPORT.md>) 记录了目标模块的分析与修复结果；本文件记录在本地主线 6.6.95 上复现该功能的移植与验证。
+目标内核（`6.6.95.bck.4-rc6-amd64`）内建了 `dev_pagemap_lazy`：`virtio_pmem` 的 pmem 区域在启动时只建立直接映射和 `dev_pagemap` 骨架，访问到 2 MiB subsection 时才建立对应 vmemmap 与 `ZONE_DEVICE` 页。目录 [target_dump/analysis/devpagemap/REPORT.md](</home/zzx/projects/kata-kernel-dump/target_dump/analysis/devpagemap/REPORT.md>) 记录了目标模块的分析与修复结果；本文件记录在本地主线 6.6.95 上复现该功能的移植与验证。对应的 QEMU 测试脚手架与内核构建目录已移除，以下保留测试过程记录。
 
 ## 补丁
 
