@@ -3,7 +3,7 @@ try:
  import numpy as np
 except Exception:
  np=None
-p='target_dump/fixed/direct_fixed.bin'
+p='target_dump/direct.bin'
 base=0xffffffff81000000
 d=open(p,'rb').read()
 targets={

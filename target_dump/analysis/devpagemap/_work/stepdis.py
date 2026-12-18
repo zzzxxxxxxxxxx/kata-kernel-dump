@@ -2,7 +2,7 @@
 import sys, json, subprocess, os
 BASE=0xffff87ff81000000
 ROOT='/home/zzx/projects/kata-kernel-dump'
-ORIG=open(ROOT+'/target_dump/fixed/direct_fixed.bin','rb').read()
+ORIG=open(ROOT+'/target_dump/direct.bin','rb').read()
 def load_overrides():
     d={}
     for f in ['patches.json','cand.json']:

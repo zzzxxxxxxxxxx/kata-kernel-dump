@@ -235,7 +235,7 @@ unmap 细节：
 
 ### 3.7 与内核符号及 `dev_pagemap_lazy` 的关系
 
-通过修复后的内核导出符号表（`ksym_export.json`，由 `target_dump/fixed/direct_fixed.bin` 的 `__ksymtab` 解出）解析出的关键内核调用：
+通过修复后的内核导出符号表（`ksym_export.json`，由 `target_dump/direct.bin` 的 `__ksymtab` 解出）解析出的关键内核调用：
 
 - `ida_alloc_range` (`0xffffffff81cdb6f0`)、`ida_free` (`0xffffffff81cdb5b0`)、`ida_destroy` (`0xffffffff81cdb410`)
 - `get_user_pages` (`0xffffffff812e8b20`)、`find_vma` (`0xffffffff812f84e0`)、`mas_find` (`0xffffffff81ce5100`)、`apply_to_page_range` (`0xffffffff812f24b0`)

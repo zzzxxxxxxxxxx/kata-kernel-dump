@@ -3,7 +3,7 @@
 #include <stdlib.h>
 #include <string.h>
 int main(int argc,char**argv){
- const char*path="target_dump/fixed/direct_fixed.bin";
+ const char*path="target_dump/direct.bin";
  FILE*f=fopen(path,"rb"); if(!f){perror(path);return 1;}
  fseek(f,0,SEEK_END); long sz=ftell(f); fseek(f,0,SEEK_SET);
  unsigned char*d=malloc(sz); if(fread(d,1,sz,f)!=(size_t)sz)return 2; fclose(f);

@@ -23,7 +23,7 @@ __pycache__/
 *.pyc
 
 # 大型修复后 dump / 中间产物（保留在工作区，不纳入 git）
-/target_dump/fixed/
+/target_dump/direct.bin
 /target_dump/btf/
 /target_dump/analysis/devpagemap/_work/*.bin
 /target_dump/analysis/devpagemap/_work/*.elf

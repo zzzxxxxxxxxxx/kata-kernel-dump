@@ -1,6 +1,6 @@
 import json
 base=0xffff87ff81000000
-src='target_dump/fixed/direct_fixed.bin'
+src='target_dump/direct.bin'
 out='target_dump/analysis/devpagemap/_work/direct_lazy_work.bin'
 P=json.load(open('target_dump/analysis/devpagemap/_work/patches.json'))
 data=bytearray(open(src,'rb').read())

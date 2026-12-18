@@ -1,7 +1,7 @@
 # dev_pagemap_lazy 行为分析、损坏修复与反编译报告
 
 > 目标：6.6.95.bck.4-rc6-amd64（GCC 12.2.0）内建厂商代码 `dev_pagemap_lazy`（源码路径字符串 `mm/dev_pagemap_lazy.c`），内置于目标内核 vmlinux，不是独立模块。  
-> 分析对象：`target_dump/fixed/direct_fixed.bin`（54,525,952 = 0x3400000 字节，file offset 0 = 目标 `_text`，运行时基址 `0xffff87ff81000000`，链接基址 `0xffffffff81000000`，KASLR slide = `-0x780000000000`）。  
+> 分析对象：`target_dump/direct.bin`（54,525,952 = 0x3400000 字节，file offset 0 = 目标 `_text`，运行时基址 `0xffff87ff81000000`，链接基址 `0xffffffff81000000`，KASLR slide = `-0x780000000000`）。  
 > 类型真值：`target_dump/btf/btf_sysfs.bin`（干净内核 BTF，sha256 `72854f4a819efb402b74093078dfeca8bfa2f85d8593541fbcf76db348200158`；127762 类型）。  
 > 约束：未调用任何 `mcp__rea__*`（共享会话会互相覆盖）；未修改原始 dump；所有修复均为**原位单字节替换**，不删字节、不移位。
 
@@ -18,7 +18,7 @@
 ## 1. 证据、地址约定与分析方法
 
 - 地址换算：`runtime VA = 0xffff87ff81000000 + file_offset`；`link VA = runtime VA - 0x780000000000`。dump 中指针已按运行时地址重定位。
-- 输入重复 dump 核对：`target_dump/new/direct.bin` 与 `target_dump/direct.bin` 的 sha256 相同（`6cbdf830fccff299bcb1773d9e55c79e353373e905caeabf014f98bdb3f4dedd`），不是新的独立样本；`target_dump/fixed/direct_fixed.bin` sha256 为 `542a22375f70b02e7fcb2fad0a5d48e63e86bb45dcdc1120a7fc97727089af14`。
+- 输入重复 dump 核对：原始两次 dump 的 sha256 相同（`6cbdf830fccff299bcb1773d9e55c79e353373e905caeabf014f98bdb3f4dedd`），不是新的独立样本；修复后 `target_dump/direct.bin` sha256 为 `542a22375f70b02e7fcb2fad0a5d48e63e86bb45dcdc1120a7fc97727089af14`。
 - 损坏模型（由 lead 与本组核对）：与干净 BTF 比对同一长度文件有 28465 字节差异（约 0.495%），全部为同偏移字节替换而非缺失/插入；典型为 `0x00` 零化、NOP 或 RIP-relative 指令前缀/操作数被零化，以及少数字节等于两字节前的值。因此修复策略为**原位单字节替换**，绝不删除或移动字节。
 - 方法：干净 BTF 解析类型与函数名 → 用已知本地 6.6.95 源码/BTF 结构定位函数与字符串 → 以运行时基址反汇编、引用扫描、`xa`/`dev_pagemap` 结构偏移分析 → 逐处验证字节后修补 `patches.json` → `build_work.py` 构建工作副本与 `build_synth_elf.py` 生成合成 ELF → `rizin 0.9.1 + rz-ghidra 0.9.0-1.1` 反编译。
 - 合成 ELF `lazy_synth.elf` 以运行时基址 `0xffff87ff81000000` 为基址，`.text` `[0,0x1000000)`、`.data` `[0x1000000,0x3400000)`，并注入目标函数/助手函数符号；原始产物在 `_work/`，最终副本在分析目录根。
@@ -504,7 +504,7 @@
 - `c/*.c`：23 个关键函数的原始 rz-ghidra 反编译输出。
 - `curated_lazy.c`：人工整理的行为级伪代码。
 - `_work/`：工作副本、`build_work.py`、`build_synth_elf.py`、`decompile_all.rz`、`decomp_funcs.tsv`、扫描器、日志等。
-- 输入原始文件未修改：`target_dump/fixed/direct_fixed.bin`（sha256 `542a22375f70b02e7fcb2fad0a5d48e63e86bb45dcdc1120a7fc97727089af14`）；干净 BTF `target_dump/btf/btf_sysfs.bin`（sha256 `72854f4a819efb402b74093078dfeca8bfa2f85d8593541fbcf76db348200158`）。
+- 输入原始文件未修改：`target_dump/direct.bin`（sha256 `542a22375f70b02e7fcb2fad0a5d48e63e86bb45dcdc1120a7fc97727089af14`）；干净 BTF `target_dump/btf/btf_sysfs.bin`（sha256 `72854f4a819efb402b74093078dfeca8bfa2f85d8593541fbcf76db348200158`）。
 
 可复现命令（在工作目录 `/home/zzx/projects/kata-kernel-dump`）：
 
