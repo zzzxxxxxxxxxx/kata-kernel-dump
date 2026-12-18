@@ -2,7 +2,7 @@
 
 > 目标：6.6.95.bck.4-rc6-amd64（GCC 12.2.0）内建厂商代码 `dev_pagemap_lazy`（源码路径字符串 `mm/dev_pagemap_lazy.c`），内置于目标内核 vmlinux，不是独立模块。  
 > 分析对象：`target_dump/direct.bin`（54,525,952 = 0x3400000 字节，file offset 0 = 目标 `_text`，运行时基址 `0xffff87ff81000000`，链接基址 `0xffffffff81000000`，KASLR slide = `-0x780000000000`）。  
-> 类型真值：`target_dump/btf/btf_sysfs.bin`（干净内核 BTF，sha256 `72854f4a819efb402b74093078dfeca8bfa2f85d8593541fbcf76db348200158`；127762 类型）。  
+> 类型真值：`target_dump/btf_sysfs.bin`（干净内核 BTF，sha256 `72854f4a819efb402b74093078dfeca8bfa2f85d8593541fbcf76db348200158`；127762 类型）。  
 > 约束：未调用任何 `mcp__rea__*`（共享会话会互相覆盖）；未修改原始 dump；所有修复均为**原位单字节替换**，不删字节、不移位。
 
 ## 0. 结论摘要
@@ -504,7 +504,7 @@
 - `c/*.c`：23 个关键函数的原始 rz-ghidra 反编译输出。
 - `curated_lazy.c`：人工整理的行为级伪代码。
 - `_work/`：工作副本、`build_work.py`、`build_synth_elf.py`、`decompile_all.rz`、`decomp_funcs.tsv`、扫描器、日志等。
-- 输入原始文件未修改：`target_dump/direct.bin`（sha256 `542a22375f70b02e7fcb2fad0a5d48e63e86bb45dcdc1120a7fc97727089af14`）；干净 BTF `target_dump/btf/btf_sysfs.bin`（sha256 `72854f4a819efb402b74093078dfeca8bfa2f85d8593541fbcf76db348200158`）。
+- 输入原始文件未修改：`target_dump/direct.bin`（sha256 `542a22375f70b02e7fcb2fad0a5d48e63e86bb45dcdc1120a7fc97727089af14`）；干净 BTF `target_dump/btf_sysfs.bin`（sha256 `72854f4a819efb402b74093078dfeca8bfa2f85d8593541fbcf76db348200158`）。
 
 可复现命令（在工作目录 `/home/zzx/projects/kata-kernel-dump`）：
 

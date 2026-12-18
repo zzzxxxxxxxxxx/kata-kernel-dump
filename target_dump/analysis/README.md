@@ -18,7 +18,7 @@
 | Elkeid EDR（`elkeid.ko`） | [elkeid/REPORT.md](</home/zzx/projects/kata-kernel-dump/target_dump/analysis/elkeid/REPORT.md>) | `elkeid_text_patched.bin`、`elkeid_synth_fixed.elf` | `patch_list.json` / `patch_list.csv`（663 条） | `decompiled/`（32 个函数） |
 | HPVS（`hpvs_030507` + `hpvs_proxy`） | [hpvs/REPORT.md](</home/zzx/projects/kata-kernel-dump/target_dump/analysis/hpvs/REPORT.md>) | `hpvs_proxy_fixed2.text.bin`、`hpvs_proxy_synth.elf`、`hpvs_030507_synth.elf` | `hpvs_patches.json`、`hpvs_proxy_patches_all.tsv`（proxy 208 条；030507 代码 0 条，符号修复 242 条） | `hpvs_proxy_key_functions.c`、`hpvs_030507_key_functions.c` |
 | fmmap（`fmmap` + `virtio_fmmap`） | [fmmap/REPORT.md](</home/zzx/projects/kata-kernel-dump/target_dump/analysis/fmmap/REPORT.md>) | `fixed/*.bin`、`fmmap_fixed_synth.elf`、`virtio_fmmap_fixed_synth.elf` | `patches.tsv` / `patches.json`（18 条） | `fmmap_fixed_decomp.c`、`virtio_fmmap_fixed_decomp.c`、`decomp/` |
-| 内建 `dev_pagemap_lazy` | [devpagemap/REPORT.md](</home/zzx/projects/kata-kernel-dump/target_dump/analysis/devpagemap/REPORT.md>) | `_work/build_work.py`、`_work/build_synth_elf.py` 可重建 `direct_lazy_work.bin` / `lazy_synth.elf`（大型中间产物不纳入 git） | `patches.json` / `patches.csv`（63 条） | `c/`（23 个函数）、`curated_lazy.c` |
+| 内建 `dev_pagemap_lazy` | [devpagemap/REPORT.md](</home/zzx/projects/kata-kernel-dump/target_dump/analysis/devpagemap/REPORT.md>) | 大型中间产物与工作脚本已清理 | `patches.json` / `patches.csv`（63 条） | `c/`（23 个函数）、`curated_lazy.c` |
 
 ## 统一损坏模型
 
@@ -64,7 +64,7 @@
 
 ## 验证与复现
 
-各组目录中保留了可复现脚本（`rebuild.py`、`apply_patches.py`、`build_fixed.py`、`build_work.py` 等）。所有修复均以原始段为输入并校验 old 字节、补丁 diff 与合成 ELF 重建结果；未修改 `target_dump/modules/extracted/` 与 `target_dump/direct.bin` 等输入。
+各组目录中保留了可复现脚本（`rebuild.py`、`apply_patches.py`、`build_fixed.py` 等）。所有修复均以原始段为输入并校验 old 字节、补丁 diff 与合成 ELF 重建结果；未修改 `target_dump/modules/extracted/` 与 `target_dump/direct.bin` 等输入。
 
 ## 主线移植
 

@@ -20,7 +20,7 @@
   - `.rodata`：VA `0xffffffffc02db000`，size `0xc000`；
   - `.ro_after_init`：VA `0xffffffffc020c000`，size `0x1000`；
   - `struct module` VA `0xffffffffc02d5d00`；core_kallsyms：`symtab=0xffffffffc02d6630`、`num_symtab=282`、`strtab=0xffffffffc02d80a0`、`typetab=0xffffffffc02d966d`；exit `0xffffffffc02d0cb0`（`kprobes_exit`，也是 `cleanup_module`）。
-- 使用干净 BTF（`target_dump/btf/btf_sysfs.bin`，sha256 `72854f4a...`, 5,749,752 字节）确认的 `struct module`：size `0x4c0`；`state@0`、`list@8`、`name@0x18`、`init@0x138`、`mem@0x140`、`arch@0x338`、`taints@0x360`、`core_kallsyms@0x390`、`exit@0x498`、`refcnt@0x4a0`。`struct module_memory` size `0x48`：`base@0`, `size@8`, `mtn@0x10`；`mem[t] = mod + 0x140 + t*0x48`（t=0..3 为 core text/data/rodata/ro_after_init，t=4..6 init 类型加载后可能释放）。
+- 使用干净 BTF（`target_dump/btf_sysfs.bin`，sha256 `72854f4a...`, 5,749,752 字节）确认的 `struct module`：size `0x4c0`；`state@0`、`list@8`、`name@0x18`、`init@0x138`、`mem@0x140`、`arch@0x338`、`taints@0x360`、`core_kallsyms@0x390`、`exit@0x498`、`refcnt@0x4a0`。`struct module_memory` size `0x48`：`base@0`, `size@8`, `mtn@0x10`；`mem[t] = mod + 0x140 + t*0x48`（t=0..3 为 core text/data/rodata/ro_after_init，t=4..6 init 类型加载后可能释放）。
 - 模块自身 kallsyms 原始符号表已解析；`symbols.json` 保留并修复了 25 个损坏的 `st_name` 以及 4 个损坏的 `st_value`（`psad_get_params`、`drvstats_set_params`、`get_process_socket.constprop.0`、`psad_ip6_clear`）。合成 ELF 中所有 text 内 `st_size>0` 符号的 `st_info` 低 4 位改为 `FUNC(2)` 以便 Ghidra 识别。
 - 符号表有两个可疑重叠值仍需注意：`0xffffffffc02b7c00` 同时对应 `smith_trace_proc_exec` 与 `smith_fget_raw`；`0xffffffffc02bbc00` 同时对应 `security_path_rmdir_pre_handler` 与 `security_path_unlink_pre_handler`。本报告不依赖这两个重叠符号做精确函数边界判断。
 
