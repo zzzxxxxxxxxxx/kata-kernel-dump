@@ -1,0 +1,38 @@
+[
+ {
+  "va": "0xffff87ff81361208",
+  "old": "00",
+  "new": "41",
+  "reason": "push r15 (41 57 ...) 首字节被零化"
+ },
+ {
+  "va": "0xffff87ff8136122f",
+  "old": "00",
+  "new": "48",
+  "reason": "cmp qword [rdi+0x10],rdx (48 39 57 10)"
+ },
+ {
+  "va": "0xffff87ff8136125f",
+  "old": "00",
+  "new": "48",
+  "reason": "mov [rsp+0x18],rcx (48 89 4c 24 18) 保存 current"
+ },
+ {
+  "va": "0xffff87ff81361288",
+  "old": "00",
+  "new": "44",
+  "reason": "mov ecx,r15d (44 89 f9) 取子节位号; 后接 48 d3 e5 shl rbp,cl"
+ },
+ {
+  "va": "0xffff87ff81361297",
+  "old": "00",
+  "new": "4d",
+  "reason": "lea r12,[r14+0x38] (&lazy->lock); 后接 4c 89 e7 mov rdi,r12; call mutex_lock 0x81d0ec10"
+ },
+ {
+  "va": "0xffff87ff813613c8",
+  "old": "00",
+  "new": "89",
+  "reason": "mov [rsp+0x10],eax 保存 add_pages 错误码"
+ }
+]

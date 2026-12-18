@@ -1,0 +1,506 @@
+[
+  {
+    "file_offset": 3538117,
+    "va": "0xffff87ff8135fcc5",
+    "old": "00",
+    "new": "90",
+    "reason": "NOP+90",
+    "confidence": "high"
+  },
+  {
+    "file_offset": 3538133,
+    "va": "0xffff87ff8135fcd5",
+    "old": "00",
+    "new": "90",
+    "reason": "dev_pagemap_percpu_release NOP+90 第6字节被零化",
+    "confidence": "high"
+  },
+  {
+    "file_offset": 3538240,
+    "va": "0xffff87ff8135fd40",
+    "old": "00",
+    "new": "0f",
+    "reason": "NOP 0f1f440000 首字节被零化",
+    "confidence": "high"
+  },
+  {
+    "file_offset": 3538928,
+    "va": "0xffff87ff8135fff0",
+    "old": "00",
+    "new": "0f",
+    "reason": "NOP 首字节被零化",
+    "confidence": "high"
+  },
+  {
+    "file_offset": 3540485,
+    "va": "0xffff87ff81360605",
+    "old": "00",
+    "new": "90",
+    "reason": "NOP+90 后的 90 被零化 (function 0x360600)",
+    "confidence": "high"
+  },
+  {
+    "file_offset": 3540581,
+    "va": "0xffff87ff81360665",
+    "old": "00",
+    "new": "90",
+    "reason": "NOP+90 (function 0x360660)",
+    "confidence": "high"
+  },
+  {
+    "file_offset": 3540769,
+    "va": "0xffff87ff81360721",
+    "old": "00",
+    "new": "72",
+    "reason": "jb 0x360730 (phys < range.start -> put_dev_pagemap) 的操作码首字节被零化",
+    "confidence": "high"
+  },
+  {
+    "file_offset": 3540778,
+    "va": "0xffff87ff8136072a",
+    "old": "00",
+    "new": "0f",
+    "reason": "jae 0x360811 (phys <= range.end -> 检查 lazy flags) 的 0F 前缀被零化",
+    "confidence": "high"
+  },
+  {
+    "file_offset": 3540897,
+    "va": "0xffff87ff813607a1",
+    "old": "00",
+    "new": "48",
+    "reason": "mov rcx,[rip+mem_section] 的 REX.W 前缀被零化 (48 8b 0d ...)",
+    "confidence": "high"
+  },
+  {
+    "file_offset": 3540933,
+    "va": "0xffff87ff813607c5",
+    "old": "00",
+    "new": "83",
+    "reason": "and eax,0x7f (section index) 的操作码被零化 (83 e0 7f)",
+    "confidence": "high"
+  },
+  {
+    "file_offset": 3540963,
+    "va": "0xffff87ff813607e3",
+    "old": "00",
+    "new": "a8",
+    "reason": "test al,8 (mem_section flags bit3 SECTION_IS_EARLY) 的操作码被零化 (a8 08)",
+    "confidence": "high"
+  },
+  {
+    "file_offset": 3541004,
+    "va": "0xffff87ff8136080c",
+    "old": "00",
+    "new": "e9",
+    "reason": "jmp 0x36076f (lazy lookup valid -> percpu_ref_tryget_live 快路径) 的操作码被零化",
+    "confidence": "high"
+  },
+  {
+    "file_offset": 3541269,
+    "va": "0xffff87ff81360915",
+    "old": "00",
+    "new": "90",
+    "reason": "NOP+90 (function 0x360910)",
+    "confidence": "high"
+  },
+  {
+    "file_offset": 3541301,
+    "va": "0xffff87ff81360935",
+    "old": "00",
+    "new": "90",
+    "reason": "NOP+90 (function 0x360930)",
+    "confidence": "high"
+  },
+  {
+    "file_offset": 3541315,
+    "va": "0xffff87ff81360943",
+    "old": "00",
+    "new": "31",
+    "reason": "xor ecx,ecx: 31 c9 被零化为 00 c9 (xa_store_range 的 NULL 参数)",
+    "confidence": "high"
+  },
+  {
+    "file_offset": 3541461,
+    "va": "0xffff87ff813609d5",
+    "old": "00",
+    "new": "90",
+    "reason": "NOP+90 (function 0x3609d0)",
+    "confidence": "high"
+  },
+  {
+    "file_offset": 3541491,
+    "va": "0xffff87ff813609f3",
+    "old": "00",
+    "new": "49",
+    "reason": "lea rdx,[r9+0x88]: 49 8d 91 ... 首字节被零化",
+    "confidence": "high"
+  },
+  {
+    "file_offset": 3541733,
+    "va": "0xffff87ff81360ae5",
+    "old": "00",
+    "new": "90",
+    "reason": "NOP+90 (function 0x360ae0)",
+    "confidence": "high"
+  },
+  {
+    "file_offset": 3541744,
+    "va": "0xffff87ff81360af0",
+    "old": "00",
+    "new": "0f",
+    "reason": "NOP 首字节 (free_zone_device_page)",
+    "confidence": "high"
+  },
+  {
+    "file_offset": 3541787,
+    "va": "0xffff87ff81360b1b",
+    "old": "00",
+    "new": "66",
+    "reason": "66 90 (2字节 nop/static branch) 首字节被零化为 00 90",
+    "confidence": "high"
+  },
+  {
+    "file_offset": 3541876,
+    "va": "0xffff87ff81360b74",
+    "old": "00",
+    "new": "5b",
+    "reason": "pop rbx: 5b c3 被零化为 00 c3",
+    "confidence": "high"
+  },
+  {
+    "file_offset": 3541924,
+    "va": "0xffff87ff81360ba4",
+    "old": "00",
+    "new": "75",
+    "reason": "jnz rel8 0x92 -> 0x360b38: 75 92 被零化为 00 92",
+    "confidence": "high"
+  },
+  {
+    "file_offset": 3542053,
+    "va": "0xffff87ff81360c25",
+    "old": "00",
+    "new": "90",
+    "reason": "NOP+90 (percpu release 回调)",
+    "confidence": "high"
+  },
+  {
+    "file_offset": 3542223,
+    "va": "0xffff87ff81360ccf",
+    "old": "00",
+    "new": "48",
+    "reason": "cmp qword [rip+disp],0: 48 83 3d ... 被零化",
+    "confidence": "high"
+  },
+  {
+    "file_offset": 3542237,
+    "va": "0xffff87ff81360cdd",
+    "old": "00",
+    "new": "41",
+    "reason": "push r12: 41 54 被零化",
+    "confidence": "high"
+  },
+  {
+    "file_offset": 3542271,
+    "va": "0xffff87ff81360cff",
+    "old": "48",
+    "new": "00",
+    "reason": "mov edx,0x48 (kzalloc size 0x48): ba 48 00 48 00 -> ba 48 00 00 00；0x48 是 2 字节前字节被复制",
+    "confidence": "medium-high"
+  },
+  {
+    "file_offset": 3542434,
+    "va": "0xffff87ff81360da2",
+    "old": "00",
+    "new": "4c",
+    "reason": "mov r12,[rdi+0x88] (4c 8b a7 88 00 00 00)",
+    "confidence": "high"
+  },
+  {
+    "file_offset": 3542515,
+    "va": "0xffff87ff81360df3",
+    "old": "00",
+    "new": "48",
+    "reason": "add rsp,0x40 (48 83 c4 40)",
+    "confidence": "high"
+  },
+  {
+    "file_offset": 3542556,
+    "va": "0xffff87ff81360e1c",
+    "old": "00",
+    "new": "e8",
+    "reason": "call 0xffff87ff812dbff0 (kmalloc_trace); e8 cf b1 f7 ff",
+    "confidence": "high"
+  },
+  {
+    "file_offset": 3542573,
+    "va": "0xffff87ff81360e2d",
+    "old": "00",
+    "new": "49",
+    "reason": "shr r13,9 (49 c1 ed 09) nr_subsections",
+    "confidence": "high"
+  },
+  {
+    "file_offset": 3542678,
+    "va": "0xffff87ff81360e96",
+    "old": "00",
+    "new": "48",
+    "reason": "movabs rdi,0x8000000000000163 (PAGE_KERNEL); or/and cc_mkdec 调用前首字节零化",
+    "confidence": "high"
+  },
+  {
+    "file_offset": 3542825,
+    "va": "0xffff87ff81360f29",
+    "old": "00",
+    "new": "f7",
+    "reason": "test edi,0x1fffff (2MB 对齐检查, f7 c7 ff ff 1f 00) 首字节零化",
+    "confidence": "high"
+  },
+  {
+    "file_offset": 3542840,
+    "va": "0xffff87ff81360f38",
+    "old": "00",
+    "new": "48",
+    "reason": "lea rsi,[rax+1] 首字节零化",
+    "confidence": "high"
+  },
+  {
+    "file_offset": 3542924,
+    "va": "0xffff87ff81360f8c",
+    "old": "00",
+    "new": "48",
+    "reason": "mov [rsp+8],rax 保存 range.start 首字节零化",
+    "confidence": "high"
+  },
+  {
+    "file_offset": 3543091,
+    "va": "0xffff87ff81361033",
+    "old": "00",
+    "new": "48",
+    "reason": "mov rax,[rbx+0x90] 读取 range.end 首字节零化",
+    "confidence": "high"
+  },
+  {
+    "file_offset": 3543123,
+    "va": "0xffff87ff81361053",
+    "old": "00",
+    "new": "e8",
+    "reason": "call 0xffff87ff8107cbe0 (track_pfn_remap) e8 首字节零化",
+    "confidence": "high"
+  },
+  {
+    "file_offset": 3543145,
+    "va": "0xffff87ff81361069",
+    "old": "00",
+    "new": "ba",
+    "reason": "mov edx,1 (mhp_range_allowed need_mapping 标志) ba 首字节零化",
+    "confidence": "high"
+  },
+  {
+    "file_offset": 3543162,
+    "va": "0xffff87ff8136107a",
+    "old": "00",
+    "new": "48",
+    "reason": "lea rsi,[rax+1] 首字节零化",
+    "confidence": "high"
+  },
+  {
+    "file_offset": 3543225,
+    "va": "0xffff87ff813610b9",
+    "old": "00",
+    "new": "48",
+    "reason": "test rcx,rcx (48 85 c9) 首字节零化",
+    "confidence": "high"
+  },
+  {
+    "file_offset": 3543234,
+    "va": "0xffff87ff813610c2",
+    "old": "00",
+    "new": "48",
+    "reason": "mov rax,rbp (48 89 e8) 首字节零化",
+    "confidence": "high"
+  },
+  {
+    "va": "0xffff87ff813610e9",
+    "old": "00",
+    "new": "f6",
+    "reason": "test byte [rax],8 (early_section 位检查) 首字节零化",
+    "confidence": "high",
+    "file_offset": 3543273
+  },
+  {
+    "va": "0xffff87ff8136110d",
+    "old": "00",
+    "new": "31",
+    "reason": "xor edi,edi (untrack_pfn 第一参数 vma=NULL) 首字节零化",
+    "confidence": "high",
+    "file_offset": 3543309
+  },
+  {
+    "va": "0xffff87ff813611e2",
+    "old": "00",
+    "new": "48",
+    "reason": "mov rbx,rax (保存 vmemmap struct page 起始地址) REX 前缀零化",
+    "confidence": "high",
+    "file_offset": 3543522
+  },
+  {
+    "file_offset": 3543541,
+    "va": "0xffff87ff813611f5",
+    "old": "00",
+    "new": "90",
+    "reason": "NOP+90 (ensure_lazy)",
+    "confidence": "high"
+  },
+  {
+    "file_offset": 3543560,
+    "va": "0xffff87ff81361208",
+    "old": "00",
+    "new": "41",
+    "reason": "push r15 (41 57) 首字节零化",
+    "confidence": "high"
+  },
+  {
+    "file_offset": 3543599,
+    "va": "0xffff87ff8136122f",
+    "old": "00",
+    "new": "48",
+    "reason": "cmp qword [rdi+0x10],rdx (48 39 57 10) 首字节零化",
+    "confidence": "high"
+  },
+  {
+    "file_offset": 3543647,
+    "va": "0xffff87ff8136125f",
+    "old": "00",
+    "new": "48",
+    "reason": "mov [rsp+0x18],rcx (48 89 4c 24 18) 保存 current",
+    "confidence": "high"
+  },
+  {
+    "file_offset": 3543688,
+    "va": "0xffff87ff81361288",
+    "old": "00",
+    "new": "44",
+    "reason": "mov ecx,r15d (44 89 f9) 子节位号",
+    "confidence": "high"
+  },
+  {
+    "file_offset": 3543703,
+    "va": "0xffff87ff81361297",
+    "old": "00",
+    "new": "4d",
+    "reason": "lea r12,[r14+0x38] (&lazy->lock) 首字节零化",
+    "confidence": "high"
+  },
+  {
+    "file_offset": 3544008,
+    "va": "0xffff87ff813613c8",
+    "old": "00",
+    "new": "89",
+    "reason": "mov [rsp+0x10],eax 保存 add_pages 返回错误码",
+    "confidence": "high"
+  },
+  {
+    "file_offset": 3544169,
+    "va": "0xffff87ff81361469",
+    "old": "00",
+    "new": "49",
+    "reason": "mov r15,rax (49 89 c7) 首字节被零化; 循环尾 jmp 0x36126a",
+    "confidence": "high"
+  },
+  {
+    "file_offset": 3544225,
+    "va": "0xffff87ff813614a1",
+    "old": "00",
+    "new": "31",
+    "reason": "xor ecx,ecx: 31 c9 被零化为 00 c9 (altmap=NULL)",
+    "confidence": "high"
+  },
+  {
+    "file_offset": 3544320,
+    "va": "0xffff87ff81361500",
+    "old": "00",
+    "new": "49",
+    "reason": "mov rdx,[r14] (lazy->pgmap): 49 8b 16 首字节被零化，与 0x3618a4 同模式",
+    "confidence": "high"
+  },
+  {
+    "file_offset": 3544343,
+    "va": "0xffff87ff81361517",
+    "old": "00",
+    "new": "48",
+    "reason": "mov rdi,[rsp+0x10] (48 8b 7c 24 10) 的 REX 前缀被零化",
+    "confidence": "high"
+  },
+  {
+    "file_offset": 3544353,
+    "va": "0xffff87ff81361521",
+    "old": "00",
+    "new": "e8",
+    "reason": "call 0xffff87ff81335ac0 (fill_subsection_map bit set): e8 9a 45 fd ff 首字节被零化",
+    "confidence": "high"
+  },
+  {
+    "file_offset": 3544551,
+    "va": "0xffff87ff813615e7",
+    "old": "00",
+    "new": "e8",
+    "reason": "call 0xffff87ff81d08ff0 (remove_pfn_range_from_zone): e8 04 7a 9a 00 首字节被零化",
+    "confidence": "high"
+  },
+  {
+    "file_offset": 3544750,
+    "va": "0xffff87ff813616ae",
+    "old": "00",
+    "new": "49",
+    "reason": "lea rbp,[r14+0x38] (&lazy->lock) 首字节零化",
+    "confidence": "high"
+  },
+  {
+    "file_offset": 3545021,
+    "va": "0xffff87ff813617bd",
+    "old": "00",
+    "new": "e8",
+    "reason": "call 0xffff87ff81d08ff0 (remove_pfn_range_from_zone) e8 首字节零化",
+    "confidence": "high"
+  },
+  {
+    "file_offset": 3545103,
+    "va": "0xffff87ff8136180f",
+    "old": "00",
+    "new": "48",
+    "reason": "mov rdi,[rbp+0x88] (pgmap->range.start) 首字节零化",
+    "confidence": "high"
+  },
+  {
+    "file_offset": 3545134,
+    "va": "0xffff87ff8136182e",
+    "old": "00",
+    "new": "48",
+    "reason": "mov rsi,[rbp+0x88] (pgmap->range.start) 首字节零化",
+    "confidence": "high"
+  },
+  {
+    "file_offset": 3545148,
+    "va": "0xffff87ff8136183c",
+    "old": "00",
+    "new": "48",
+    "reason": "lea rdx,[rax+1] (range.end+1) 首字节零化",
+    "confidence": "high"
+  },
+  {
+    "file_offset": 8865589,
+    "va": "0xffff87ff81874735",
+    "old": "00",
+    "new": "90",
+    "reason": "pmem_attach_disk 16B 对齐入口 NOP 后 90 被零化 (0f 1f 44 00 00 00 55 -> 0f 1f 44 00 00 90 55)",
+    "confidence": "high"
+  },
+  {
+    "file_offset": 8866351,
+    "va": "0xffff87ff81874a2f",
+    "old": "00",
+    "new": "48",
+    "reason": "pmem_attach_disk 读取 dax_ops 的 lea rsi 的 REX.W 前缀 0x48 被零化，目标为 dax_operations@0xffff87ff8231f340；修复后可确认 alloc_dax(pmem,&pmem_dax_ops)",
+    "confidence": "high"
+  }
+]

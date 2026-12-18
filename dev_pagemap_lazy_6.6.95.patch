@@ -1,0 +1,716 @@
+diff --git a/arch/x86/include/asm/pgtable.h b/arch/x86/include/asm/pgtable.h
+index d03fe4f..e9f707c 100644
+--- a/arch/x86/include/asm/pgtable.h
++++ b/arch/x86/include/asm/pgtable.h
+@@ -1194,6 +1194,9 @@ extern void memblock_find_dma_reserve(void);
+ void __init poking_init(void);
+ unsigned long init_memory_mapping(unsigned long start,
+ 				  unsigned long end, pgprot_t prot);
++void arch_pagemap_map_range(unsigned long start, unsigned long size,
++			    pgprot_t prot);
++void arch_pagemap_unmap_range(unsigned long start, unsigned long size);
+ 
+ #ifdef CONFIG_X86_64
+ extern pgd_t trampoline_pgd_entry;
+diff --git a/arch/x86/mm/init_64.c b/arch/x86/mm/init_64.c
+index 11eb93e..73adbec 100644
+--- a/arch/x86/mm/init_64.c
++++ b/arch/x86/mm/init_64.c
+@@ -1269,6 +1269,17 @@ kernel_physical_mapping_remove(unsigned long start, unsigned long end)
+ 	remove_pagetable(start, end, true, NULL);
+ }
+ 
++void arch_pagemap_map_range(unsigned long start, unsigned long size,
++			    pgprot_t prot)
++{
++	init_memory_mapping(start, start + size, prot);
++}
++
++void __ref arch_pagemap_unmap_range(unsigned long start, unsigned long size)
++{
++	kernel_physical_mapping_remove(start, start + size);
++}
++
+ void __ref arch_remove_memory(u64 start, u64 size, struct vmem_altmap *altmap)
+ {
+ 	unsigned long start_pfn = start >> PAGE_SHIFT;
+diff --git a/drivers/nvdimm/pmem.c b/drivers/nvdimm/pmem.c
+index 4e8fdcb..542123c 100644
+--- a/drivers/nvdimm/pmem.c
++++ b/drivers/nvdimm/pmem.c
+@@ -99,8 +99,17 @@ static long __pmem_clear_poison(struct pmem_device *pmem,
+ 		phys_addr_t offset, unsigned int len)
+ {
+ 	phys_addr_t phys = pmem_to_phys(pmem, offset);
+-	long cleared = nvdimm_clear_poison(to_dev(pmem), phys, len);
++	long cleared;
++
++	if (pmem->lazy) {
++		unsigned long pfn = PHYS_PFN(phys);
++		unsigned long nr = PHYS_PFN(phys + len + PAGE_SIZE - 1) - pfn;
++		int ret = dev_pagemap_ensure_lazy(pmem->lazy, pfn, nr);
+ 
++		if (ret < 0)
++			return ret;
++	}
++	cleared = nvdimm_clear_poison(to_dev(pmem), phys, len);
+ 	if (cleared > 0) {
+ 		pmem_mkpage_present(pmem, offset, cleared);
+ 		arch_invalidate_pmem(pmem->virt_addr + offset, len);
+@@ -306,8 +315,17 @@ static long pmem_dax_direct_access(struct dax_device *dax_dev,
+ 		void **kaddr, pfn_t *pfn)
+ {
+ 	struct pmem_device *pmem = dax_get_private(dax_dev);
++	long len = __pmem_direct_access(pmem, pgoff, nr_pages, mode, kaddr, pfn);
++
++	if (len > 0 && pfn && pmem->lazy) {
++		long nr = min_t(long, len, nr_pages);
++		int ret = dev_pagemap_ensure_lazy(pmem->lazy, pfn_t_to_pfn(*pfn),
++						  nr);
+ 
+-	return __pmem_direct_access(pmem, pgoff, nr_pages, mode, kaddr, pfn);
++		if (ret)
++			return ret;
++	}
++	return len;
+ }
+ 
+ /*
+@@ -431,6 +449,11 @@ static void pmem_release_disk(void *__pmem)
+ 	put_disk(pmem->disk);
+ }
+ 
++static void pmem_lazy_release(void *data)
++{
++	dev_pagemap_release_lazy(data);
++}
++
+ static int pmem_pagemap_memory_failure(struct dev_pagemap *pgmap,
+ 		unsigned long pfn, unsigned long nr_pages, int mf_flags)
+ {
+@@ -522,7 +545,22 @@ static int pmem_attach_disk(struct device *dev,
+ 		pmem->pgmap.nr_range = 1;
+ 		pmem->pgmap.type = MEMORY_DEVICE_FS_DAX;
+ 		pmem->pgmap.ops = &fsdax_pagemap_ops;
+-		addr = devm_memremap_pages(dev, &pmem->pgmap);
++		if (test_bit(ND_REGION_LAZY_PAGEMAP, &nd_region->flags)) {
++			struct dev_pagemap_lazy *lazy;
++
++			lazy = dev_pagemap_create_lazy(&pmem->pgmap, nid, &addr);
++			if (IS_ERR(lazy)) {
++				rc = PTR_ERR(lazy);
++				goto out;
++			}
++			if (devm_add_action_or_reset(dev, pmem_lazy_release, lazy)) {
++				rc = -ENOMEM;
++				goto out;
++			}
++			pmem->lazy = lazy;
++		} else {
++			addr = devm_memremap_pages(dev, &pmem->pgmap);
++		}
+ 		pmem->pfn_flags |= PFN_MAP;
+ 		bb_range = pmem->pgmap.range;
+ 	} else {
+@@ -575,6 +613,14 @@ static int pmem_attach_disk(struct device *dev,
+ 	rc = device_add_disk(dev, disk, pmem_attribute_groups);
+ 	if (rc)
+ 		goto out_remove_host;
++	if (pmem->lazy) {
++		rc = dev_pagemap_add_lazy_stats(pmem->lazy, disk->disk_name);
++		if (rc) {
++			dev_warn(dev, "failed to create lazy pagemap stats: %d\n", rc);
++			del_gendisk(disk);
++			goto out_remove_host;
++		}
++	}
+ 	if (devm_add_action_or_reset(dev, pmem_release_disk, pmem))
+ 		return -ENOMEM;
+ 
+diff --git a/drivers/nvdimm/pmem.h b/drivers/nvdimm/pmem.h
+index 392b0b3..f55623a 100644
+--- a/drivers/nvdimm/pmem.h
++++ b/drivers/nvdimm/pmem.h
+@@ -27,6 +27,7 @@ struct pmem_device {
+ 	struct dax_device	*dax_dev;
+ 	struct gendisk		*disk;
+ 	struct dev_pagemap	pgmap;
++	struct dev_pagemap_lazy *lazy;
+ };
+ 
+ long __pmem_direct_access(struct pmem_device *pmem, pgoff_t pgoff,
+diff --git a/drivers/nvdimm/virtio_pmem.c b/drivers/nvdimm/virtio_pmem.c
+index a92eb17..3b42068 100644
+--- a/drivers/nvdimm/virtio_pmem.c
++++ b/drivers/nvdimm/virtio_pmem.c
+@@ -9,6 +9,10 @@
+ #include "virtio_pmem.h"
+ #include "nd.h"
+ 
++static bool lazy_pagemap;
++module_param(lazy_pagemap, bool, 0444);
++MODULE_PARM_DESC(lazy_pagemap, "Use lazy per-subsection dev_pagemap mapping");
++
+ static struct virtio_device_id id_table[] = {
+ 	{ VIRTIO_ID_PMEM, VIRTIO_DEV_ANY_ID },
+ 	{ 0 },
+@@ -91,6 +95,8 @@ static int virtio_pmem_probe(struct virtio_device *vdev)
+ 	ndr_desc.provider_data = vdev;
+ 	set_bit(ND_REGION_PAGEMAP, &ndr_desc.flags);
+ 	set_bit(ND_REGION_ASYNC, &ndr_desc.flags);
++	if (lazy_pagemap)
++		set_bit(ND_REGION_LAZY_PAGEMAP, &ndr_desc.flags);
+ 	/*
+ 	 * The NVDIMM region could be available before the
+ 	 * virtio_device_ready() that is called by
+diff --git a/include/linux/libnvdimm.h b/include/linux/libnvdimm.h
+index e772aae..787532f 100644
+--- a/include/linux/libnvdimm.h
++++ b/include/linux/libnvdimm.h
+@@ -70,6 +70,9 @@ enum {
+ 	/* Region was created by CXL subsystem */
+ 	ND_REGION_CXL = 4,
+ 
++	/* Region uses lazy dev_pagemap subsection mapping */
++	ND_REGION_LAZY_PAGEMAP = 5,
++
+ 	/* mark newly adjusted resources as requiring a label update */
+ 	DPA_RESOURCE_ADJUSTED = 1 << 0,
+ };
+diff --git a/include/linux/memremap.h b/include/linux/memremap.h
+index 1314d9c..ba5c2cd 100644
+--- a/include/linux/memremap.h
++++ b/include/linux/memremap.h
+@@ -6,6 +6,8 @@
+ #include <linux/range.h>
+ #include <linux/ioport.h>
+ #include <linux/percpu-refcount.h>
++#include <linux/mutex.h>
++#include <linux/xarray.h>
+ 
+ struct resource;
+ struct device;
+@@ -102,6 +104,22 @@ struct dev_pagemap_ops {
+ };
+ 
+ #define PGMAP_ALTMAP_VALID	(1 << 0)
++#define PGMAP_FL_LAZY		(1 << 1)
++
++struct dev_pagemap_lazy {
++	struct dev_pagemap *pgmap;
++	unsigned long start_pfn;
++	unsigned long end_pfn;
++	unsigned long nr_subsections;
++	unsigned long *ready;
++	struct xarray active;
++	struct mutex lock;
++	atomic_long_t active_subsections;
++	atomic_long_t failures;
++	void *sysfs;
++	bool dying;
++	int nid;
++};
+ 
+ /**
+  * struct dev_pagemap - metadata for ZONE_DEVICE mappings
+@@ -196,6 +214,13 @@ struct dev_pagemap *get_dev_pagemap(unsigned long pfn,
+ 		struct dev_pagemap *pgmap);
+ bool pgmap_pfn_valid(struct dev_pagemap *pgmap, unsigned long pfn);
+ 
++struct dev_pagemap_lazy *dev_pagemap_create_lazy(struct dev_pagemap *pgmap,
++		int nid, void **kaddr);
++void dev_pagemap_release_lazy(struct dev_pagemap_lazy *lazy);
++int dev_pagemap_ensure_lazy(struct dev_pagemap_lazy *lazy,
++		unsigned long start_pfn, unsigned long nr_pages);
++int dev_pagemap_add_lazy_stats(struct dev_pagemap_lazy *lazy, const char *name);
++
+ unsigned long vmem_altmap_offset(struct vmem_altmap *altmap);
+ void vmem_altmap_free(struct vmem_altmap *altmap, unsigned long nr_pfns);
+ unsigned long memremap_compat_align(void);
+diff --git a/mm/memremap.c b/mm/memremap.c
+index bee8556..ac08d82 100644
+--- a/mm/memremap.c
++++ b/mm/memremap.c
+@@ -1,17 +1,22 @@
+ // SPDX-License-Identifier: GPL-2.0
+ /* Copyright(c) 2015 Intel Corporation. All rights reserved. */
+ #include <linux/device.h>
++#include <linux/bitmap.h>
+ #include <linux/io.h>
++#include <linux/kobject.h>
+ #include <linux/kasan.h>
+ #include <linux/memory_hotplug.h>
+ #include <linux/memremap.h>
+ #include <linux/pfn_t.h>
++#include <linux/slab.h>
+ #include <linux/swap.h>
+ #include <linux/mmzone.h>
+ #include <linux/swapops.h>
++#include <linux/sysfs.h>
+ #include <linux/types.h>
+ #include <linux/wait_bit.h>
+ #include <linux/xarray.h>
++#include <asm/pgtable.h>
+ #include "internal.h"
+ 
+ static DEFINE_XARRAY(pgmap_array);
+@@ -79,10 +84,29 @@ static unsigned long pfn_first(struct dev_pagemap *pgmap, int range_id)
+ 	return pfn + vmem_altmap_offset(pgmap_altmap(pgmap));
+ }
+ 
++static bool lazy_pfn_live(unsigned long pfn)
++{
++	struct mem_section *ms;
++
++	if (pfn >> 52)
++		return false;
++	if (pfn_to_section_nr(pfn) >= NR_MEM_SECTIONS)
++		return false;
++	ms = __nr_to_section(pfn_to_section_nr(pfn));
++	if (!valid_section(ms))
++		return false;
++	if (!early_section(ms) && !pfn_section_valid(ms, pfn))
++		return false;
++	return true;
++}
++
+ bool pgmap_pfn_valid(struct dev_pagemap *pgmap, unsigned long pfn)
+ {
+ 	int i;
+ 
++	if ((pgmap->flags & PGMAP_FL_LAZY) && !lazy_pfn_live(pfn))
++		return false;
++
+ 	for (i = 0; i < pgmap->nr_range; i++) {
+ 		struct range *range = &pgmap->ranges[i];
+ 
+@@ -154,6 +178,401 @@ void memunmap_pages(struct dev_pagemap *pgmap)
+ }
+ EXPORT_SYMBOL_GPL(memunmap_pages);
+ 
++static void dev_pagemap_percpu_release(struct percpu_ref *ref);
++
++struct dev_pagemap_lazy *dev_pagemap_create_lazy(struct dev_pagemap *pgmap,
++		int nid, void **kaddr)
++{
++	struct dev_pagemap_lazy *lazy;
++	struct mhp_params params = {
++		.pgprot = pgprot_decrypted(PAGE_KERNEL),
++	};
++	struct range *range;
++	unsigned long start_pfn, end_pfn, size, sec, sec_end;
++	int ret;
++
++	if (!pgmap || !kaddr)
++		return ERR_PTR(-EINVAL);
++	if (pgmap->type != MEMORY_DEVICE_FS_DAX || pgmap->nr_range != 1 ||
++	    pgmap->vmemmap_shift || (pgmap->flags & PGMAP_ALTMAP_VALID))
++		return ERR_PTR(-EINVAL);
++
++	range = &pgmap->range;
++	if (range->end < range->start)
++		return ERR_PTR(-EINVAL);
++	start_pfn = PHYS_PFN(range->start);
++	end_pfn = PHYS_PFN(range->end) + 1;
++	size = range_len(range);
++	if (!start_pfn || end_pfn <= start_pfn ||
++	    !IS_ALIGNED(start_pfn, PAGES_PER_SUBSECTION) ||
++	    !IS_ALIGNED(end_pfn - start_pfn, PAGES_PER_SUBSECTION))
++		return ERR_PTR(-EINVAL);
++
++	if (region_intersects(range->start, size, IORESOURCE_SYSTEM_RAM,
++			IORES_DESC_NONE) != REGION_DISJOINT)
++		return ERR_PTR(-ENOENT);
++
++	lazy = kzalloc(sizeof(*lazy), GFP_KERNEL);
++	if (!lazy)
++		return ERR_PTR(-ENOMEM);
++	lazy->pgmap = pgmap;
++	lazy->start_pfn = start_pfn;
++	lazy->end_pfn = end_pfn;
++	lazy->nr_subsections = (end_pfn - start_pfn) >> PFN_SUBSECTION_SHIFT;
++	lazy->ready = bitmap_zalloc(lazy->nr_subsections, GFP_KERNEL);
++	if (!lazy->ready) {
++		ret = -ENOMEM;
++		goto err_free_lazy;
++	}
++	xa_init(&lazy->active);
++	mutex_init(&lazy->lock);
++	lazy->nid = nid;
++
++	init_completion(&pgmap->done);
++	ret = percpu_ref_init(&pgmap->ref, dev_pagemap_percpu_release, 0,
++			GFP_KERNEL);
++	if (ret)
++		goto err_ready;
++
++	pgmap->flags |= PGMAP_FL_LAZY;
++	devmap_managed_enable_get(pgmap);
++
++	if (xa_load(&pgmap_array, start_pfn) ||
++	    xa_load(&pgmap_array, end_pfn - 1)) {
++		ret = -ENOMEM;
++		goto err_ref_flags;
++	}
++	ret = xa_err(xa_store_range(&pgmap_array, start_pfn, end_pfn - 1,
++				    pgmap, GFP_KERNEL));
++	if (ret)
++		goto err_ref_flags;
++
++	ret = track_pfn_remap(NULL, &params.pgprot, start_pfn, 0, size);
++	if (ret)
++		goto err_array;
++	if (!mhp_range_allowed(range->start, size, true)) {
++		ret = -EINVAL;
++		goto err_untrack;
++	}
++
++	mem_hotplug_begin();
++	sec = start_pfn >> PFN_SECTION_SHIFT;
++	sec_end = (end_pfn - 1) >> PFN_SECTION_SHIFT;
++	for (; sec <= sec_end; sec++) {
++		struct mem_section *ms = __nr_to_section(sec);
++
++		if (ms && early_section(ms)) {
++			ret = -EINVAL;
++			mem_hotplug_done();
++			goto err_untrack;
++		}
++	}
++	arch_pagemap_map_range(range->start, size, params.pgprot);
++	mem_hotplug_done();
++	*kaddr = __va(range->start);
++	return lazy;
++
++err_untrack:
++	untrack_pfn(NULL, start_pfn, size, true);
++err_array:
++	pgmap_array_delete(range);
++err_ref_flags:
++	percpu_ref_kill_and_confirm(&pgmap->ref, NULL);
++	wait_for_completion(&pgmap->done);
++	percpu_ref_exit(&pgmap->ref);
++	pgmap->flags &= ~PGMAP_FL_LAZY;
++	devmap_managed_enable_put(pgmap);
++err_ready:
++	xa_destroy(&lazy->active);
++	kfree(lazy->ready);
++err_free_lazy:
++	kfree(lazy);
++	return ERR_PTR(ret);
++}
++EXPORT_SYMBOL_GPL(dev_pagemap_create_lazy);
++struct dev_pagemap_lazy_sysfs {
++	struct kobject kobj;
++	struct dev_pagemap_lazy *lazy;
++};
++
++enum dev_pagemap_lazy_stat {
++	LAZY_STAT_TOTAL_SUBSECTIONS,
++	LAZY_STAT_ACTIVE_SUBSECTIONS,
++	LAZY_STAT_ACTIVE_BYTES,
++	LAZY_STAT_FAILURES,
++};
++
++struct dev_pagemap_lazy_attribute {
++	struct kobj_attribute kattr;
++	enum dev_pagemap_lazy_stat stat;
++};
++
++static ssize_t dev_pagemap_lazy_stat_show(struct kobject *kobj,
++		struct kobj_attribute *attr, char *buf)
++{
++	struct dev_pagemap_lazy_sysfs *sysfs =
++		container_of(kobj, struct dev_pagemap_lazy_sysfs, kobj);
++	struct dev_pagemap_lazy_attribute *lazy_attr =
++		container_of(attr, struct dev_pagemap_lazy_attribute, kattr);
++	struct dev_pagemap_lazy *lazy = sysfs->lazy;
++	u64 value;
++
++	switch (lazy_attr->stat) {
++	case LAZY_STAT_TOTAL_SUBSECTIONS:
++		value = lazy->nr_subsections;
++		break;
++	case LAZY_STAT_ACTIVE_SUBSECTIONS:
++		value = atomic_long_read(&lazy->active_subsections);
++		break;
++	case LAZY_STAT_ACTIVE_BYTES:
++		value = (u64)atomic_long_read(&lazy->active_subsections) *
++			SUBSECTION_SIZE;
++		break;
++	case LAZY_STAT_FAILURES:
++		value = atomic_long_read(&lazy->failures);
++		break;
++	default:
++		return -EINVAL;
++	}
++	return sysfs_emit(buf, "%llu\n", value);
++}
++
++#define LAZY_ATTR(_name, _stat) \
++	static struct dev_pagemap_lazy_attribute lazy_attr_##_name = { \
++		.kattr = { \
++			.attr = { .name = #_name, .mode = 0444 }, \
++			.show = dev_pagemap_lazy_stat_show, \
++		}, \
++		.stat = _stat, \
++	}
++
++LAZY_ATTR(total_subsections, LAZY_STAT_TOTAL_SUBSECTIONS);
++LAZY_ATTR(active_subsections, LAZY_STAT_ACTIVE_SUBSECTIONS);
++LAZY_ATTR(active_bytes, LAZY_STAT_ACTIVE_BYTES);
++LAZY_ATTR(failures, LAZY_STAT_FAILURES);
++
++static struct attribute *lazy_pagemap_attrs[] = {
++	&lazy_attr_total_subsections.kattr.attr,
++	&lazy_attr_active_subsections.kattr.attr,
++	&lazy_attr_active_bytes.kattr.attr,
++	&lazy_attr_failures.kattr.attr,
++	NULL,
++};
++
++static const struct attribute_group lazy_pagemap_attr_group = {
++	.attrs = lazy_pagemap_attrs,
++};
++
++static const struct attribute_group *lazy_pagemap_attr_groups[] = {
++	&lazy_pagemap_attr_group,
++	NULL,
++};
++
++static void dev_pagemap_lazy_sysfs_release(struct kobject *kobj)
++{
++	struct dev_pagemap_lazy_sysfs *sysfs =
++		container_of(kobj, struct dev_pagemap_lazy_sysfs, kobj);
++
++	kfree(sysfs);
++}
++
++static const struct kobj_type dev_pagemap_lazy_ktype = {
++	.release = dev_pagemap_lazy_sysfs_release,
++	.sysfs_ops = &kobj_sysfs_ops,
++	.default_groups = lazy_pagemap_attr_groups,
++};
++
++static struct kobject *lazy_pagemap_kobj;
++static DEFINE_MUTEX(lazy_pagemap_sysfs_lock);
++
++int dev_pagemap_add_lazy_stats(struct dev_pagemap_lazy *lazy, const char *name)
++{
++	struct dev_pagemap_lazy_sysfs *sysfs;
++	int ret;
++
++	if (!lazy || !name || !name[0])
++		return -EINVAL;
++	if (lazy->sysfs)
++		return -EEXIST;
++
++	mutex_lock(&lazy_pagemap_sysfs_lock);
++	if (!lazy_pagemap_kobj)
++		lazy_pagemap_kobj = kobject_create_and_add("lazy_pagemap",
++							   kernel_kobj);
++	mutex_unlock(&lazy_pagemap_sysfs_lock);
++	if (!lazy_pagemap_kobj)
++		return -ENOMEM;
++
++	sysfs = kzalloc(sizeof(*sysfs), GFP_KERNEL);
++	if (!sysfs)
++		return -ENOMEM;
++	sysfs->lazy = lazy;
++	ret = kobject_init_and_add(&sysfs->kobj, &dev_pagemap_lazy_ktype,
++				   lazy_pagemap_kobj, "%s", name);
++	if (ret) {
++		kobject_put(&sysfs->kobj);
++		return ret;
++	}
++	lazy->sysfs = sysfs;
++	return 0;
++}
++EXPORT_SYMBOL_GPL(dev_pagemap_add_lazy_stats);
++
++struct dev_pagemap_lazy_entry {
++	unsigned long pfn;
++};
++
++int dev_pagemap_ensure_lazy(struct dev_pagemap_lazy *lazy,
++		unsigned long start_pfn, unsigned long nr_pages)
++{
++	struct dev_pagemap_lazy_entry *entry;
++	struct mem_section *ms;
++	struct zone *zone;
++	unsigned long first, last, idx, pfn, end_pfn;
++	int nid, ret;
++	void *stored;
++
++	if (!lazy || !nr_pages || start_pfn > ULONG_MAX - nr_pages + 1)
++		return -EINVAL;
++	end_pfn = start_pfn + nr_pages;
++	if (start_pfn < lazy->start_pfn || end_pfn > lazy->end_pfn)
++		return -ERANGE;
++
++	first = (start_pfn - lazy->start_pfn) >> PFN_SUBSECTION_SHIFT;
++	last = (end_pfn - 1 - lazy->start_pfn) >> PFN_SUBSECTION_SHIFT;
++
++	for (idx = first; idx <= last; idx++) {
++		if (test_bit(idx, lazy->ready))
++			continue;
++		mutex_lock(&lazy->lock);
++		if (test_bit(idx, lazy->ready)) {
++			mutex_unlock(&lazy->lock);
++			continue;
++		}
++		if (lazy->dying) {
++			mutex_unlock(&lazy->lock);
++			return -ENOENT;
++		}
++
++		pfn = lazy->start_pfn + (idx << PFN_SUBSECTION_SHIFT);
++		entry = kmalloc(sizeof(*entry), GFP_KERNEL);
++		if (!entry) {
++			atomic_long_inc(&lazy->failures);
++			mutex_unlock(&lazy->lock);
++			return -ENOMEM;
++		}
++		entry->pfn = pfn;
++		stored = xa_store(&lazy->active, idx, entry, GFP_KERNEL);
++		if (xa_is_err(stored)) {
++			ret = xa_err(stored);
++			kfree(entry);
++			atomic_long_inc(&lazy->failures);
++			mutex_unlock(&lazy->lock);
++			return ret;
++		}
++
++		nid = lazy->nid < 0 ? numa_mem_id() : lazy->nid;
++		mem_hotplug_begin();
++		ret = sparse_add_section(nid, pfn, PAGES_PER_SUBSECTION, NULL,
++					 lazy->pgmap);
++		if (ret) {
++			mem_hotplug_done();
++			xa_erase(&lazy->active, idx);
++			kfree(entry);
++			atomic_long_inc(&lazy->failures);
++			mutex_unlock(&lazy->lock);
++			return ret;
++		}
++
++		ms = __pfn_to_section(pfn);
++		if (ms->usage)
++			clear_bit(subsection_map_index(pfn),
++				  &ms->usage->subsection_map[0]);
++		zone = &NODE_DATA(nid)->node_zones[ZONE_DEVICE];
++		move_pfn_range_to_zone(zone, pfn, PAGES_PER_SUBSECTION, NULL,
++				       MIGRATE_MOVABLE);
++		memmap_init_zone_device(zone, pfn, PAGES_PER_SUBSECTION,
++					lazy->pgmap);
++		if (ms->usage)
++			set_bit(subsection_map_index(pfn),
++				&ms->usage->subsection_map[0]);
++		percpu_ref_get_many(&lazy->pgmap->ref, PAGES_PER_SUBSECTION);
++		mem_hotplug_done();
++
++		set_bit(idx, lazy->ready);
++		atomic_long_inc(&lazy->active_subsections);
++		mutex_unlock(&lazy->lock);
++	}
++	return 0;
++}
++EXPORT_SYMBOL_GPL(dev_pagemap_ensure_lazy);
++
++void dev_pagemap_release_lazy(struct dev_pagemap_lazy *lazy)
++{
++	struct dev_pagemap_lazy_sysfs *sysfs;
++	struct dev_pagemap_lazy_entry *entry;
++	unsigned long active_pages = 0, idx;
++	int bit;
++
++	if (!lazy)
++		return;
++	sysfs = lazy->sysfs;
++	if (sysfs) {
++		lazy->sysfs = NULL;
++		kobject_del(&sysfs->kobj);
++		kobject_put(&sysfs->kobj);
++	}
++
++	mutex_lock(&lazy->lock);
++	lazy->dying = true;
++	for_each_set_bit(bit, lazy->ready, lazy->nr_subsections) {
++		clear_bit(bit, lazy->ready);
++		active_pages += PAGES_PER_SUBSECTION;
++	}
++	mutex_unlock(&lazy->lock);
++
++	percpu_ref_kill_and_confirm(&lazy->pgmap->ref, NULL);
++	if (active_pages)
++		percpu_ref_put_many(&lazy->pgmap->ref, active_pages);
++	wait_for_completion(&lazy->pgmap->done);
++
++	idx = 0;
++	for (;;) {
++		unsigned long pfn;
++		struct page *page;
++		struct zone *zone;
++
++		entry = xa_find(&lazy->active, &idx, ULONG_MAX, XA_PRESENT);
++		if (!entry)
++			break;
++		pfn = entry->pfn;
++		page = pfn_to_page(pfn);
++		zone = page_zone(page);
++		mem_hotplug_begin();
++		remove_pfn_range_from_zone(zone, pfn, PAGES_PER_SUBSECTION);
++		sparse_remove_section(pfn, PAGES_PER_SUBSECTION, NULL);
++		mem_hotplug_done();
++		xa_erase(&lazy->active, idx);
++		kfree(entry);
++		atomic_long_dec(&lazy->active_subsections);
++		idx++;
++	}
++
++	mem_hotplug_begin();
++	arch_pagemap_unmap_range(lazy->pgmap->range.start,
++				 range_len(&lazy->pgmap->range));
++	mem_hotplug_done();
++	untrack_pfn(NULL, lazy->start_pfn, range_len(&lazy->pgmap->range), true);
++	pgmap_array_delete(&lazy->pgmap->range);
++	percpu_ref_exit(&lazy->pgmap->ref);
++	lazy->pgmap->flags &= ~PGMAP_FL_LAZY;
++	devmap_managed_enable_put(lazy->pgmap);
++	xa_destroy(&lazy->active);
++	kfree(lazy->ready);
++	kfree(lazy);
++}
++EXPORT_SYMBOL_GPL(dev_pagemap_release_lazy);
++
+ static void devm_memremap_pages_release(void *data)
+ {
+ 	memunmap_pages(data);
+@@ -452,14 +871,25 @@ struct dev_pagemap *get_dev_pagemap(unsigned long pfn,
+ 	 * In the cached case we're already holding a live reference.
+ 	 */
+ 	if (pgmap) {
+-		if (phys >= pgmap->range.start && phys <= pgmap->range.end)
+-			return pgmap;
++		if (phys >= pgmap->range.start && phys <= pgmap->range.end) {
++			if (!(pgmap->flags & PGMAP_FL_LAZY))
++				return pgmap;
++			rcu_read_lock();
++			if (lazy_pfn_live(PHYS_PFN(phys))) {
++				rcu_read_unlock();
++				return pgmap;
++			}
++			rcu_read_unlock();
++		}
+ 		put_dev_pagemap(pgmap);
+ 	}
+ 
+ 	/* fall back to slow path lookup */
+ 	rcu_read_lock();
+ 	pgmap = xa_load(&pgmap_array, PHYS_PFN(phys));
++	if (pgmap && (pgmap->flags & PGMAP_FL_LAZY) &&
++	    !lazy_pfn_live(PHYS_PFN(phys)))
++		pgmap = NULL;
+ 	if (pgmap && !percpu_ref_tryget_live_rcu(&pgmap->ref))
+ 		pgmap = NULL;
+ 	rcu_read_unlock();

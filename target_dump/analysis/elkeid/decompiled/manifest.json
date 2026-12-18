@@ -1,0 +1,226 @@
+[
+ {
+  "name": "filter_ioctl_internal",
+  "va": "0xffffffffc02cc470",
+  "size": 3127,
+  "ok": true,
+  "lines": 609
+ },
+ {
+  "name": "filter_ioctl",
+  "va": "0xffffffffc02ce9d0",
+  "size": 827,
+  "ok": true,
+  "lines": 154
+ },
+ {
+  "name": "filter_store",
+  "va": "0xffffffffc02ce800",
+  "size": 451,
+  "ok": true,
+  "lines": 87
+ },
+ {
+  "name": "filter_exit",
+  "va": "0xffffffffc02cdf50",
+  "size": 867,
+  "ok": true,
+  "lines": 178
+ },
+ {
+  "name": "execve_exe_check",
+  "va": "0xffffffffc02cbc50",
+  "size": 153,
+  "ok": true,
+  "lines": 28
+ },
+ {
+  "name": "execve_argv_check",
+  "va": "0xffffffffc02cbcf0",
+  "size": 147,
+  "ok": true,
+  "lines": 30
+ },
+ {
+  "name": "rule_check",
+  "va": "0xffffffffc02cbf00",
+  "size": 386,
+  "ok": true,
+  "lines": 78
+ },
+ {
+  "name": "rule_enum.constprop.0",
+  "va": "0xffffffffc02cbd90",
+  "size": 184,
+  "ok": true,
+  "lines": 43
+ },
+ {
+  "name": "image_md5_check",
+  "va": "0xffffffffc02cc390",
+  "size": 212,
+  "ok": true,
+  "lines": 54
+ },
+ {
+  "name": "image_md5_enum",
+  "va": "0xffffffffc02cc090",
+  "size": 280,
+  "ok": true,
+  "lines": 94
+ },
+ {
+  "name": "print_execve_allowlist",
+  "va": "0xffffffffc02cc2a0",
+  "size": 235,
+  "ok": true,
+  "lines": 44
+ },
+ {
+  "name": "print_argv_allowlist",
+  "va": "0xffffffffc02cc1b0",
+  "size": 235,
+  "ok": true,
+  "lines": 44
+ },
+ {
+  "name": "smith_is_trusted_agent",
+  "va": "0xffffffffc02d0680",
+  "size": 104,
+  "ok": true,
+  "lines": 26
+ },
+ {
+  "name": "trace_read_pipe",
+  "va": "0xffffffffc02b1610",
+  "size": 706,
+  "ok": true,
+  "lines": 113
+ },
+ {
+  "name": "trace_get_control",
+  "va": "0xffffffffc02b1250",
+  "size": 523,
+  "ok": true,
+  "lines": 64
+ },
+ {
+  "name": "trace_set_control",
+  "va": "0xffffffffc02b10c0",
+  "size": 290,
+  "ok": true,
+  "lines": 51
+ },
+ {
+  "name": "trace_ioctl_pipe",
+  "va": "0xffffffffc02b1460",
+  "size": 425,
+  "ok": true,
+  "lines": 198
+ },
+ {
+  "name": "trace_release_pipe",
+  "va": "0xffffffffc02b1020",
+  "size": 156,
+  "ok": true,
+  "lines": 32
+ },
+ {
+  "name": "trace_is_empty",
+  "va": "0xffffffffc02b11f0",
+  "size": 87,
+  "ok": true,
+  "lines": 18
+ },
+ {
+  "name": "anti_rootkit_worker",
+  "va": "0xffffffffc02cb450",
+  "size": 1659,
+  "ok": true,
+  "lines": 218
+ },
+ {
+  "name": "find_hidden_module",
+  "va": "0xffffffffc02cb3c0",
+  "size": 139,
+  "ok": true,
+  "lines": 22
+ },
+ {
+  "name": "anti_rootkit_exit",
+  "va": "0xffffffffc02cb390",
+  "size": 33,
+  "ok": true,
+  "lines": 10
+ },
+ {
+  "name": "psad_ip4_check",
+  "va": "0xffffffffc02cbad0",
+  "size": 74,
+  "ok": true,
+  "lines": 28
+ },
+ {
+  "name": "psad_ip4_clear",
+  "va": "0xffffffffc02cbbb0",
+  "size": 75,
+  "ok": true,
+  "lines": 17
+ },
+ {
+  "name": "psad_ip6_check",
+  "va": "0xffffffffc02cbb20",
+  "size": 81,
+  "ok": true,
+  "lines": 23
+ },
+ {
+  "name": "psad_ip6_clear",
+  "va": "0xffffffffc02cbc00",
+  "size": 75,
+  "ok": true,
+  "lines": 17
+ },
+ {
+  "name": "image_md5_clear",
+  "va": "0xffffffffc02cd780",
+  "size": 487,
+  "ok": true,
+  "lines": 89
+ },
+ {
+  "name": "del_all_execve_exe_allowlist",
+  "va": "0xffffffffc02ce2c0",
+  "size": 662,
+  "ok": true,
+  "lines": 137
+ },
+ {
+  "name": "del_all_execve_argv_allowlist",
+  "va": "0xffffffffc02ce560",
+  "size": 658,
+  "ok": true,
+  "lines": 137
+ },
+ {
+  "name": "kprobes_exit",
+  "va": "0xffffffffc02d0cb0",
+  "size": 48,
+  "ok": true,
+  "lines": 15
+ },
+ {
+  "name": "hlist_enum",
+  "va": "0xffffffffc02d0430",
+  "size": 96,
+  "ok": true,
+  "lines": 23
+ },
+ {
+  "name": "hash_murmur_OAAT64",
+  "va": "0xffffffffc02d0630",
+  "size": 67,
+  "ok": true,
+  "lines": 12
+ }
+]

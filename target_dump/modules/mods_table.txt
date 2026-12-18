@@ -1,0 +1,32 @@
+modules 链表（head@_text+0x1bb67a0，本实例 _text VA=0xffffffff81000000 → head=0xffffffff82bb67a0）
+head_next = 0xffffffffc02d5d08  →  5 个节点，最后 next 回到 head
+
+elkeid        mod=0xffffffffc02d5d00
+   text    VA=0xffffffffc02b1000 size=0x020000 file=elkeid.text.bin            bytes=131072 sha256=7bee4fc6c803d6dcde5535ff02ed7879030bbf9fa115a4ed291f1f7b8a54f03a
+   data    VA=0xffffffffc02d2000 size=0x008000 file=elkeid.data.bin            bytes=32768 sha256=805b8a9c4a8a9f82ea9d55853681356e07df899a2ce0550f81c75af4191f853c
+   rodata  VA=0xffffffffc02db000 size=0x00c000 file=elkeid.rodata.bin          bytes=49152 sha256=9594876cffbeed5523e61f2ce489db90a05e91f8290dec55601b02b783431287
+   ro_ai   VA=0xffffffffc020c000 size=0x001000 file=elkeid.ro_ai.bin           bytes=4096 sha256=8f123c035b03a938dd0915a269c5c9bf0025491ce369e1adcd8621609ee342a8
+
+hpvs_030507   mod=0xffffffffc02820c0
+   text    VA=0xffffffffc023e000 size=0x038000 file=hpvs_030507.text.bin       bytes=229376 sha256=8e4996074b61e6594d53939218b4784a927a6eae23db41f9916c3340ff2f97b4
+   data    VA=0xffffffffc0277000 size=0x01c000 file=hpvs_030507.data.bin       bytes=114688 sha256=a673db82b5127061ef044bd4ffc116d52d238516c3e90ce627b3fb164dd85356
+   rodata  VA=0xffffffffc0294000 size=0x01c000 file=hpvs_030507.rodata.bin     bytes=114688 sha256=e57d01f9aedd7cc57dec942ff312b251302001e4cecec827f611b947ccfbc985
+   ro_ai   VA=0xffffffffc020a000 size=0x001000 file=hpvs_030507.ro_ai.bin      bytes=4096 sha256=9dfb9485a58772dceccbb4052786f81a070ba34c600c56e3462c16800a28ec01
+
+hpvs_proxy    mod=0xffffffffc0226dc0
+   text    VA=0xffffffffc0219000 size=0x00c000 file=hpvs_proxy.text.bin        bytes=49152 sha256=9104d33ce4d42ffec2fc82f89da8f16f362ed1889824d2d8c4859e9dc4f36936
+   data    VA=0xffffffffc0226000 size=0x005000 file=hpvs_proxy.data.bin        bytes=20480 sha256=a2edd5d0c383f28ef7383a5a1f8637394b559621381631fcc842d1c88406ac0f
+   rodata  VA=0xffffffffc022c000 size=0x00a000 file=hpvs_proxy.rodata.bin      bytes=40960 sha256=37d07f1a189e8608efe714cceccf8d5646abfe5d1ed28af47f3caa6b63289561
+
+virtio_fmmap  mod=0xffffffffc0211140
+   text    VA=0xffffffffc020f000 size=0x001000 file=virtio_fmmap.text.bin      bytes=4096 sha256=5e4e9d2b568280e47cebd2dae0b533b1a67b430b9c5579c38cbff0a3f763609c
+   data    VA=0xffffffffc0211000 size=0x001000 file=virtio_fmmap.data.bin      bytes=4096 sha256=9c0c552f03f41556bc3616a5a1f487386e6534a13edf4294daa385cff9a9d926
+   rodata  VA=0xffffffffc0213000 size=0x001000 file=virtio_fmmap.rodata.bin    bytes=4096 sha256=6414e417c90bf168e66f4087468706b95256e23af9c12027ad47d59bc62865fb
+
+fmmap         mod=0xffffffffc0204300
+   text    VA=0xffffffffc0201000 size=0x002000 file=fmmap.text.bin             bytes=8192 sha256=734a40960e126eb89b46285d861641201e8efb0ccea327eaa11f04e081e51726
+   data    VA=0xffffffffc0204000 size=0x001000 file=fmmap.data.bin             bytes=4096 sha256=f596cf80053e02016389006fed0b92665a956c217d3cade91a0fbdcec3b2fafd
+   rodata  VA=0xffffffffc0206000 size=0x001000 file=fmmap.rodata.bin           bytes=4096 sha256=1f30b74934b246b77e06f1305b947fe1a81cdbf43517150936a12179aa608138
+   ro_ai   VA=0xffffffffc0208000 size=0x001000 file=fmmap.ro_ai.bin            bytes=4096 sha256=9c9bbb6bb55d38efb1bbe11d87a2e5aad4bd224335c71695971baf2a47185a1a
+
+总字节 823296 (0xc9000)，18 段，miss 合计 2 字节（hpvs_030507.data）

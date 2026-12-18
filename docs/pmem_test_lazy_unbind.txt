@@ -1,0 +1,64 @@
+== PMEM TEST tag=lazy_unbind ==
+meminfo_pre: MemTotal:         992720 kB
+meminfo_pre: MemFree:          969640 kB
+meminfo_pre: MemAvailable:     960324 kB
+meminfo_pre: Buffers:               0 kB
+meminfo_pre: Cached:             1836 kB
+meminfo_pre: SReclaimable:        840 kB
+vmstat_pre: nr_free_pages 242410
+vmstat_pre: nr_inactive_anon 357
+vmstat_pre: nr_active_file 0
+iomem: 00001000-0009fbff : System RAM
+iomem: 00100000-3ffdffff : System RAM
+pre: lazy total_subsections=1024
+pre: lazy active_subsections=0
+pre: lazy active_bytes=0
+pre: lazy failures=0
+mount /dev/pmem0 rc=0 errno=0 (ok)
+meminfo_mounted: MemTotal:         992720 kB
+meminfo_mounted: MemFree:          969640 kB
+meminfo_mounted: MemAvailable:     960364 kB
+meminfo_mounted: Buffers:              12 kB
+meminfo_mounted: Cached:             1824 kB
+meminfo_mounted: SReclaimable:        916 kB
+mounted: lazy total_subsections=1024
+mounted: lazy active_subsections=0
+mounted: lazy active_bytes=0
+mounted: lazy failures=0
+open /mnt/data.bin fd=3 errno=0
+read data.bin total=67108864 lastn=0 errno=0
+mmap read sum=95
+after_read: lazy total_subsections=1024
+after_read: lazy active_subsections=33
+after_read: lazy active_bytes=69206016
+after_read: lazy failures=0
+meminfo_after_read: MemTotal:         992720 kB
+meminfo_after_read: MemFree:          968932 kB
+meminfo_after_read: MemAvailable:     959728 kB
+meminfo_after_read: Buffers:              16 kB
+meminfo_after_read: Cached:             1820 kB
+meminfo_after_read: SReclaimable:       1060 kB
+write 1M ret=1048576 errno=0
+readback ret=1048576 first=5a errno=0
+after_write: lazy total_subsections=1024
+after_write: lazy active_subsections=33
+after_write: lazy active_bytes=69206016
+after_write: lazy failures=0
+meminfo_after_write: MemTotal:         992720 kB
+meminfo_after_write: MemFree:          968176 kB
+meminfo_after_write: MemAvailable:     959040 kB
+meminfo_after_write: Buffers:              84 kB
+meminfo_after_write: Cached:             1956 kB
+meminfo_after_write: SReclaimable:       1060 kB
+umount rc=0 errno=0
+unbind virtio1 write=7 errno=0
+after_unbind: lazy total_subsections open failed errno=2
+after_unbind: lazy active_subsections open failed errno=2
+after_unbind: lazy active_bytes open failed errno=2
+after_unbind: lazy failures open failed errno=2
+meminfo_after_unbind: MemTotal:         992720 kB
+meminfo_after_unbind: MemFree:          968924 kB
+meminfo_after_unbind: MemAvailable:     959684 kB
+meminfo_after_unbind: Buffers:               0 kB
+meminfo_after_unbind: Cached:             1836 kB
+meminfo_after_unbind: SReclaimable:        992 kB

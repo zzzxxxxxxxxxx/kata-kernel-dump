@@ -1,0 +1,28 @@
+
+void sym.proxy_exit(void)
+{
+    code *pcVar1;
+    int64_t iVar2;
+    int64_t in_GS_OFFSET;
+    undefined8 uStack_20;
+    int64_t var_18h;
+    
+    var_18h = *(int64_t *)(in_GS_OFFSET + 0x20b70);
+    func_0xffffffff811545a0(0xffffffffc022cce8);
+    uStack_20 = 0;
+    iVar2 = func_0xffffffff81cfafa0(0xffffffffc0226b00, &uStack_20, 0xffffffffffffffff, 8);
+    while (iVar2 != 0) {
+        func_0xffffffff812dc810(iVar2);
+        iVar2 = func_0xffffffff81cfb070(0xffffffffc0226b00, &uStack_20, 0xffffffffffffffff, 8);
+    }
+    func_0xffffffff81cfbbb0(0xffffffffc0226b00);
+    func_0xffffffff812d8020(*(undefined8 *)0xffffffffc0226ae0);
+    func_0xffffffff812d8020(*(undefined8 *)0xffffffffc0226ae8);
+    func_0xffffffff812d8020(*(undefined8 *)0xffffffffc0226af0);
+    if (var_18h == *(int64_t *)(in_GS_OFFSET + 0x20b70)) {
+        return;
+    }
+    // WARNING: Does not return
+    pcVar1 = (code *)invalidInstructionException();
+    (*pcVar1)();
+}

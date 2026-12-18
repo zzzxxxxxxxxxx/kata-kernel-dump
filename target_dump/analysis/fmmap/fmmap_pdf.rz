@@ -1,0 +1,85 @@
+aaa
+echo ===fmmap_reg_ops 0xffffffffc0201000===
+s 0xffffffffc0201006
+af
+pdf
+echo ===find_tg_by_mmid 0xffffffffc0201020===
+s 0xffffffffc0201026
+af
+pdf
+echo ===fmmap_may_split 0xffffffffc02010c0===
+s 0xffffffffc02010c6
+af
+pdf
+echo ===vmm_default_unreg 0xffffffffc02010d0===
+s 0xffffffffc02010d6
+af
+pdf
+echo ===vmm_default_reg 0xffffffffc02010f0===
+s 0xffffffffc02010f6
+af
+pdf
+echo ===fmmap_find_special_page 0xffffffffc0201140===
+s 0xffffffffc0201146
+af
+pdf
+echo ===find_or_create_self_tg 0xffffffffc0201190===
+s 0xffffffffc0201196
+af
+pdf
+echo ===fmmap_open 0xffffffffc0201220===
+s 0xffffffffc0201226
+af
+pdf
+echo ===fmmap_apply_pte 0xffffffffc02013f0===
+s 0xffffffffc02013f6
+af
+pdf
+echo ===fmmap_register_node 0xffffffffc02014c0===
+s 0xffffffffc02014c6
+af
+pdf
+echo ===put_reg_node_pages 0xffffffffc0201c20===
+s 0xffffffffc0201c26
+af
+pdf
+echo ===fmmap_remap_node 0xffffffffc0201ce0===
+s 0xffffffffc0201ce6
+af
+pdf
+echo ===fmmap_tg_cleanup_mapper 0xffffffffc0202100===
+s 0xffffffffc0202106
+af
+pdf
+echo ===fmmap_tg_cleanup_reg 0xffffffffc0202280===
+s 0xffffffffc0202286
+af
+pdf
+echo ===fmmap_mmu_invalidate_range_start 0xffffffffc0202350===
+s 0xffffffffc0202356
+af
+pdf
+echo ===fmmap_unregister_node 0xffffffffc0202430===
+s 0xffffffffc0202436
+af
+pdf
+echo ===fmmap_unmap_node 0xffffffffc0202510===
+s 0xffffffffc0202516
+af
+pdf
+echo ===fmmap_ioctl 0xffffffffc02027d0===
+s 0xffffffffc02027d6
+af
+pdf
+echo ===fmmap_do_release 0xffffffffc0202900===
+s 0xffffffffc0202906
+af
+pdf
+echo ===fmmap_release 0xffffffffc02029e0===
+s 0xffffffffc02029e6
+af
+pdf
+echo ===fmmap_exit 0xffffffffc0202a20===
+s 0xffffffffc0202a20
+af
+pdf

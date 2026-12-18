@@ -1,0 +1,5458 @@
+{
+ "1": {
+  "name": "init_virtio_fs_type",
+  "value": 18446744072638160896,
+  "size": 61,
+  "raw_value": 18446744072638103552,
+  "st_info": 0,
+  "st_shndx": 3
+ },
+ "2": {
+  "name": "init_virtiofs_ctl_fs_type",
+  "value": 18446744072638160960,
+  "size": 61,
+  "raw_value": 18446744072638160960,
+  "st_info": 0,
+  "st_shndx": 3
+ },
+ "3": {
+  "name": "init_virtio_fs_context_ops",
+  "value": 18446744072638161024,
+  "size": 67,
+  "raw_value": 18446744072638161024,
+  "st_info": 0,
+  "st_shndx": 3
+ },
+ "4": {
+  "name": "init_virtiofs_ctl_context_ops",
+  "value": 18446744072638161104,
+  "size": 32,
+  "raw_value": 18446744072638161104,
+  "st_info": 0,
+  "st_shndx": 3
+ },
+ "5": {
+  "name": "init_fuse_super_ops",
+  "value": 18446744072638161136,
+  "size": 171,
+  "raw_value": 18446744072638161136,
+  "st_info": 0,
+  "st_shndx": 3
+ },
+ "6": {
+  "name": "init_fuse_super_ops_v2",
+  "value": 18446744072638161312,
+  "size": 199,
+  "raw_value": 18446744072638161312,
+  "st_info": 0,
+  "st_shndx": 3
+ },
+ "7": {
+  "name": "init_fuse_dir_inode_ops",
+  "value": 18446744072638161520,
+  "size": 311,
+  "raw_value": 18446744072638161520,
+  "st_info": 0,
+  "st_shndx": 3
+ },
+ "8": {
+  "name": "init_fuse_common_inode_ops",
+  "value": 18446744072638161840,
+  "size": 151,
+  "raw_value": 18446744072638161840,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "9": {
+  "name": "init_fuse_symlink_inode_ops",
+  "value": 18446744072638162000,
+  "size": 95,
+  "raw_value": 18446744072638162000,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "10": {
+  "name": "init_fuse_xattr_handler",
+  "value": 18446744072638162096,
+  "size": 50,
+  "raw_value": 18446744072638162096,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "11": {
+  "name": "init_fuse_posix_acl_access_xattr_handler",
+  "value": 18446744072638162160,
+  "size": 57,
+  "raw_value": 18446744072638162160,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "12": {
+  "name": "init_fuse_posix_acl_default_xattr_handler",
+  "value": 18446744072638162224,
+  "size": 57,
+  "raw_value": 18446744072638162224,
+  "st_info": 2,
+  "st_shndx": 0
+ },
+ "13": {
+  "name": "use_posix_acl_access_xattr_handler",
+  "value": 18446744072638162288,
+  "size": 68,
+  "raw_value": 18446744072638162176,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "14": {
+  "name": "init_fuse_no_acl_default_xattr_handler",
+  "value": 18446744072638162368,
+  "size": 68,
+  "raw_value": 18446744072638162176,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "15": {
+  "name": "init_fuse_dentry_ops",
+  "value": 18446744072638162448,
+  "size": 55,
+  "raw_value": 18446744072638162432,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "16": {
+  "name": "init_fuse_root_dentry_ops",
+  "value": 18446744072638162512,
+  "size": 7,
+  "raw_value": 18446744072638162432,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "17": {
+  "name": "init_virtiofs_ctl_waiting_ops",
+  "value": 18446744072638162528,
+  "size": 74,
+  "raw_value": 18446744072638162432,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "18": {
+  "name": "init_virtiofs_ctl_abort_ops",
+  "value": 18446744072638162608,
+  "size": 74,
+  "raw_value": 18446744072638162432,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "19": {
+  "name": "init_fuse_conn_max_background_ops",
+  "value": 18446744072638162688,
+  "size": 95,
+  "raw_value": 18446744072638162688,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "20": {
+  "name": "init_fuse_conn_congestion_threshold_ops",
+  "value": 18446744072638162784,
+  "size": 95,
+  "raw_value": 18446744072638162688,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "21": {
+  "name": "init_virtiofs_ctl_invalidate_inode_ops",
+  "value": 18446744072638162880,
+  "size": 77,
+  "raw_value": 18446744072638162688,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "22": {
+  "name": "init_virtiofs_ctl_enable_dma_premap_ops",
+  "value": 18446744072638162960,
+  "size": 74,
+  "raw_value": 18446744072638162944,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "23": {
+  "name": "init_virtiofs_ctl_vsm_version_ops",
+  "value": 18446744072638163040,
+  "size": 74,
+  "raw_value": 18446744072638162944,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "24": {
+  "name": "init_pfs_ops_flags_fops",
+  "value": 18446744072638163120,
+  "size": 56,
+  "raw_value": 18446744072638162944,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "25": {
+  "name": "init_virtiofs_ctl_dbg_status_ops",
+  "value": 18446744072638163184,
+  "size": 95,
+  "raw_value": 18446744072638162944,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "26": {
+  "name": "init_virtiofs_ctl_req_stats_ops",
+  "value": 18446744072638163280,
+  "size": 95,
+  "raw_value": 18446744072638163200,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "27": {
+  "name": "init_pctlfs_icache_count_fops",
+  "value": 18446744072638163376,
+  "size": 56,
+  "raw_value": 18446744072638163200,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "28": {
+  "name": "init_pctlfs_icache_scan_fops",
+  "value": 18446744072638163440,
+  "size": 56,
+  "raw_value": 18446744072638163200,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "29": {
+  "name": "init_fuse_dir_ops",
+  "value": 18446744072638163504,
+  "size": 156,
+  "raw_value": 18446744072638163456,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "30": {
+  "name": "init_fuse_file_ops",
+  "value": 18446744072638163664,
+  "size": 324,
+  "raw_value": 18446744072638163456,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "31": {
+  "name": "init_fuse_file_ops_v2",
+  "value": 18446744072638164000,
+  "size": 316,
+  "raw_value": 18446744072638164000,
+  "st_info": 2,
+  "st_shndx": 0
+ },
+ "32": {
+  "name": "init_fuse_symlink_aops",
+  "value": 18446744072638164320,
+  "size": 35,
+  "raw_value": 18446744072638164224,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "33": {
+  "name": "init_fuse_file_aops",
+  "value": 18446744072638164368,
+  "size": 245,
+  "raw_value": 18446744072638164224,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "34": {
+  "name": "init_fuse_export_ops",
+  "value": 18446744072638164624,
+  "size": 85,
+  "raw_value": 18446744072638164480,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "35": {
+  "name": "init_fuse_file_vm_ops",
+  "value": 18446744072638164720,
+  "size": 98,
+  "raw_value": 18446744072638164480,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "36": {
+  "name": "init_virtio_fs_driver",
+  "value": 18446744072638164832,
+  "size": 132,
+  "raw_value": 18446744072638164736,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "37": {
+  "name": "init_vduse_fops",
+  "value": 18446744072638164976,
+  "size": 126,
+  "raw_value": 18446744072638164736,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "38": {
+  "name": "init_vduse_dev_fops",
+  "value": 18446744072638165104,
+  "size": 184,
+  "raw_value": 18446744072638164992,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "39": {
+  "name": "init_vduse_domain_mmap_ops",
+  "value": 18446744072638165296,
+  "size": 35,
+  "raw_value": 18446744072638165248,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "40": {
+  "name": "init_vduse_global_iovad_mmap_ops",
+  "value": 18446744072638165344,
+  "size": 35,
+  "raw_value": 18446744072638165248,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "41": {
+  "name": "init_vduse_virtio_cfg_ops",
+  "value": 18446744072638165392,
+  "size": 134,
+  "raw_value": 18446744072638165248,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "42": {
+  "name": "init_vduse_virtio_dma_ops",
+  "value": 18446744072638165536,
+  "size": 80,
+  "raw_value": 18446744072638165504,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "43": {
+  "name": "init_vq_sysfs_ops",
+  "value": 18446744072638165616,
+  "size": 49,
+  "raw_value": 18446744072638165504,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "44": {
+  "name": "init_vq_attr_type",
+  "value": 18446744072638165680,
+  "size": 31,
+  "raw_value": 18446744072638165504,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "45": {
+  "name": "init_dev_attr_abort_conn",
+  "value": 18446744072638165712,
+  "size": 41,
+  "raw_value": 18446744072638165504,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "46": {
+  "name": "init_dev_attr_enable_dead_handler",
+  "value": 18446744072638165760,
+  "size": 59,
+  "raw_value": 18446744072638165760,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "47": {
+  "name": "init_dev_attr_dead_timeout",
+  "value": 18446744072638165824,
+  "size": 59,
+  "raw_value": 18446744072638165760,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "48": {
+  "name": "init_vduse_domain_fops",
+  "value": 18446744072638165888,
+  "size": 56,
+  "raw_value": 18446744072638165760,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "49": {
+  "name": "init_vduse_domain_fops_v2",
+  "value": 18446744072638165952,
+  "size": 73,
+  "raw_value": 18446744072638165760,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "50": {
+  "name": "init_vduse_global_iovad_fops",
+  "value": 18446744072638166032,
+  "size": 56,
+  "raw_value": 18446744072638166016,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "51": {
+  "name": "__dstruct_cleanup",
+  "value": 18446744072638166096,
+  "size": 93,
+  "raw_value": 18446744072638166016,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "52": {
+  "name": "__dstruct_init",
+  "value": 18446744072638166192,
+  "size": 474,
+  "raw_value": 18446744072638166016,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "53": {
+  "name": "get_vs_metrics",
+  "value": 18446744072638169200,
+  "size": 64,
+  "raw_value": 18446744072638169200,
+  "st_info": 2,
+  "st_shndx": 0
+ },
+ "54": {
+  "name": "pfs_revert_unload",
+  "value": 18446744072638169264,
+  "size": 16,
+  "raw_value": 18446744072638169088,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "55": {
+  "name": "imeout",
+  "value": 18446744072638169280,
+  "size": 16,
+  "raw_value": 18446744072638169088,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "56": {
+  "name": "imeout",
+  "value": 18446744072638169296,
+  "size": 98,
+  "raw_value": 18446744072638169088,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "57": {
+  "name": "imeout",
+  "value": 18446744072638169408,
+  "size": 86,
+  "raw_value": 18446744072638169344,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "58": {
+  "name": "pfs_init_module",
+  "value": 18446744072638169504,
+  "size": 347,
+  "raw_value": 18446744072638169344,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "59": {
+  "name": "pfs_upgrade_stage",
+  "value": 18446744072638169856,
+  "size": 665,
+  "raw_value": 18446744072638169856,
+  "st_info": 2,
+  "st_shndx": 0
+ },
+ "60": {
+  "name": "pfs_upgrade_module",
+  "value": 18446744072638170528,
+  "size": 434,
+  "raw_value": 18446744072638170528,
+  "st_info": 0,
+  "st_shndx": 3
+ },
+ "61": {
+  "name": "pfs_module_exit",
+  "value": 18446744072638388112,
+  "size": 35,
+  "raw_value": 18446744072638388112,
+  "st_info": 2,
+  "st_shndx": 0
+ },
+ "62": {
+  "name": "e",
+  "value": 18446744072638171248,
+  "size": 420,
+  "raw_value": 18446744072638171136,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "63": {
+  "name": "hpvs_no_llseek",
+  "value": 18446744072638172688,
+  "size": 8,
+  "raw_value": 18446744072638172688,
+  "st_info": 2,
+  "st_shndx": 0
+ },
+ "64": {
+  "name": "e",
+  "value": 18446744072638172704,
+  "size": 19,
+  "raw_value": 18446744072638172672,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "65": {
+  "name": "fuse_enable_dma_premap_read",
+  "value": 18446744072638172736,
+  "size": 148,
+  "raw_value": 18446744072638172672,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "66": {
+  "name": "dbg_status_open",
+  "value": 18446744072638172896,
+  "size": 27,
+  "raw_value": 18446744072638172672,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "67": {
+  "name": "dbg_status_show",
+  "value": 18446744072638177792,
+  "size": 2424,
+  "raw_value": 18446744072638177792,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "68": {
+  "name": "req_stats_open",
+  "value": 18446744072638172928,
+  "size": 27,
+  "raw_value": 18446744072638172928,
+  "st_info": 2,
+  "st_shndx": 0
+ },
+ "69": {
+  "name": "stats_show",
+  "value": 18446744072638173536,
+  "size": 737,
+  "raw_value": 18446744072638173536,
+  "st_info": 2,
+  "st_shndx": 0
+ },
+ "70": {
+  "name": "virtiofs_ctl_add_dentry",
+  "value": 18446744072638172960,
+  "size": 351,
+  "raw_value": 18446744072638172928,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "71": {
+  "name": "ops_flags_ioctl",
+  "value": 18446744072638173312,
+  "size": 181,
+  "raw_value": 18446744072638173312,
+  "st_info": 2,
+  "st_shndx": 0
+ },
+ "72": {
+  "name": "e",
+  "value": 18446744072638173504,
+  "size": 18,
+  "raw_value": 18446744072638173440,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "73": {
+  "name": "virtiofs_ctl_fill_super",
+  "value": 18446744072638180768,
+  "size": 698,
+  "raw_value": 18446744072638180608,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "74": {
+  "name": "fuse_vsm_version_read",
+  "value": 18446744072638174288,
+  "size": 148,
+  "raw_value": 18446744072638174208,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "75": {
+  "name": "virtiofs_ctl_kill_sb",
+  "value": 18446744072638174448,
+  "size": 282,
+  "raw_value": 18446744072638174208,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "76": {
+  "name": "fuse_conn_abort_write",
+  "value": 18446744072638174736,
+  "size": 107,
+  "raw_value": 18446744072638174736,
+  "st_info": 2,
+  "st_shndx": 0
+ },
+ "77": {
+  "name": "fuse_vsm_version_read",
+  "value": 18446744072638174848,
+  "size": 185,
+  "raw_value": 18446744072638174720,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "78": {
+  "name": "fuse_conn_congestion_threshold_read",
+  "value": 18446744072638175040,
+  "size": 185,
+  "raw_value": 18446744072638174976,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "79": {
+  "name": "icache_count_read",
+  "value": 18446744072638175232,
+  "size": 213,
+  "raw_value": 18446744072638175232,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "80": {
+  "name": "icache_scan_write",
+  "value": 18446744072638175456,
+  "size": 218,
+  "raw_value": 18446744072638175232,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "81": {
+  "name": "fuse_conn_congestion_threshold_write",
+  "value": 18446744072638175680,
+  "size": 235,
+  "raw_value": 18446744072638175488,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "82": {
+  "name": "latency_exec_queries",
+  "value": 18446744072638175920,
+  "size": 679,
+  "raw_value": 18446744072638175744,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "83": {
+  "name": "req_stats_write",
+  "value": 18446744072638176608,
+  "size": 113,
+  "raw_value": 18446744072638176608,
+  "st_info": 2,
+  "st_shndx": 0
+ },
+ "84": {
+  "name": "fuse_vsm_version_read",
+  "value": 18446744072638176736,
+  "size": 311,
+  "raw_value": 18446744072638176512,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "85": {
+  "name": "fuse_conn_invalidate_inode_write",
+  "value": 18446744072638177056,
+  "size": 383,
+  "raw_value": 18446744072638177056,
+  "st_info": 2,
+  "st_shndx": 0
+ },
+ "86": {
+  "name": "fuse_conn_max_background_write",
+  "value": 18446744072638177440,
+  "size": 343,
+  "raw_value": 18446744072638177280,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "87": {
+  "name": "fuse_dentry_delete",
+  "value": 18446744072638181472,
+  "size": 25,
+  "raw_value": 18446744072638181472,
+  "st_info": 2,
+  "st_shndx": 0
+ },
+ "88": {
+  "name": "ng_read",
+  "value": 18446744072638181504,
+  "size": 215,
+  "raw_value": 18446744072638181376,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "89": {
+  "name": "fuse_get_access",
+  "value": 18446744072638181728,
+  "size": 347,
+  "raw_value": 18446744072638181632,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "90": {
+  "name": "fuse_dir_fsync",
+  "value": 18446744072638182080,
+  "size": 178,
+  "raw_value": 18446744072638182080,
+  "st_info": 2,
+  "st_shndx": 0
+ },
+ "91": {
+  "name": "ng_read",
+  "value": 18446744072638182272,
+  "size": 22,
+  "raw_value": 18446744072638182144,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "92": {
+  "name": "fuse_dir_open",
+  "value": 18446744072638182304,
+  "size": 16,
+  "raw_value": 18446744072638182144,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "93": {
+  "name": "fuse_dir_compat_ioctl",
+  "value": 18446744072638182320,
+  "size": 54,
+  "raw_value": 18446744072638182144,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "94": {
+  "name": "fuse_dir_ioctl",
+  "value": 18446744072638182384,
+  "size": 54,
+  "raw_value": 18446744072638182144,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "95": {
+  "name": "fuse_send_lookup.constprop.0",
+  "value": 18446744072638182448,
+  "size": 934,
+  "raw_value": 18446744072638182400,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "96": {
+  "name": "fuse_dentry_settime",
+  "value": 18446744072638183392,
+  "size": 110,
+  "raw_value": 18446744072638183392,
+  "st_info": 2,
+  "st_shndx": 0
+ },
+ "97": {
+  "name": "ng_read",
+  "value": 18446744072638183504,
+  "size": 276,
+  "raw_value": 18446744072638183424,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "98": {
+  "name": "fuse_readlink_page",
+  "value": 18446744072638183792,
+  "size": 374,
+  "raw_value": 18446744072638183792,
+  "st_info": 2,
+  "st_shndx": 0
+ },
+ "99": {
+  "name": "fuse_get_link",
+  "value": 18446744072638184176,
+  "size": 297,
+  "raw_value": 18446744072638183936,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "100": {
+  "name": "fuse_symlink_read_folio",
+  "value": 18446744072638184480,
+  "size": 46,
+  "raw_value": 18446744072638184480,
+  "st_info": 2,
+  "st_shndx": 0
+ },
+ "101": {
+  "name": "rmdir",
+  "value": 18446744072638184528,
+  "size": 435,
+  "raw_value": 18446744072638184448,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "102": {
+  "name": "fuse_rename_common",
+  "value": 18446744072638184976,
+  "size": 715,
+  "raw_value": 18446744072638184976,
+  "st_info": 2,
+  "st_shndx": 0
+ },
+ "103": {
+  "name": "fuse_rename2",
+  "value": 18446744072638185696,
+  "size": 134,
+  "raw_value": 18446744072638185472,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "104": {
+  "name": "fuse_dentry_revalidate",
+  "value": 18446744072638186480,
+  "size": 880,
+  "raw_value": 18446744072638186240,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "105": {
+  "name": "fuse_do_getattr",
+  "value": 18446744072638187360,
+  "size": 973,
+  "raw_value": 18446744072638187360,
+  "st_info": 2,
+  "st_shndx": 0
+ },
+ "106": {
+  "name": "fuse_create_open",
+  "value": 18446744072638188336,
+  "size": 1214,
+  "raw_value": 18446744072638188288,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "107": {
+  "name": "create_new_entry.constprop.0",
+  "value": 18446744072638189552,
+  "size": 838,
+  "raw_value": 18446744072638189552,
+  "st_info": 2,
+  "st_shndx": 0
+ },
+ "108": {
+  "name": "fuse_link",
+  "value": 18446744072638190400,
+  "size": 372,
+  "raw_value": 18446744072638190336,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "109": {
+  "name": "fuse_symlink",
+  "value": 18446744072638190784,
+  "size": 185,
+  "raw_value": 18446744072638190784,
+  "st_info": 2,
+  "st_shndx": 0
+ },
+ "110": {
+  "name": "rmdir",
+  "value": 18446744072638190976,
+  "size": 246,
+  "raw_value": 18446744072638190848,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "111": {
+  "name": "fuse_mknod",
+  "value": 18446744072638191232,
+  "size": 290,
+  "raw_value": 18446744072638191104,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "112": {
+  "name": "fuse_create",
+  "value": 18446744072638191536,
+  "size": 24,
+  "raw_value": 18446744072638191536,
+  "st_info": 2,
+  "st_shndx": 0
+ },
+ "113": {
+  "name": "rmdir",
+  "value": 18446744072638192320,
+  "size": 387,
+  "raw_value": 18446744072638192128,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "114": {
+  "name": "fuse_atomic_open",
+  "value": 18446744072638192720,
+  "size": 360,
+  "raw_value": 18446744072638192720,
+  "st_info": 2,
+  "st_shndx": 0
+ },
+ "115": {
+  "name": "fuse_getattr",
+  "value": 18446744072638193824,
+  "size": 218,
+  "raw_value": 18446744072638193664,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "116": {
+  "name": "fuse_permission",
+  "value": 18446744072638194048,
+  "size": 661,
+  "raw_value": 18446744072638193920,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "117": {
+  "name": "fuse_setattr",
+  "value": 18446744072638197632,
+  "size": 307,
+  "raw_value": 18446744072638197632,
+  "st_info": 2,
+  "st_shndx": 0
+ },
+ "118": {
+  "name": "fuse_encode_fh",
+  "value": 18446744072638198128,
+  "size": 158,
+  "raw_value": 18446744072638198016,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "119": {
+  "name": "fuse_get_parent",
+  "value": 18446744072638198288,
+  "size": 309,
+  "raw_value": 18446744072638198272,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "120": {
+  "name": "fuse_get_dentry",
+  "value": 18446744072638198608,
+  "size": 429,
+  "raw_value": 18446744072638198608,
+  "st_info": 2,
+  "st_shndx": 0
+ },
+ "121": {
+  "name": "fuse_fh_to_parent",
+  "value": 18446744072638199040,
+  "size": 99,
+  "raw_value": 18446744072638199040,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "122": {
+  "name": "fuse_fh_to_dentry",
+  "value": 18446744072638199152,
+  "size": 101,
+  "raw_value": 18446744072638199040,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "123": {
+  "name": "fuse_metrics_end",
+  "value": 18446744072638199264,
+  "size": 30,
+  "raw_value": 18446744072638199040,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "124": {
+  "name": "fuse_send_open",
+  "value": 18446744072638199296,
+  "size": 181,
+  "raw_value": 18446744072638199296,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "125": {
+  "name": "fuse_bmap",
+  "value": 18446744072638199488,
+  "size": 252,
+  "raw_value": 18446744072638199296,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "126": {
+  "name": "fuse_release_end",
+  "value": 18446744072638199744,
+  "size": 31,
+  "raw_value": 18446744072638199552,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "127": {
+  "name": "fuse_vma_close",
+  "value": 18446744072638199776,
+  "size": 37,
+  "raw_value": 18446744072638199552,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "128": {
+  "name": "fuse_do_truncate",
+  "value": 18446744072638199824,
+  "size": 141,
+  "raw_value": 18446744072638199808,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "129": {
+  "name": "fuse_lseek",
+  "value": 18446744072638199968,
+  "size": 335,
+  "raw_value": 18446744072638199808,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "130": {
+  "name": "fuse_file_llseek",
+  "value": 18446744072638200304,
+  "size": 238,
+  "raw_value": 18446744072638200304,
+  "st_info": 2,
+  "st_shndx": 0
+ },
+ "131": {
+  "name": "le_llseek",
+  "value": 18446744072638200544,
+  "size": 169,
+  "raw_value": 18446744072638200320,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "132": {
+  "name": "fuse_file_put",
+  "value": 18446744072638200720,
+  "size": 424,
+  "raw_value": 18446744072638200576,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "133": {
+  "name": "fuse_writepage_args_alloc",
+  "value": 18446744072638201152,
+  "size": 114,
+  "raw_value": 18446744072638201152,
+  "st_info": 2,
+  "st_shndx": 0
+ },
+ "134": {
+  "name": "le_llseek",
+  "value": 18446744072638201280,
+  "size": 120,
+  "raw_value": 18446744072638201088,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "135": {
+  "name": "fuse_inode_writeback",
+  "value": 18446744072638201408,
+  "size": 225,
+  "raw_value": 18446744072638201344,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "136": {
+  "name": "fuse_page_mkwrite",
+  "value": 18446744072638201648,
+  "size": 143,
+  "raw_value": 18446744072638201600,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "137": {
+  "name": "fuse_link_write_file.isra.0",
+  "value": 18446744072638201792,
+  "size": 123,
+  "raw_value": 18446744072638201600,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "138": {
+  "name": "fuse_file_mmap",
+  "value": 18446744072638201920,
+  "size": 227,
+  "raw_value": 18446744072638201856,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "139": {
+  "name": "fuse_write_file_get.isra.0",
+  "value": 18446744072638202160,
+  "size": 190,
+  "raw_value": 18446744072638202112,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "140": {
+  "name": "fuse_writepage_end",
+  "value": 18446744072638202352,
+  "size": 284,
+  "raw_value": 18446744072638202112,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "141": {
+  "name": "fuse_prepare_release",
+  "value": 18446744072638202640,
+  "size": 243,
+  "raw_value": 18446744072638202640,
+  "st_info": 2,
+  "st_shndx": 0
+ },
+ "142": {
+  "name": "le_llseek",
+  "value": 18446744072638202896,
+  "size": 529,
+  "raw_value": 18446744072638202880,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "143": {
+  "name": "fuse_short_read",
+  "value": 18446744072638203984,
+  "size": 453,
+  "raw_value": 18446744072638203984,
+  "st_info": 2,
+  "st_shndx": 0
+ },
+ "144": {
+  "name": "fuse_readpages_end",
+  "value": 18446744072638204448,
+  "size": 451,
+  "raw_value": 18446744072638204416,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "145": {
+  "name": "fuse_readahead",
+  "value": 18446744072638204912,
+  "size": 1321,
+  "raw_value": 18446744072638204912,
+  "st_info": 2,
+  "st_shndx": 0
+ },
+ "146": {
+  "name": "fuse_do_readpage.isra.0",
+  "value": 18446744072638206240,
+  "size": 359,
+  "raw_value": 18446744072638206208,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "147": {
+  "name": "fuse_read_folio",
+  "value": 18446744072638206608,
+  "size": 95,
+  "raw_value": 18446744072638206608,
+  "st_info": 2,
+  "st_shndx": 0
+ },
+ "148": {
+  "name": "hort_read",
+  "value": 18446744072638206704,
+  "size": 888,
+  "raw_value": 18446744072638206464,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "149": {
+  "name": "fuse_aio_complete",
+  "value": 18446744072638207600,
+  "size": 373,
+  "raw_value": 18446744072638207600,
+  "st_info": 2,
+  "st_shndx": 0
+ },
+ "150": {
+  "name": "fuse_aio_complete_req",
+  "value": 18446744072638207984,
+  "size": 538,
+  "raw_value": 18446744072638207744,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "151": {
+  "name": "fuse_async_req_send",
+  "value": 18446744072638208528,
+  "size": 210,
+  "raw_value": 18446744072638208528,
+  "st_info": 2,
+  "st_shndx": 0
+ },
+ "152": {
+  "name": "hort_read",
+  "value": 18446744072638210224,
+  "size": 66,
+  "raw_value": 18446744072638210048,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "153": {
+  "name": "fuse_flush",
+  "value": 18446744072638210304,
+  "size": 591,
+  "raw_value": 18446744072638210304,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "154": {
+  "name": "fuse_setlk",
+  "value": 18446744072638210896,
+  "size": 527,
+  "raw_value": 18446744072638210896,
+  "st_info": 2,
+  "st_shndx": 0
+ },
+ "155": {
+  "name": "fuse_file_flock",
+  "value": 18446744072638211424,
+  "size": 94,
+  "raw_value": 18446744072638211328,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "156": {
+  "name": "fuse_getlk",
+  "value": 18446744072638211520,
+  "size": 497,
+  "raw_value": 18446744072638211328,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "157": {
+  "name": "fuse_file_lock",
+  "value": 18446744072638212032,
+  "size": 86,
+  "raw_value": 18446744072638212032,
+  "st_info": 2,
+  "st_shndx": 0
+ },
+ "158": {
+  "name": "hort_read",
+  "value": 18446744072638212816,
+  "size": 2656,
+  "raw_value": 18446744072638212608,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "159": {
+  "name": "fuse_launder_folio",
+  "value": 18446744072638216032,
+  "size": 636,
+  "raw_value": 18446744072638216032,
+  "st_info": 2,
+  "st_shndx": 0
+ },
+ "160": {
+  "name": "fuse_writepages_send",
+  "value": 18446744072638216672,
+  "size": 204,
+  "raw_value": 18446744072638216448,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "161": {
+  "name": "fuse_writepages",
+  "value": 18446744072638216880,
+  "size": 321,
+  "raw_value": 18446744072638216704,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "162": {
+  "name": "fuse_writepages_fill",
+  "value": 18446744072638217216,
+  "size": 958,
+  "raw_value": 18446744072638217216,
+  "st_info": 2,
+  "st_shndx": 0
+ },
+ "163": {
+  "name": "fuse_direct_IO",
+  "value": 18446744072638221168,
+  "size": 1067,
+  "raw_value": 18446744072638221168,
+  "st_info": 0,
+  "st_shndx": 3
+ },
+ "164": {
+  "name": "fuse_file_write_iter",
+  "value": 18446744072638222240,
+  "size": 1644,
+  "raw_value": 18446744072638222240,
+  "st_info": 2,
+  "st_shndx": 0
+ },
+ "165": {
+  "name": "fuse_file_read_iter",
+  "value": 18446744072638223888,
+  "size": 418,
+  "raw_value": 18446744072638223872,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "166": {
+  "name": "fuse_fsync",
+  "value": 18446744072638224400,
+  "size": 530,
+  "raw_value": 18446744072638224400,
+  "st_info": 2,
+  "st_shndx": 0
+ },
+ "167": {
+  "name": "fuse_open",
+  "value": 18446744072638225392,
+  "size": 13,
+  "raw_value": 18446744072638225152,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "168": {
+  "name": "__fuse_copy_file_range",
+  "value": 18446744072638225408,
+  "size": 860,
+  "raw_value": 18446744072638225408,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "169": {
+  "name": "fuse_copy_file_range",
+  "value": 18446744072638226272,
+  "size": 95,
+  "raw_value": 18446744072638226272,
+  "st_info": 2,
+  "st_shndx": 0
+ },
+ "170": {
+  "name": "",
+  "value": 18446744072638226368,
+  "size": 729,
+  "raw_value": 18446744072638226176,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "171": {
+  "name": "fuse_file_ioctl",
+  "value": 18446744072638230640,
+  "size": 133,
+  "raw_value": 18446744072638230640,
+  "st_info": 2,
+  "st_shndx": 0
+ },
+ "172": {
+  "name": "",
+  "value": 18446744072638230784,
+  "size": 136,
+  "raw_value": 18446744072638230784,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "173": {
+  "name": "__fuse_send_req",
+  "value": 18446744072638231936,
+  "size": 322,
+  "raw_value": 18446744072638231808,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "174": {
+  "name": "set_global_limit",
+  "value": 18446744072638236000,
+  "size": 36,
+  "raw_value": 18446744072638236000,
+  "st_info": 2,
+  "st_shndx": 0
+ },
+ "175": {
+  "name": "l",
+  "value": 18446744072638236048,
+  "size": 1478,
+  "raw_value": 18446744072638235904,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "176": {
+  "name": "delayed_release",
+  "value": 18446744072638239456,
+  "size": 87,
+  "raw_value": 18446744072638239456,
+  "st_info": 2,
+  "st_shndx": 0
+ },
+ "177": {
+  "name": "l",
+  "value": 18446744072638243840,
+  "size": 19,
+  "raw_value": 18446744072638243840,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "178": {
+  "name": "fuse_change_attributes_i",
+  "value": 18446744072638244288,
+  "size": 1226,
+  "raw_value": 18446744072638244096,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "179": {
+  "name": "fuse_emit",
+  "value": 18446744072638246432,
+  "size": 791,
+  "raw_value": 18446744072638246432,
+  "st_info": 2,
+  "st_shndx": 0
+ },
+ "180": {
+  "name": "fuse_readdir_uncached",
+  "value": 18446744072638247232,
+  "size": 3740,
+  "raw_value": 18446744072638247168,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "181": {
+  "name": "perf_trace_fuse_request_end_030507",
+  "value": 18446744072638253824,
+  "size": 282,
+  "raw_value": 18446744072638253824,
+  "st_info": 2,
+  "st_shndx": 0
+ },
+ "182": {
+  "name": "perf_trace_fuse_request_hang_030507",
+  "value": 18446744072638254112,
+  "size": 244,
+  "raw_value": 18446744072638254112,
+  "st_info": 0,
+  "st_shndx": 3
+ },
+ "183": {
+  "name": "__fuse_req_phase_fallback",
+  "value": 18446744072638254368,
+  "size": 118,
+  "raw_value": 18446744072638254336,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "184": {
+  "name": "fuse_req_phase_record",
+  "value": 18446744072638254496,
+  "size": 112,
+  "raw_value": 18446744072638254336,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "185": {
+  "name": "trace_event_raw_event_fuse_request_end_030507",
+  "value": 18446744072638254608,
+  "size": 208,
+  "raw_value": 18446744072638254592,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "186": {
+  "name": "trace_event_raw_event_fuse_request_hang_030507",
+  "value": 18446744072638254816,
+  "size": 158,
+  "raw_value": 18446744072638254592,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "187": {
+  "name": "trace_raw_output_fuse_request_end_030507",
+  "value": 18446744072638254976,
+  "size": 113,
+  "raw_value": 18446744072638254848,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "188": {
+  "name": "trace_raw_output_fuse_request_hang_030507",
+  "value": 18446744072638255104,
+  "size": 72,
+  "raw_value": 18446744072638255104,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "189": {
+  "name": "trace_raw_output_vduse_msg_timeout_030507",
+  "value": 18446744072638255184,
+  "size": 61,
+  "raw_value": 18446744072638255104,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "190": {
+  "name": "trace_raw_output_vduse_dev_timeout_030507",
+  "value": 18446744072638255248,
+  "size": 61,
+  "raw_value": 18446744072638255104,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "191": {
+  "name": "perf_trace_vduse_msg_timeout_030507",
+  "value": 18446744072638255312,
+  "size": 240,
+  "raw_value": 18446744072638255104,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "192": {
+  "name": "trace_event_raw_event_vduse_msg_timeout_030507",
+  "value": 18446744072638255552,
+  "size": 149,
+  "raw_value": 18446744072638255360,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "193": {
+  "name": "perf_trace_vduse_dev_timeout_030507",
+  "value": 18446744072638255712,
+  "size": 240,
+  "raw_value": 18446744072638255616,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "194": {
+  "name": "trace_event_raw_event_vduse_dev_timeout_030507",
+  "value": 18446744072638255952,
+  "size": 149,
+  "raw_value": 18446744072638255872,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "195": {
+  "name": "__bpf_trace_fuse_request_end_030507",
+  "value": 18446744072638256112,
+  "size": 7,
+  "raw_value": 18446744072638255872,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "196": {
+  "name": "__bpf_trace_fuse_request_hang_030507",
+  "value": 18446744072638256128,
+  "size": 7,
+  "raw_value": 18446744072638256128,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "197": {
+  "name": "__bpf_trace_vduse_msg_timeout_030507",
+  "value": 18446744072638256144,
+  "size": 5,
+  "raw_value": 18446744072638256128,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "198": {
+  "name": "fuse_request_alloc_on_cpu",
+  "value": 18446744072638256160,
+  "size": 236,
+  "raw_value": 18446744072638256128,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "199": {
+  "name": "fuse_drop_waiting",
+  "value": 18446744072638256400,
+  "size": 186,
+  "raw_value": 18446744072638256384,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "200": {
+  "name": "__bpf_trace_vduse_dev_timeout_030507",
+  "value": 18446744072638256608,
+  "size": 5,
+  "raw_value": 18446744072638256384,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "201": {
+  "name": "warn_on_req_hang",
+  "value": 18446744072638262800,
+  "size": 168,
+  "raw_value": 18446744072638262784,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "202": {
+  "name": "request_wait_answer",
+  "value": 18446744072638262976,
+  "size": 893,
+  "raw_value": 18446744072638262784,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "203": {
+  "name": "__mem_cgroup_iter.constprop.0",
+  "value": 18446744072638265088,
+  "size": 222,
+  "raw_value": 18446744072638265088,
+  "st_info": 2,
+  "st_shndx": 0
+ },
+ "204": {
+  "name": "__mem_cgroup_iter_break.constprop.0",
+  "value": 18446744072638265312,
+  "size": 79,
+  "raw_value": 18446744072638265312,
+  "st_info": 2,
+  "st_shndx": 0
+ },
+ "205": {
+  "name": "ace_vduse_msg_timeout_030507",
+  "value": 18446744072638266368,
+  "size": 432,
+  "raw_value": 18446744072638266368,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "206": {
+  "name": "fuse_umount_begin",
+  "value": 18446744072638266800,
+  "size": 28,
+  "raw_value": 18446744072638266800,
+  "st_info": 2,
+  "st_shndx": 0
+ },
+ "207": {
+  "name": "ace_vduse_msg_timeout_030507",
+  "value": 18446744072638266832,
+  "size": 306,
+  "raw_value": 18446744072638266624,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "208": {
+  "name": "fuse_send_destroy",
+  "value": 18446744072638267152,
+  "size": 111,
+  "raw_value": 18446744072638267152,
+  "st_info": 2,
+  "st_shndx": 0
+ },
+ "209": {
+  "name": "atfs",
+  "value": 18446744072638267264,
+  "size": 317,
+  "raw_value": 18446744072638267136,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "210": {
+  "name": "fuse_destroy_inode",
+  "value": 18446744072638267584,
+  "size": 67,
+  "raw_value": 18446744072638267584,
+  "st_info": 2,
+  "st_shndx": 0
+ },
+ "211": {
+  "name": "atfs",
+  "value": 18446744072638267664,
+  "size": 128,
+  "raw_value": 18446744072638267648,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "212": {
+  "name": "fuse_alloc_inode",
+  "value": 18446744072638267792,
+  "size": 484,
+  "raw_value": 18446744072638267648,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "213": {
+  "name": "fuse_show_devname",
+  "value": 18446744072638268288,
+  "size": 366,
+  "raw_value": 18446744072638268288,
+  "st_info": 2,
+  "st_shndx": 0
+ },
+ "214": {
+  "name": "no_xattr_get",
+  "value": 18446744072638277984,
+  "size": 12,
+  "raw_value": 18446744072638277888,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "215": {
+  "name": "no_xattr_set",
+  "value": 18446744072638278000,
+  "size": 12,
+  "raw_value": 18446744072638277888,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "216": {
+  "name": "fuse_xattr_get",
+  "value": 18446744072638278656,
+  "size": 41,
+  "raw_value": 18446744072638278656,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "217": {
+  "name": "fuse_xattr_set",
+  "value": 18446744072638279392,
+  "size": 60,
+  "raw_value": 18446744072638279168,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "218": {
+  "name": "virtio_fs_restore",
+  "value": 18446744072638279456,
+  "size": 9,
+  "raw_value": 18446744072638279424,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "219": {
+  "name": "virtio_fs_freeze",
+  "value": 18446744072638279472,
+  "size": 99,
+  "raw_value": 18446744072638279424,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "220": {
+  "name": "virtio_fs_init_vqs.part.0",
+  "value": 18446744072638279584,
+  "size": 868,
+  "raw_value": 18446744072638279424,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "221": {
+  "name": "virtio_fs_cleanup_vqs",
+  "value": 18446744072638280464,
+  "size": 163,
+  "raw_value": 18446744072638280464,
+  "st_info": 2,
+  "st_shndx": 0
+ },
+ "222": {
+  "name": "atfs",
+  "value": 18446744072638280640,
+  "size": 346,
+  "raw_value": 18446744072638280448,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "223": {
+  "name": "virtio_fs_read_tag",
+  "value": 18446744072638280992,
+  "size": 624,
+  "raw_value": 18446744072638280992,
+  "st_info": 2,
+  "st_shndx": 0
+ },
+ "224": {
+  "name": "virtio_fs_probe",
+  "value": 18446744072638281616,
+  "size": 2617,
+  "raw_value": 18446744072638281472,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "225": {
+  "name": "fbm_set_bg_max",
+  "value": 18446744072638284928,
+  "size": 59,
+  "raw_value": 18446744072638284928,
+  "st_info": 2,
+  "st_shndx": 0
+ },
+ "226": {
+  "name": "s_remove",
+  "value": 18446744072638284992,
+  "size": 352,
+  "raw_value": 18446744072638284800,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "227": {
+  "name": "fbm_show_status",
+  "value": 18446744072638285344,
+  "size": 84,
+  "raw_value": 18446744072638285344,
+  "st_info": 2,
+  "st_shndx": 0
+ },
+ "228": {
+  "name": "s_remove",
+  "value": 18446744072638285440,
+  "size": 88,
+  "raw_value": 18446744072638285312,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "229": {
+  "name": "fbm_new",
+  "value": 18446744072638285536,
+  "size": 768,
+  "raw_value": 18446744072638285312,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "230": {
+  "name": "s_remove",
+  "value": 18446744072638286304,
+  "size": 884,
+  "raw_value": 18446744072638286080,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "231": {
+  "name": "fbm_get_chan_from_map",
+  "value": 18446744072638287200,
+  "size": 347,
+  "raw_value": 18446744072638287200,
+  "st_info": 2,
+  "st_shndx": 0
+ },
+ "232": {
+  "name": "fbm_get_chan",
+  "value": 18446744072638287552,
+  "size": 314,
+  "raw_value": 18446744072638287360,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "233": {
+  "name": "fbs_set_bg_max",
+  "value": 18446744072638287872,
+  "size": 59,
+  "raw_value": 18446744072638287872,
+  "st_info": 2,
+  "st_shndx": 0
+ },
+ "234": {
+  "name": "fbs_detach_chan",
+  "value": 18446744072638287936,
+  "size": 183,
+  "raw_value": 18446744072638287936,
+  "st_info": 2,
+  "st_shndx": 0
+ },
+ "235": {
+  "name": "s_remove",
+  "value": 18446744072638288128,
+  "size": 220,
+  "raw_value": 18446744072638288128,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "236": {
+  "name": "fbs_show_status",
+  "value": 18446744072638288352,
+  "size": 84,
+  "raw_value": 18446744072638288128,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "237": {
+  "name": "fbs_get_chan",
+  "value": 18446744072638288448,
+  "size": 135,
+  "raw_value": 18446744072638288384,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "238": {
+  "name": "fbs_new",
+  "value": 18446744072638288592,
+  "size": 376,
+  "raw_value": 18446744072638288384,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "239": {
+  "name": "fcv_send_interrupt",
+  "value": 18446744072638288976,
+  "size": 7,
+  "raw_value": 18446744072638288976,
+  "st_info": 2,
+  "st_shndx": 0
+ },
+ "240": {
+  "name": "nterrupt",
+  "value": 18446744072638288992,
+  "size": 354,
+  "raw_value": 18446744072638288896,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "241": {
+  "name": "fcv_send_req",
+  "value": 18446744072638289360,
+  "size": 427,
+  "raw_value": 18446744072638289360,
+  "st_info": 2,
+  "st_shndx": 0
+ },
+ "242": {
+  "name": "fcv_send_forget",
+  "value": 18446744072638289792,
+  "size": 576,
+  "raw_value": 18446744072638289664,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "243": {
+  "name": "fsvq_notify_cancel_dispatch",
+  "value": 18446744072638290512,
+  "size": 18,
+  "raw_value": 18446744072638290512,
+  "st_info": 2,
+  "st_shndx": 0
+ },
+ "244": {
+  "name": "nterrupt",
+  "value": 18446744072638290544,
+  "size": 179,
+  "raw_value": 18446744072638290432,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "245": {
+  "name": "virtio_fs_handle_data_sg",
+  "value": 18446744072638290736,
+  "size": 553,
+  "raw_value": 18446744072638290688,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "246": {
+  "name": "sg_init_fuse_args.isra.0",
+  "value": 18446744072638291296,
+  "size": 322,
+  "raw_value": 18446744072638291296,
+  "st_info": 2,
+  "st_shndx": 0
+ },
+ "247": {
+  "name": "virtio_fs_fiq_release",
+  "value": 18446744072638291632,
+  "size": 130,
+  "raw_value": 18446744072638291456,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "248": {
+  "name": "virtio_fs_wake_interrupt_and_unlock",
+  "value": 18446744072638291776,
+  "size": 17,
+  "raw_value": 18446744072638291712,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "249": {
+  "name": "fsvq_kick_freeze_drain",
+  "value": 18446744072638291808,
+  "size": 134,
+  "raw_value": 18446744072638291712,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "250": {
+  "name": "fsvq_freeze_drain_busy",
+  "value": 18446744072638291952,
+  "size": 130,
+  "raw_value": 18446744072638291712,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "251": {
+  "name": "virtio_fs_show_status",
+  "value": 18446744072638292432,
+  "size": 318,
+  "raw_value": 18446744072638292224,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "252": {
+  "name": "virtio_fs_request_complete",
+  "value": 18446744072638292752,
+  "size": 903,
+  "raw_value": 18446744072638292752,
+  "st_info": 2,
+  "st_shndx": 0
+ },
+ "253": {
+  "name": "virtio_fs_complete_req_work",
+  "value": 18446744072638293664,
+  "size": 101,
+  "raw_value": 18446744072638293504,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "254": {
+  "name": "virtio_fs_abort",
+  "value": 18446744072638293776,
+  "size": 279,
+  "raw_value": 18446744072638293760,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "255": {
+  "name": "virtio_fs_wake_forget_and_unlock",
+  "value": 18446744072638294064,
+  "size": 508,
+  "raw_value": 18446744072638294064,
+  "st_info": 2,
+  "st_shndx": 0
+ },
+ "256": {
+  "name": "fsvq_done_notify_and_request",
+  "value": 18446744072638294576,
+  "size": 909,
+  "raw_value": 18446744072638294528,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "257": {
+  "name": "virtio_fs_wake_pending_and_unlock",
+  "value": 18446744072638305376,
+  "size": 755,
+  "raw_value": 18446744072638305376,
+  "st_info": 2,
+  "st_shndx": 0
+ },
+ "258": {
+  "name": "virtio_fs_test_super",
+  "value": 18446744072638306144,
+  "size": 110,
+  "raw_value": 18446744072638306048,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "259": {
+  "name": "virtio_fs_set_super",
+  "value": 18446744072638306256,
+  "size": 48,
+  "raw_value": 18446744072638306048,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "260": {
+  "name": "virtio_fs_parse_param",
+  "value": 18446744072638306304,
+  "size": 416,
+  "raw_value": 18446744072638306304,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "261": {
+  "name": "virtio_fs_free_fc",
+  "value": 18446744072638306720,
+  "size": 91,
+  "raw_value": 18446744072638306720,
+  "st_info": 2,
+  "st_shndx": 0
+ },
+ "262": {
+  "name": "",
+  "value": 18446744072638306816,
+  "size": 74,
+  "raw_value": 18446744072638306816,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "263": {
+  "name": "virtio_fs_init_fs_context",
+  "value": 18446744072638306896,
+  "size": 306,
+  "raw_value": 18446744072638306816,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "264": {
+  "name": "virtio_kill_sb",
+  "value": 18446744072638307216,
+  "size": 1019,
+  "raw_value": 18446744072638307216,
+  "st_info": 2,
+  "st_shndx": 0
+ },
+ "265": {
+  "name": "virtio_fs_get_tree",
+  "value": 18446744072638308240,
+  "size": 2513,
+  "raw_value": 18446744072638308096,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "266": {
+  "name": "flush_pgvs_wqs",
+  "value": 18446744072638310768,
+  "size": 109,
+  "raw_value": 18446744072638310768,
+  "st_info": 2,
+  "st_shndx": 0
+ },
+ "267": {
+  "name": "",
+  "value": 18446744072638310880,
+  "size": 164,
+  "raw_value": 18446744072638310656,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "268": {
+  "name": "do_pfs_stage2.constprop.0",
+  "value": 18446744072638311056,
+  "size": 761,
+  "raw_value": 18446744072638310912,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "269": {
+  "name": "fsvq_stop_send",
+  "value": 18446744072638311824,
+  "size": 74,
+  "raw_value": 18446744072638311824,
+  "st_info": 2,
+  "st_shndx": 0
+ },
+ "270": {
+  "name": "",
+  "value": 18446744072638316560,
+  "size": 112,
+  "raw_value": 18446744072638316544,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "271": {
+  "name": "notify_reply_end",
+  "value": 18446744072638316672,
+  "size": 1001,
+  "raw_value": 18446744072638316544,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "272": {
+  "name": "iova_rcache_refresh",
+  "value": 18446744072638319824,
+  "size": 41,
+  "raw_value": 18446744072638319824,
+  "st_info": 2,
+  "st_shndx": 0
+ },
+ "273": {
+  "name": "",
+  "value": 18446744072638319872,
+  "size": 152,
+  "raw_value": 18446744072638319872,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "274": {
+  "name": "free_iova_rcaches",
+  "value": 18446744072638320032,
+  "size": 250,
+  "raw_value": 18446744072638319872,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "275": {
+  "name": "iova_zone_put.part.0",
+  "value": 18446744072638320288,
+  "size": 146,
+  "raw_value": 18446744072638320128,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "276": {
+  "name": "iova_magazine_free_pfns.part.0",
+  "value": 18446744072638320448,
+  "size": 224,
+  "raw_value": 18446744072638320384,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "277": {
+  "name": "free_cpu_cached_iovas",
+  "value": 18446744072638320672,
+  "size": 162,
+  "raw_value": 18446744072638320640,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "278": {
+  "name": "__vduse_iotlb_add_range",
+  "value": 18446744072638325952,
+  "size": 368,
+  "raw_value": 18446744072638325760,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "279": {
+  "name": "vduse_global_iovad_release",
+  "value": 18446744072638326320,
+  "size": 98,
+  "raw_value": 18446744072638326320,
+  "st_info": 2,
+  "st_shndx": 0
+ },
+ "280": {
+  "name": "ova",
+  "value": 18446744072638326432,
+  "size": 89,
+  "raw_value": 18446744072638326272,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "281": {
+  "name": "vduse_iova_domain_create",
+  "value": 18446744072638326528,
+  "size": 1457,
+  "raw_value": 18446744072638326528,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "282": {
+  "name": "vduse_iovaz_alloc_iova",
+  "value": 18446744072638328000,
+  "size": 113,
+  "raw_value": 18446744072638328000,
+  "st_info": 2,
+  "st_shndx": 0
+ },
+ "283": {
+  "name": "ova",
+  "value": 18446744072638328128,
+  "size": 82,
+  "raw_value": 18446744072638328064,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "284": {
+  "name": "vduse_iovaz_free_iova",
+  "value": 18446744072638328224,
+  "size": 66,
+  "raw_value": 18446744072638328064,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "285": {
+  "name": "get_node_iovad_from_iova",
+  "value": 18446744072638328304,
+  "size": 153,
+  "raw_value": 18446744072638328064,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "286": {
+  "name": "vduse_free_iova_bounce",
+  "value": 18446744072638328464,
+  "size": 128,
+  "raw_value": 18446744072638328320,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "287": {
+  "name": "vduse_domain_mmap",
+  "value": 18446744072638328592,
+  "size": 89,
+  "raw_value": 18446744072638328576,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "288": {
+  "name": "vduse_alloc_iova_bounce",
+  "value": 18446744072638328688,
+  "size": 343,
+  "raw_value": 18446744072638328576,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "289": {
+  "name": "vduse_domain_map_bounce_page",
+  "value": 18446744072638329040,
+  "size": 540,
+  "raw_value": 18446744072638329040,
+  "st_info": 2,
+  "st_shndx": 0
+ },
+ "290": {
+  "name": "vduse_domain_unmap_bounce_page",
+  "value": 18446744072638329584,
+  "size": 555,
+  "raw_value": 18446744072638329344,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "291": {
+  "name": "vduse_domain_bounce",
+  "value": 18446744072638330144,
+  "size": 896,
+  "raw_value": 18446744072638330144,
+  "st_info": 2,
+  "st_shndx": 0
+ },
+ "292": {
+  "name": "vduse_global_iovad_clean_node",
+  "value": 18446744072638331040,
+  "size": 313,
+  "raw_value": 18446744072638330880,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "293": {
+  "name": "vduse_global_iovad_mmap_fault",
+  "value": 18446744072638331360,
+  "size": 629,
+  "raw_value": 18446744072638331360,
+  "st_info": 2,
+  "st_shndx": 0
+ },
+ "294": {
+  "name": "vduse_domain_init_bounce_map.part.0",
+  "value": 18446744072638332000,
+  "size": 229,
+  "raw_value": 18446744072638331904,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "295": {
+  "name": "vduse_domain_mmap_fault",
+  "value": 18446744072638332240,
+  "size": 795,
+  "raw_value": 18446744072638332160,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "296": {
+  "name": "vduse_domain_release",
+  "value": 18446744072638337632,
+  "size": 316,
+  "raw_value": 18446744072638337632,
+  "st_info": 2,
+  "st_shndx": 0
+ },
+ "297": {
+  "name": "vduse_dev_poll",
+  "value": 18446744072638343216,
+  "size": 117,
+  "raw_value": 18446744072638343168,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "298": {
+  "name": "vduse_virtio_generation",
+  "value": 18446744072638343344,
+  "size": 9,
+  "raw_value": 18446744072638343168,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "299": {
+  "name": "vduse_virtio_bus_name",
+  "value": 18446744072638343360,
+  "size": 28,
+  "raw_value": 18446744072638343168,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "300": {
+  "name": "vduse_virtio_unmap_sg",
+  "value": 18446744072638343392,
+  "size": 83,
+  "raw_value": 18446744072638343168,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "301": {
+  "name": "vduse_virtio_unmap_page",
+  "value": 18446744072638343488,
+  "size": 18,
+  "raw_value": 18446744072638343424,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "302": {
+  "name": "vduse_virtio_map_sg",
+  "value": 18446744072638343520,
+  "size": 18,
+  "raw_value": 18446744072638343424,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "303": {
+  "name": "vduse_virtio_map_page",
+  "value": 18446744072638343552,
+  "size": 18,
+  "raw_value": 18446744072638343424,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "304": {
+  "name": "vgvs_clean_attr_groups",
+  "value": 18446744072638343584,
+  "size": 200,
+  "raw_value": 18446744072638343424,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "305": {
+  "name": "vgvs_clean_vq_attrs",
+  "value": 18446744072638343792,
+  "size": 211,
+  "raw_value": 18446744072638343680,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "306": {
+  "name": "perm_to_file_flags",
+  "value": 18446744072638344016,
+  "size": 83,
+  "raw_value": 18446744072638343936,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "307": {
+  "name": "vduse_dev_dereg_umem",
+  "value": 18446744072638344112,
+  "size": 357,
+  "raw_value": 18446744072638343936,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "308": {
+  "name": "vduse_dev_open",
+  "value": 18446744072638344480,
+  "size": 161,
+  "raw_value": 18446744072638344480,
+  "st_info": 2,
+  "st_shndx": 0
+ },
+ "309": {
+  "name": "vq_attrs",
+  "value": 18446744072638344656,
+  "size": 782,
+  "raw_value": 18446744072638344448,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "310": {
+  "name": "hpvs_compat_ptr_ioctl",
+  "value": 18446744072638345440,
+  "size": 11,
+  "raw_value": 18446744072638345440,
+  "st_info": 2,
+  "st_shndx": 0
+ },
+ "311": {
+  "name": "vq_attrs",
+  "value": 18446744072638345456,
+  "size": 40,
+  "raw_value": 18446744072638345216,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "312": {
+  "name": "vduse_vq_irq_inject",
+  "value": 18446744072638345504,
+  "size": 192,
+  "raw_value": 18446744072638345472,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "313": {
+  "name": "vduse_vq_irq_inject_work",
+  "value": 18446744072638345696,
+  "size": 15,
+  "raw_value": 18446744072638345472,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "314": {
+  "name": "abort_conn_store",
+  "value": 18446744072638345712,
+  "size": 48,
+  "raw_value": 18446744072638345472,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "315": {
+  "name": "vduse_default_timeout_handler",
+  "value": 18446744072638345760,
+  "size": 389,
+  "raw_value": 18446744072638345728,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "316": {
+  "name": "vduse_fs_timeout_handler",
+  "value": 18446744072638346160,
+  "size": 510,
+  "raw_value": 18446744072638346160,
+  "st_info": 2,
+  "st_shndx": 0
+ },
+ "317": {
+  "name": "vduse_blk_timeout_handler",
+  "value": 18446744072638346672,
+  "size": 871,
+  "raw_value": 18446744072638346496,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "318": {
+  "name": "enable_dead_handler_show",
+  "value": 18446744072638347552,
+  "size": 90,
+  "raw_value": 18446744072638347552,
+  "st_info": 2,
+  "st_shndx": 0
+ },
+ "319": {
+  "name": "dler",
+  "value": 18446744072638347648,
+  "size": 34,
+  "raw_value": 18446744072638347520,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "320": {
+  "name": "irq_use_wq_show",
+  "value": 18446744072638347696,
+  "size": 37,
+  "raw_value": 18446744072638347520,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "321": {
+  "name": "irq_affinity_show",
+  "value": 18446744072638347744,
+  "size": 33,
+  "raw_value": 18446744072638347520,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "322": {
+  "name": "dead_timeout_store",
+  "value": 18446744072638347792,
+  "size": 145,
+  "raw_value": 18446744072638347776,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "323": {
+  "name": "vduse_virtio_config_cb",
+  "value": 18446744072638347952,
+  "size": 17,
+  "raw_value": 18446744072638347776,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "324": {
+  "name": "vduse_virtio_virtqueue_cb",
+  "value": 18446744072638347984,
+  "size": 16,
+  "raw_value": 18446744072638347776,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "325": {
+  "name": "vduse_print_msg",
+  "value": 18446744072638348000,
+  "size": 505,
+  "raw_value": 18446744072638347776,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "326": {
+  "name": "vduse_release",
+  "value": 18446744072638348512,
+  "size": 49,
+  "raw_value": 18446744072638348512,
+  "st_info": 2,
+  "st_shndx": 0
+ },
+ "327": {
+  "name": "dler",
+  "value": 18446744072638348576,
+  "size": 198,
+  "raw_value": 18446744072638348544,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "328": {
+  "name": "vduse_devnode",
+  "value": 18446744072638348784,
+  "size": 58,
+  "raw_value": 18446744072638348544,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "329": {
+  "name": "hpvs_iova_domain_stage2",
+  "value": 18446744072638348848,
+  "size": 103,
+  "raw_value": 18446744072638348800,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "330": {
+  "name": "vq_attr_store",
+  "value": 18446744072638348960,
+  "size": 142,
+  "raw_value": 18446744072638348800,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "331": {
+  "name": "vq_attr_show",
+  "value": 18446744072638349104,
+  "size": 139,
+  "raw_value": 18446744072638349056,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "332": {
+  "name": "enable_dead_handler_store",
+  "value": 18446744072638349248,
+  "size": 277,
+  "raw_value": 18446744072638349056,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "333": {
+  "name": "vq_release",
+  "value": 18446744072638349536,
+  "size": 166,
+  "raw_value": 18446744072638349536,
+  "st_info": 2,
+  "st_shndx": 0
+ },
+ "334": {
+  "name": "_show",
+  "value": 18446744072638349712,
+  "size": 119,
+  "raw_value": 18446744072638349568,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "335": {
+  "name": "irq_affinity_store",
+  "value": 18446744072638349840,
+  "size": 322,
+  "raw_value": 18446744072638349824,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "336": {
+  "name": "vduse_open",
+  "value": 18446744072638350176,
+  "size": 158,
+  "raw_value": 18446744072638350176,
+  "st_info": 2,
+  "st_shndx": 0
+ },
+ "337": {
+  "name": "_show",
+  "value": 18446744072638350336,
+  "size": 189,
+  "raw_value": 18446744072638350336,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "338": {
+  "name": "vduse_virtio_ioctl.constprop.0",
+  "value": 18446744072638350528,
+  "size": 1517,
+  "raw_value": 18446744072638350336,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "339": {
+  "name": "vduse_virtio_release_dev",
+  "value": 18446744072638365472,
+  "size": 405,
+  "raw_value": 18446744072638365472,
+  "st_info": 2,
+  "st_shndx": 0
+ },
+ "340": {
+  "name": "vduse_ioctl",
+  "value": 18446744072638352048,
+  "size": 6115,
+  "raw_value": 18446744072638351872,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "341": {
+  "name": "vduse_dev_irq_inject",
+  "value": 18446744072638358512,
+  "size": 175,
+  "raw_value": 18446744072638358512,
+  "st_info": 2,
+  "st_shndx": 0
+ },
+ "342": {
+  "name": "_show",
+  "value": 18446744072638366432,
+  "size": 2232,
+  "raw_value": 18446744072638366208,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "343": {
+  "name": "vduse_virtio_notify",
+  "value": 18446744072638358176,
+  "size": 132,
+  "raw_value": 18446744072638358176,
+  "st_info": 2,
+  "st_shndx": 0
+ },
+ "344": {
+  "name": "_show",
+  "value": 18446744072638358320,
+  "size": 183,
+  "raw_value": 18446744072638358272,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "345": {
+  "name": "vduse_dev_release",
+  "value": 18446744072638358688,
+  "size": 299,
+  "raw_value": 18446744072638358528,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "346": {
+  "name": "vduse_dev_write_iter",
+  "value": 18446744072638358992,
+  "size": 597,
+  "raw_value": 18446744072638358992,
+  "st_info": 2,
+  "st_shndx": 0
+ },
+ "347": {
+  "name": "vduse_dev_msg_sync",
+  "value": 18446744072638359600,
+  "size": 828,
+  "raw_value": 18446744072638359552,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "348": {
+  "name": "vduse_virtio_finalize_features",
+  "value": 18446744072638360432,
+  "size": 511,
+  "raw_value": 18446744072638360432,
+  "st_info": 2,
+  "st_shndx": 0
+ },
+ "349": {
+  "name": "vduse_virtio_get_features",
+  "value": 18446744072638360944,
+  "size": 236,
+  "raw_value": 18446744072638360832,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "350": {
+  "name": "vduse_virtio_set_vq_ready",
+  "value": 18446744072638361184,
+  "size": 202,
+  "raw_value": 18446744072638361088,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "351": {
+  "name": "vduse_virtio_del_vqs",
+  "value": 18446744072638361392,
+  "size": 220,
+  "raw_value": 18446744072638361344,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "352": {
+  "name": "vduse_virtio_get_vq_ready",
+  "value": 18446744072638361616,
+  "size": 250,
+  "raw_value": 18446744072638361600,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "353": {
+  "name": "vduse_virtio_find_vqs",
+  "value": 18446744072638361872,
+  "size": 2253,
+  "raw_value": 18446744072638361856,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "354": {
+  "name": "vduse_virtio_get_status",
+  "value": 18446744072638364128,
+  "size": 234,
+  "raw_value": 18446744072638364128,
+  "st_info": 2,
+  "st_shndx": 0
+ },
+ "355": {
+  "name": "k_store",
+  "value": 18446744072638364368,
+  "size": 452,
+  "raw_value": 18446744072638364160,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "356": {
+  "name": "vduse_dev_get_config",
+  "value": 18446744072638364832,
+  "size": 308,
+  "raw_value": 18446744072638364832,
+  "st_info": 2,
+  "st_shndx": 0
+ },
+ "357": {
+  "name": "vduse_virtio_get",
+  "value": 18446744072638365152,
+  "size": 307,
+  "raw_value": 18446744072638364928,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "358": {
+  "name": "vduse_dev_update_iotlb.isra.0",
+  "value": 18446744072638365888,
+  "size": 312,
+  "raw_value": 18446744072638365888,
+  "st_info": 2,
+  "st_shndx": 0
+ },
+ "359": {
+  "name": "vduse_virtio_alloc_coherent",
+  "value": 18446744072638366208,
+  "size": 137,
+  "raw_value": 18446744072638366208,
+  "st_info": 2,
+  "st_shndx": 0
+ },
+ "360": {
+  "name": "vduse_virtio_free_coherent",
+  "value": 18446744072638366352,
+  "size": 66,
+  "raw_value": 18446744072638366352,
+  "st_info": 2,
+  "st_shndx": 0
+ },
+ "361": {
+  "name": "et",
+  "value": 18446744072638368672,
+  "size": 518,
+  "raw_value": 18446744072638368512,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "362": {
+  "name": "vduse_virtio_reset",
+  "value": 18446744072638369200,
+  "size": 13,
+  "raw_value": 18446744072638369200,
+  "st_info": 2,
+  "st_shndx": 0
+ },
+ "363": {
+  "name": "et",
+  "value": 18446744072638369216,
+  "size": 831,
+  "raw_value": 18446744072638369024,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "364": {
+  "name": "vduse_dev_ioctl",
+  "value": 18446744072638370048,
+  "size": 3860,
+  "raw_value": 18446744072638370048,
+  "st_info": 2,
+  "st_shndx": 0
+ },
+ "365": {
+  "name": "vhost_iotlb_itree_augment_rotate",
+  "value": 18446744072638381312,
+  "size": 63,
+  "raw_value": 18446744072638365696,
+  "st_info": 0,
+  "st_shndx": 3
+ },
+ "366": {
+  "name": "vhost_iotlb_itree_remove",
+  "value": 18446744072638381376,
+  "size": 659,
+  "raw_value": 18446744072638381312,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "367": {
+  "name": "vringh_bad",
+  "value": 18446744072638383664,
+  "size": 158,
+  "raw_value": 18446744072638383664,
+  "st_info": 2,
+  "st_shndx": 0
+ },
+ "368": {
+  "name": "remove",
+  "value": 18446744072638383824,
+  "size": 384,
+  "raw_value": 18446744072638383616,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "369": {
+  "name": "copy_to_iotlb",
+  "value": 18446744072638384208,
+  "size": 167,
+  "raw_value": 18446744072638384208,
+  "st_info": 2,
+  "st_shndx": 0
+ },
+ "370": {
+  "name": "remove",
+  "value": 18446744072638384384,
+  "size": 35,
+  "raw_value": 18446744072638384384,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "371": {
+  "name": "copy_from_iotlb",
+  "value": 18446744072638384432,
+  "size": 173,
+  "raw_value": 18446744072638384384,
+  "st_info": 2,
+  "st_shndx": 3
+ },
+ "372": {
+  "name": "vs_add_gsv",
+  "value": 18446744072638171008,
+  "size": 51,
+  "raw_value": 18446744072638171008,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "373": {
+  "name": "fuse_init",
+  "value": 18446744072638273168,
+  "size": 151,
+  "raw_value": 18446744072638273168,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "374": {
+  "name": "remove",
+  "value": 18446744072638193728,
+  "size": 86,
+  "raw_value": 18446744072638193728,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "375": {
+  "name": "hpvs_dma_map_sg_attrs",
+  "value": 18446744072638319712,
+  "size": 42,
+  "raw_value": 18446744072638319712,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "376": {
+  "name": "remove",
+  "value": 18446744072638231312,
+  "size": 616,
+  "raw_value": 18446744072638231312,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "377": {
+  "name": "fsvq_dispatch_work",
+  "value": 18446744072638304032,
+  "size": 1337,
+  "raw_value": 18446744072638304032,
+  "st_info": 0,
+  "st_shndx": 3
+ },
+ "378": {
+  "name": "vs_clean_gv",
+  "value": 18446744072638171104,
+  "size": 31,
+  "raw_value": 18446744072638171104,
+  "st_info": 0,
+  "st_shndx": 3
+ },
+ "379": {
+  "name": "fuse_set_initialized",
+  "value": 18446744072638257712,
+  "size": 17,
+  "raw_value": 18446744072638257712,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "380": {
+  "name": "remove",
+  "value": 18446744072638315664,
+  "size": 384,
+  "raw_value": 18446744072638315664,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "381": {
+  "name": "vringh_notify_enable_iotlb",
+  "value": 18446744072638387424,
+  "size": 476,
+  "raw_value": 18446744072638387424,
+  "st_info": 0,
+  "st_shndx": 3
+ },
+ "382": {
+  "name": "fuse_len_args",
+  "value": 18446744072638258768,
+  "size": 37,
+  "raw_value": 18446744072638258768,
+  "st_info": 0,
+  "st_shndx": 3
+ },
+ "383": {
+  "name": "fuse_lock_owner_id",
+  "value": 18446744072638209936,
+  "size": 113,
+  "raw_value": 18446744072638209936,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "384": {
+  "name": "able_iotlb",
+  "value": 18446744072638325808,
+  "size": 134,
+  "raw_value": 18446744072638325808,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "385": {
+  "name": "fuse_fsync_common",
+  "value": 18446744072638212432,
+  "size": 188,
+  "raw_value": 18446744072638212432,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "386": {
+  "name": "able_iotlb",
+  "value": 18446744072638383264,
+  "size": 20,
+  "raw_value": 18446744072638383264,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "387": {
+  "name": "pfs_degrade",
+  "value": 18446744072638314752,
+  "size": 111,
+  "raw_value": 18446744072638314752,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "388": {
+  "name": "fuse_bg_token_init",
+  "value": 18446744072638232272,
+  "size": 123,
+  "raw_value": 18446744072638232272,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "389": {
+  "name": "able_iotlb",
+  "value": 18446744072638186384,
+  "size": 93,
+  "raw_value": 18446744072638186384,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "390": {
+  "name": "vduse_giovad_show",
+  "value": 18446744072638343008,
+  "size": 193,
+  "raw_value": 18446744072638343008,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "391": {
+  "name": "able_iotlb",
+  "value": 18446744072638373984,
+  "size": 696,
+  "raw_value": 18446744072638373984,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "392": {
+  "name": "fuse_change_entry_timeout",
+  "value": 18446744072638185840,
+  "size": 123,
+  "raw_value": 18446744072638185840,
+  "st_info": 0,
+  "st_shndx": 3
+ },
+ "393": {
+  "name": "fuse_send_forget",
+  "value": 18446744072638235616,
+  "size": 164,
+  "raw_value": 18446744072638235616,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "394": {
+  "name": "able_iotlb",
+  "value": 18446744072638239984,
+  "size": 66,
+  "raw_value": 18446744072638239984,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "395": {
+  "name": "__SCT__tp_func_fuse_request_end_030507",
+  "value": 18446744072638388756,
+  "size": 8,
+  "raw_value": 18446744072638388756,
+  "st_info": 18,
+  "st_shndx": 11
+ },
+ "396": {
+  "name": "",
+  "value": 18446744072638322112,
+  "size": 157,
+  "raw_value": 18446744072638322112,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "397": {
+  "name": "virtqueue_detach_unused_mapped_buf_split",
+  "value": 18446744072638319520,
+  "size": 42,
+  "raw_value": 18446744072638319520,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "398": {
+  "name": "",
+  "value": 18446744072638171680,
+  "size": 97,
+  "raw_value": 18446744072638171680,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "399": {
+  "name": "lock_virtio_fs_list",
+  "value": 18446744072638295488,
+  "size": 22,
+  "raw_value": 18446744072638295488,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "400": {
+  "name": "",
+  "value": 18446744072638209008,
+  "size": 465,
+  "raw_value": 18446744072638209008,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "401": {
+  "name": "virtqueue_get_avail_addr",
+  "value": 18446744072638319344,
+  "size": 9,
+  "raw_value": 18446744072638319344,
+  "st_info": 0,
+  "st_shndx": 3
+ },
+ "402": {
+  "name": "hpvs_fs_degrade_check_readdir_path",
+  "value": 18446744072638277872,
+  "size": 97,
+  "raw_value": 18446744072638277872,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "403": {
+  "name": "",
+  "value": 18446744072638382928,
+  "size": 14,
+  "raw_value": 18446744072638382928,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "404": {
+  "name": "hpvs_virtqueue_add_mapped_buf_split",
+  "value": 18446744072638319424,
+  "size": 48,
+  "raw_value": 18446744072638319424,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "405": {
+  "name": "plit",
+  "value": 18446744072638166704,
+  "size": 50,
+  "raw_value": 18446744072638166704,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "406": {
+  "name": "fuse_gvs_init",
+  "value": 18446744072638270464,
+  "size": 2133,
+  "raw_value": 18446744072638270464,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "407": {
+  "name": "pfs_upgrade",
+  "value": 18446744072638314736,
+  "size": 9,
+  "raw_value": 18446744072638314736,
+  "st_info": 0,
+  "st_shndx": 3
+ },
+ "408": {
+  "name": "pfs_gvs_cleanup",
+  "value": 18446744072638313472,
+  "size": 204,
+  "raw_value": 18446744072638313472,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "409": {
+  "name": "vs_add_gv",
+  "value": 18446744072638171072,
+  "size": 27,
+  "raw_value": 18446744072638171072,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "410": {
+  "name": "plit",
+  "value": 18446744072638171136,
+  "size": 27,
+  "raw_value": 18446744072638171136,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "411": {
+  "name": "fuse_change_attributes_common",
+  "value": 18446744072638243872,
+  "size": 415,
+  "raw_value": 18446744072638243872,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "412": {
+  "name": "fuse_valid_type",
+  "value": 18446744072638186304,
+  "size": 80,
+  "raw_value": 18446744072638186304,
+  "st_info": 0,
+  "st_shndx": 3
+ },
+ "413": {
+  "name": "fuse_set_acl",
+  "value": 18446744072638171888,
+  "size": 791,
+  "raw_value": 18446744072638171888,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "414": {
+  "name": "vring_create_virtqueue",
+  "value": 18446744072638319168,
+  "size": 42,
+  "raw_value": 18446744072638319168,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "415": {
+  "name": "fuse_ioctl_common",
+  "value": 18446744072638230928,
+  "size": 143,
+  "raw_value": 18446744072638230928,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "416": {
+  "name": "plit",
+  "value": 18446744072638284704,
+  "size": 169,
+  "raw_value": 18446744072638284704,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "417": {
+  "name": "__SCT__tp_func_vduse_dev_timeout_030507",
+  "value": 18446744072638388780,
+  "size": 8,
+  "raw_value": 18446744072638388780,
+  "st_info": 18,
+  "st_shndx": 11
+ },
+ "418": {
+  "name": "plit",
+  "value": 18446744072638243808,
+  "size": 23,
+  "raw_value": 18446744072638243808,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "419": {
+  "name": "cleanup_module",
+  "value": 18446744072638388112,
+  "size": 35,
+  "raw_value": 18446744072638388112,
+  "st_info": 18,
+  "st_shndx": 5
+ },
+ "420": {
+  "name": "dule",
+  "value": 18446744072638235392,
+  "size": 60,
+  "raw_value": 18446744072638235392,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "421": {
+  "name": "vringh_set_iotlb",
+  "value": 18446744072638385312,
+  "size": 15,
+  "raw_value": 18446744072638385312,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "422": {
+  "name": "pfs_init",
+  "value": 18446744072638314304,
+  "size": 270,
+  "raw_value": 18446744072638314304,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "423": {
+  "name": "get_vsm_version",
+  "value": 18446744072638171232,
+  "size": 13,
+  "raw_value": 18446744072638171232,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "424": {
+  "name": "fsvq_new_chan",
+  "value": 18446744072638290368,
+  "size": 56,
+  "raw_value": 18446744072638290368,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "425": {
+  "name": "dule",
+  "value": 18446744072638290432,
+  "size": 27,
+  "raw_value": 18446744072638290432,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "426": {
+  "name": "unlock_virtio_fs_list",
+  "value": 18446744072638295520,
+  "size": 22,
+  "raw_value": 18446744072638295520,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "427": {
+  "name": "fsvq_queue_dispatch_work_retry",
+  "value": 18446744072638295840,
+  "size": 65,
+  "raw_value": 18446744072638295840,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "428": {
+  "name": "dule",
+  "value": 18446744072638243760,
+  "size": 41,
+  "raw_value": 18446744072638243760,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "429": {
+  "name": "vhost_iotlb_find_gap",
+  "value": 18446744072638383552,
+  "size": 107,
+  "raw_value": 18446744072638383552,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "430": {
+  "name": "dule",
+  "value": 18446744072638198080,
+  "size": 36,
+  "raw_value": 18446744072638198080,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "431": {
+  "name": "fuse_listxattr",
+  "value": 18446744072638278704,
+  "size": 426,
+  "raw_value": 18446744072638278704,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "432": {
+  "name": "fuse_release_common",
+  "value": 18446744072638210064,
+  "size": 153,
+  "raw_value": 18446744072638210064,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "433": {
+  "name": "hpvs_is_upgrading",
+  "value": 18446744072638170976,
+  "size": 22,
+  "raw_value": 18446744072638170976,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "434": {
+  "name": "pgrading",
+  "value": 18446744072638338848,
+  "size": 331,
+  "raw_value": 18446744072638338848,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "435": {
+  "name": "unlock_fuse_mutex",
+  "value": 18446744072638270432,
+  "size": 22,
+  "raw_value": 18446744072638270432,
+  "st_info": 0,
+  "st_shndx": 3
+ },
+ "436": {
+  "name": "fuse_req_type_of",
+  "value": 18446744072638262704,
+  "size": 93,
+  "raw_value": 18446744072638262704,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "437": {
+  "name": "pgrading",
+  "value": 18446744072638387104,
+  "size": 11,
+  "raw_value": 18446744072638387104,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "438": {
+  "name": "vduse_domain_translate_map",
+  "value": 18446744072638335952,
+  "size": 569,
+  "raw_value": 18446744072638335952,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "439": {
+  "name": "fsvq_drain",
+  "value": 18446744072638295952,
+  "size": 304,
+  "raw_value": 18446744072638295952,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "440": {
+  "name": "vduse_upgrade",
+  "value": 18446744072638379584,
+  "size": 600,
+  "raw_value": 18446744072638379584,
+  "st_info": 0,
+  "st_shndx": 3
+ },
+ "441": {
+  "name": "fuse_reverse_inval_entry",
+  "value": 18446744072638193216,
+  "size": 503,
+  "raw_value": 18446744072638193216,
+  "st_info": 0,
+  "st_shndx": 3
+ },
+ "442": {
+  "name": "virtqueue_get_mapped_buf_split",
+  "value": 18446744072638319472,
+  "size": 42,
+  "raw_value": 18446744072638319472,
+  "st_info": 0,
+  "st_shndx": 3
+ },
+ "443": {
+  "name": "vringh_init_iotlb",
+  "value": 18446744072638384848,
+  "size": 102,
+  "raw_value": 18446744072638384848,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "444": {
+  "name": "pgrading",
+  "value": 18446744072638338128,
+  "size": 712,
+  "raw_value": 18446744072638338128,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "445": {
+  "name": "virtio_fs_send_notify",
+  "value": 18446744072638318928,
+  "size": 225,
+  "raw_value": 18446744072638318928,
+  "st_info": 0,
+  "st_shndx": 3
+ },
+ "446": {
+  "name": "vhost_iotlb_del_range",
+  "value": 18446744072638382944,
+  "size": 213,
+  "raw_value": 18446744072638382944,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "447": {
+  "name": "fy",
+  "value": 18446744072638240256,
+  "size": 115,
+  "raw_value": 18446744072638240256,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "448": {
+  "name": "fuse_revert_unload",
+  "value": 18446744072638277664,
+  "size": 117,
+  "raw_value": 18446744072638277664,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "449": {
+  "name": "virtio_has_dma_map_sg",
+  "value": 18446744072638319664,
+  "size": 42,
+  "raw_value": 18446744072638319664,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "450": {
+  "name": "fy",
+  "value": 18446744072638297600,
+  "size": 337,
+  "raw_value": 18446744072638297600,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "451": {
+  "name": "fuse_finish_open",
+  "value": 18446744072638209488,
+  "size": 300,
+  "raw_value": 18446744072638209488,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "452": {
+  "name": "fuse_init_common",
+  "value": 18446744072638197952,
+  "size": 18,
+  "raw_value": 18446744072638197952,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "453": {
+  "name": "dstruct_stage2",
+  "value": 18446744072638166768,
+  "size": 2379,
+  "raw_value": 18446744072638166768,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "454": {
+  "name": "fuse_invalidate_atime",
+  "value": 18446744072638186144,
+  "size": 42,
+  "raw_value": 18446744072638186144,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "455": {
+  "name": "vduse_degrade_check_030132",
+  "value": 18446744072638379552,
+  "size": 29,
+  "raw_value": 18446744072638379552,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "456": {
+  "name": "fy",
+  "value": 18446744072638185968,
+  "size": 113,
+  "raw_value": 18446744072638185968,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "457": {
+  "name": "fuse_flush_times",
+  "value": 18446744072638194720,
+  "size": 357,
+  "raw_value": 18446744072638194720,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "458": {
+  "name": "vringh_kiov_advance",
+  "value": 18446744072638384608,
+  "size": 120,
+  "raw_value": 18446744072638384608,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "459": {
+  "name": "fuse_sync_writes",
+  "value": 18446744072638224320,
+  "size": 75,
+  "raw_value": 18446744072638224320,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "460": {
+  "name": "nce",
+  "value": 18446744072638166672,
+  "size": 13,
+  "raw_value": 18446744072638166672,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "461": {
+  "name": "vduse_domain_remove_user_bounce_pages",
+  "value": 18446744072638337072,
+  "size": 554,
+  "raw_value": 18446744072638337072,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "462": {
+  "name": "pfs_cleanup",
+  "value": 18446744072638314576,
+  "size": 30,
+  "raw_value": 18446744072638314576,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "463": {
+  "name": "vduse_giovad_empty",
+  "value": 18446744072638333488,
+  "size": 52,
+  "raw_value": 18446744072638333488,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "464": {
+  "name": "nce",
+  "value": 18446744072638319264,
+  "size": 42,
+  "raw_value": 18446744072638319264,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "465": {
+  "name": "sanitize_global_limit",
+  "value": 18446744072638268688,
+  "size": 62,
+  "raw_value": 18446744072638268688,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "466": {
+  "name": "nce",
+  "value": 18446744072638315248,
+  "size": 85,
+  "raw_value": 18446744072638315248,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "467": {
+  "name": "fsvq_enqueue_req",
+  "value": 18446744072638299456,
+  "size": 4563,
+  "raw_value": 18446744072638299456,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "468": {
+  "name": "alloc_iova_fast",
+  "value": 18446744072638323040,
+  "size": 1967,
+  "raw_value": 18446744072638323040,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "469": {
+  "name": "fuse_conn_get",
+  "value": 18446744072638238256,
+  "size": 70,
+  "raw_value": 18446744072638238256,
+  "st_info": 0,
+  "st_shndx": 3
+ },
+ "470": {
+  "name": "fc_call_show_status",
+  "value": 18446744072638239552,
+  "size": 70,
+  "raw_value": 18446744072638239552,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "471": {
+  "name": "nce",
+  "value": 18446744072638208976,
+  "size": 28,
+  "raw_value": 18446744072638208976,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "472": {
+  "name": "dstruct_init",
+  "value": 18446744072638169152,
+  "size": 39,
+  "raw_value": 18446744072638169152,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "473": {
+  "name": "free_iova_to_cpu_fast",
+  "value": 18446744072638322384,
+  "size": 358,
+  "raw_value": 18446744072638322384,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "474": {
+  "name": "vduse_upgrade_end",
+  "value": 18446744072638375904,
+  "size": 229,
+  "raw_value": 18446744072638375904,
+  "st_info": 0,
+  "st_shndx": 3
+ },
+ "475": {
+  "name": "fuse_backend_get_token",
+  "value": 18446744072638233936,
+  "size": 673,
+  "raw_value": 18446744072638233936,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "476": {
+  "name": "fuse_backend_unplug_bg",
+  "value": 18446744072638233808,
+  "size": 120,
+  "raw_value": 18446744072638233808,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "477": {
+  "name": "iova_cache_stage2",
+  "value": 18446744072638322368,
+  "size": 7,
+  "raw_value": 18446744072638322368,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "478": {
+  "name": "it",
+  "value": 18446744072638186192,
+  "size": 102,
+  "raw_value": 18446744072638186192,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "479": {
+  "name": "fuse_gvs_stage2",
+  "value": 18446744072638273152,
+  "size": 14,
+  "raw_value": 18446744072638273152,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "480": {
+  "name": "it",
+  "value": 18446744072638341632,
+  "size": 56,
+  "raw_value": 18446744072638341632,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "481": {
+  "name": "__probestub_fuse_request_hang_030507",
+  "value": 18446744072638253664,
+  "size": 7,
+  "raw_value": 18446744072638253664,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "482": {
+  "name": "fsvq_show_status",
+  "value": 18446744072638292096,
+  "size": 328,
+  "raw_value": 18446744072638292096,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "483": {
+  "name": "fc_call_end_req",
+  "value": 18446744072638239760,
+  "size": 36,
+  "raw_value": 18446744072638239760,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "484": {
+  "name": "__probestub_vduse_dev_timeout_030507",
+  "value": 18446744072638256592,
+  "size": 7,
+  "raw_value": 18446744072638256592,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "485": {
+  "name": "robestub_vduse_dev_timeout_030507",
+  "value": 18446744072638385328,
+  "size": 1517,
+  "raw_value": 18446744072638385328,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "486": {
+  "name": "fuse_backend_reset_ops",
+  "value": 18446744072638233456,
+  "size": 211,
+  "raw_value": 18446744072638233456,
+  "st_info": 0,
+  "st_shndx": 3
+ },
+ "487": {
+  "name": "fuse_setxattr",
+  "value": 18446744072638278016,
+  "size": 294,
+  "raw_value": 18446744072638278016,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "488": {
+  "name": "fuse_backend_put_token",
+  "value": 18446744072638234624,
+  "size": 198,
+  "raw_value": 18446744072635809792,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "489": {
+  "name": "fuse_bg_token_drain",
+  "value": 18446744072638232864,
+  "size": 90,
+  "raw_value": 18446744072638232864,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "490": {
+  "name": "hpfs_degrade_check_030151",
+  "value": 18446744072638314608,
+  "size": 128,
+  "raw_value": 18446744072638314608,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "491": {
+  "name": "robestub_vduse_dev_timeout_030507",
+  "value": 18446744072638270288,
+  "size": 106,
+  "raw_value": 18446744072638270288,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "492": {
+  "name": "fuse_lock_inode",
+  "value": 18446744072638246352,
+  "size": 47,
+  "raw_value": 18446744072638246352,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "493": {
+  "name": "robestub_vduse_dev_timeout_030507",
+  "value": 18446744072638384736,
+  "size": 102,
+  "raw_value": 18446744072638384736,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "494": {
+  "name": "fuse_file_alloc",
+  "value": 18446744072638208752,
+  "size": 209,
+  "raw_value": 18446744072638208752,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "495": {
+  "name": "robestub_vduse_dev_timeout_030507",
+  "value": 18446744072638340704,
+  "size": 492,
+  "raw_value": 18446744072638340704,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "496": {
+  "name": "virtio_fs_core_unfreeze",
+  "value": 18446744072638316048,
+  "size": 498,
+  "raw_value": 18446744072638316048,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "497": {
+  "name": "fuse_gvs_cleanup",
+  "value": 18446744072638272608,
+  "size": 280,
+  "raw_value": 18446744072638272608,
+  "st_info": 0,
+  "st_shndx": 3
+ },
+ "498": {
+  "name": "vringh_recover_iotlb",
+  "value": 18446744072638384960,
+  "size": 169,
+  "raw_value": 18446744072638384960,
+  "st_info": 0,
+  "st_shndx": 3
+ },
+ "499": {
+  "name": "fuse_init_file_inode",
+  "value": 18446744072638231184,
+  "size": 123,
+  "raw_value": 18446744072638231184,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "500": {
+  "name": "virtio_fs_core_unfreeze",
+  "value": 18446744072638277344,
+  "size": 287,
+  "raw_value": 18446744072638277344,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "501": {
+  "name": "vduse_init",
+  "value": 18446744072638376144,
+  "size": 3214,
+  "raw_value": 18446744072638376144,
+  "st_info": 0,
+  "st_shndx": 3
+ },
+ "502": {
+  "name": "queue_interrupt",
+  "value": 18446744072638260368,
+  "size": 229,
+  "raw_value": 18446744072638260368,
+  "st_info": 0,
+  "st_shndx": 3
+ },
+ "503": {
+  "name": "iova_cache_degrade",
+  "value": 18446744072638322336,
+  "size": 18,
+  "raw_value": 18446744072638322336,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "504": {
+  "name": "virtio_fs_core_unfreeze",
+  "value": 18446744072638311904,
+  "size": 1564,
+  "raw_value": 18446744072638311904,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "505": {
+  "name": "fsvq_flush_done_work",
+  "value": 18446744072638295920,
+  "size": 18,
+  "raw_value": 18446744072638295920,
+  "st_info": 0,
+  "st_shndx": 3
+ },
+ "506": {
+  "name": "fuse_dequeue_forget",
+  "value": 18446744072638259104,
+  "size": 142,
+  "raw_value": 18446744072638259104,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "507": {
+  "name": "virtio_fs_core_unfreeze",
+  "value": 18446744072638319312,
+  "size": 9,
+  "raw_value": 18446744072638319312,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "508": {
+  "name": "fuse_request_alloc",
+  "value": 18446744072638257552,
+  "size": 18,
+  "raw_value": 18446744072638257552,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "509": {
+  "name": "virtio_fs_core_unfreeze",
+  "value": 18446744072638197984,
+  "size": 82,
+  "raw_value": 18446744072638197984,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "510": {
+  "name": "vringh_iov_push_iotlb",
+  "value": 18446744072638386848,
+  "size": 251,
+  "raw_value": 18446744072638386848,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "511": {
+  "name": "ngh_iov_push_iotlb",
+  "value": 18446744072638237536,
+  "size": 150,
+  "raw_value": 18446744072638237536,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "512": {
+  "name": "fc_call_send_interrupt",
+  "value": 18446744072638239888,
+  "size": 36,
+  "raw_value": 18446744072638239888,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "513": {
+  "name": "ngh_iov_push_iotlb",
+  "value": 18446744072638333728,
+  "size": 1719,
+  "raw_value": 18446744072638333728,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "514": {
+  "name": "fuse_dev_free",
+  "value": 18446744072638240144,
+  "size": 110,
+  "raw_value": 18446744072638240144,
+  "st_info": 0,
+  "st_shndx": 3
+ },
+ "515": {
+  "name": "fuse_range_needs_writeback",
+  "value": 18446744072638215488,
+  "size": 30,
+  "raw_value": 18446744072638215488,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "516": {
+  "name": "ngh_iov_push_iotlb",
+  "value": 18446744072638270400,
+  "size": 22,
+  "raw_value": 18446744072638270400,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "517": {
+  "name": "vduse_global_iovad_cleanup",
+  "value": 18446744072638333552,
+  "size": 117,
+  "raw_value": 18446744072638333552,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "518": {
+  "name": "ngh_iov_push_iotlb",
+  "value": 18446744072638258848,
+  "size": 133,
+  "raw_value": 18446744072638258848,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "519": {
+  "name": "virtqueue_get_desc_addr",
+  "value": 18446744072638319328,
+  "size": 9,
+  "raw_value": 18446744072638319328,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "520": {
+  "name": "ngh_iov_push_iotlb",
+  "value": 18446744072638186096,
+  "size": 34,
+  "raw_value": 18446744072638186096,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "521": {
+  "name": "fb_post_init",
+  "value": 18446744072638284880,
+  "size": 46,
+  "raw_value": 18446744072638284880,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "522": {
+  "name": "ngh_iov_push_iotlb",
+  "value": 18446744072638235968,
+  "size": 13,
+  "raw_value": 18446744072638235968,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "523": {
+  "name": "fuse_dev_alloc_install",
+  "value": 18446744072638237856,
+  "size": 137,
+  "raw_value": 18446744072638237856,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "524": {
+  "name": "d_req",
+  "value": 18446744072638195088,
+  "size": 2539,
+  "raw_value": 18446744072638195088,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "525": {
+  "name": "alloc_iova_mem",
+  "value": 18446744072638322048,
+  "size": 23,
+  "raw_value": 18446744072638322048,
+  "st_info": 0,
+  "st_shndx": 3
+ },
+ "526": {
+  "name": "vduse_domain_destroy",
+  "value": 18446744072638341696,
+  "size": 50,
+  "raw_value": 18446744072638341696,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "527": {
+  "name": "d_req",
+  "value": 18446744072638318832,
+  "size": 89,
+  "raw_value": 18446744072638318832,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "528": {
+  "name": "fuse_change_attributes",
+  "value": 18446744072638245520,
+  "size": 14,
+  "raw_value": 18446744072638245520,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "529": {
+  "name": "d_req",
+  "value": 18446744072638237696,
+  "size": 154,
+  "raw_value": 18446744072638237696,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "530": {
+  "name": "fuse_file_poll",
+  "value": 18446744072638203440,
+  "size": 537,
+  "raw_value": 18446744072638203440,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "531": {
+  "name": "fuse_get_inode_acl",
+  "value": 18446744072638171792,
+  "size": 83,
+  "raw_value": 18446744072638171792,
+  "st_info": 0,
+  "st_shndx": 3
+ },
+ "532": {
+  "name": "vhost_iotlb_itree_first",
+  "value": 18446744072638383344,
+  "size": 80,
+  "raw_value": 18446744072638383344,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "533": {
+  "name": "d_req",
+  "value": 18446744072638322752,
+  "size": 21,
+  "raw_value": 18446744072638322752,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "534": {
+  "name": "fuse_queue_forget",
+  "value": 18446744072638258992,
+  "size": 105,
+  "raw_value": 18446744072638258992,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "535": {
+  "name": "d_req",
+  "value": 18446744072638279136,
+  "size": 247,
+  "raw_value": 18446744072638279136,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "536": {
+  "name": "vduse_degrade",
+  "value": 18446744072638380192,
+  "size": 413,
+  "raw_value": 18446744072638380192,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "537": {
+  "name": "fuse_lock_owner_id_fast",
+  "value": 18446744072638212128,
+  "size": 88,
+  "raw_value": 18446744072638212128,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "538": {
+  "name": "fuse_put_request",
+  "value": 18446744072638257744,
+  "size": 201,
+  "raw_value": 18446744072638257744,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "539": {
+  "name": "rade",
+  "value": 18446744072638319392,
+  "size": 7,
+  "raw_value": 18446744072638319392,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "540": {
+  "name": "virtio_dma_unmap",
+  "value": 18446744072638319616,
+  "size": 38,
+  "raw_value": 18446744072638319616,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "541": {
+  "name": "fuse_readdir",
+  "value": 18446744072638250976,
+  "size": 2519,
+  "raw_value": 18446744072638250976,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "542": {
+  "name": "hpvs_iova_domain_delete",
+  "value": 18446744072638325600,
+  "size": 99,
+  "raw_value": 18446744072638325600,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "543": {
+  "name": "__fuse_release_nowrite",
+  "value": 18446744072638215984,
+  "size": 35,
+  "raw_value": 18446744072638215984,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "544": {
+  "name": "rade",
+  "value": 18446744072638239632,
+  "size": 57,
+  "raw_value": 18446744072638239632,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "545": {
+  "name": "vduse_global_iovad_destroy",
+  "value": 18446744072638333680,
+  "size": 40,
+  "raw_value": 18446744072638333680,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "546": {
+  "name": "rade",
+  "value": 18446744072638273088,
+  "size": 53,
+  "raw_value": 18446744072638273088,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "547": {
+  "name": "fuse_cleanup",
+  "value": 18446744072638273328,
+  "size": 18,
+  "raw_value": 18446744072638273328,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "548": {
+  "name": "rade",
+  "value": 18446744072638268656,
+  "size": 28,
+  "raw_value": 18446744072638268656,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "549": {
+  "name": "flush_bg_queue",
+  "value": 18446744072638259936,
+  "size": 428,
+  "raw_value": 18446744072638259936,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "550": {
+  "name": "",
+  "value": 18446744072638295696,
+  "size": 90,
+  "raw_value": 18446744072638295696,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "551": {
+  "name": "virtio_fs_put",
+  "value": 18446744072638272896,
+  "size": 178,
+  "raw_value": 18446744072638272896,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "552": {
+  "name": "is_global_iovad_addr",
+  "value": 18446744072638373920,
+  "size": 17,
+  "raw_value": 18446744072638373920,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "553": {
+  "name": "virtio_fs_put",
+  "value": 18446744072638388764,
+  "size": 8,
+  "raw_value": 18446744072638388764,
+  "st_info": 18,
+  "st_shndx": 11
+ },
+ "554": {
+  "name": "virtiofs_revert_unload",
+  "value": 18446744072638315120,
+  "size": 117,
+  "raw_value": 18446744072638315120,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "555": {
+  "name": "virtio_fs_put",
+  "value": 18446744072638383424,
+  "size": 117,
+  "raw_value": 18446744072638383424,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "556": {
+  "name": "virtio_fs_setup_notify_reqs",
+  "value": 18446744072638317680,
+  "size": 748,
+  "raw_value": 18446744072638317680,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "557": {
+  "name": "vhost_iotlb_map_free",
+  "value": 18446744072638382048,
+  "size": 90,
+  "raw_value": 18446744072638382048,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "558": {
+  "name": "fuse_read_args_fill",
+  "value": 18446744072638212624,
+  "size": 74,
+  "raw_value": 18446744072638212624,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "559": {
+  "name": "virtio_fs_put",
+  "value": 18446744072638265856,
+  "size": 505,
+  "raw_value": 18446744072638265856,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "560": {
+  "name": "fuse_simple_request",
+  "value": 18446744072638263872,
+  "size": 1208,
+  "raw_value": 18446744072638263872,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "561": {
+  "name": "hpvs_fs_degrade_check_030128",
+  "value": 18446744072638277792,
+  "size": 72,
+  "raw_value": 18446744072638277792,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "562": {
+  "name": "fuse_notify_poll_wakeup",
+  "value": 18446744072638231072,
+  "size": 101,
+  "raw_value": 18446744072638231072,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "563": {
+  "name": "e_check_030128",
+  "value": 18446744072638241520,
+  "size": 2232,
+  "raw_value": 18446744072638241520,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "564": {
+  "name": "fuse_backend_delete",
+  "value": 18446744072638233392,
+  "size": 57,
+  "raw_value": 18446744072638233392,
+  "st_info": 0,
+  "st_shndx": 3
+ },
+ "565": {
+  "name": "virtqueue_get_vring",
+  "value": 18446744072638319376,
+  "size": 9,
+  "raw_value": 18446744072638319376,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "566": {
+  "name": "e_check_030128",
+  "value": 18446744072638257648,
+  "size": 58,
+  "raw_value": 18446744072638257648,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "567": {
+  "name": "fuse_write_inode",
+  "value": 18446744072638227104,
+  "size": 180,
+  "raw_value": 18446744072638227104,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "568": {
+  "name": "e_check_030128",
+  "value": 18446744072638246144,
+  "size": 199,
+  "raw_value": 18446744072638246144,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "569": {
+  "name": "fsvq_callback",
+  "value": 18446744072638298848,
+  "size": 595,
+  "raw_value": 18446744072638298848,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "570": {
+  "name": "iova_cache_cleanup",
+  "value": 18446744072638322272,
+  "size": 28,
+  "raw_value": 18446744072638322272,
+  "st_info": 0,
+  "st_shndx": 3
+ },
+ "571": {
+  "name": "fuse_opname_array_init",
+  "value": 18446744072638261840,
+  "size": 768,
+  "raw_value": 18446744072638261840,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "572": {
+  "name": "fuse_attach_chan",
+  "value": 18446744072638235040,
+  "size": 138,
+  "raw_value": 18446744072638235040,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "573": {
+  "name": "e_check_030128",
+  "value": 18446744072638319760,
+  "size": 52,
+  "raw_value": 18446744072638319760,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "574": {
+  "name": "__traceiter_fuse_request_end_030507",
+  "value": 18446744072638253504,
+  "size": 61,
+  "raw_value": 18446744072638253504,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "575": {
+  "name": "_fuse_request_end_030507",
+  "value": 18446744072638257952,
+  "size": 806,
+  "raw_value": 18446744072638257952,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "576": {
+  "name": "vduse_domain_free_coherent",
+  "value": 18446744072638341200,
+  "size": 286,
+  "raw_value": 18446744072638341200,
+  "st_info": 0,
+  "st_shndx": 3
+ },
+ "577": {
+  "name": "__traceiter_vduse_msg_timeout_030507",
+  "value": 18446744072638253680,
+  "size": 53,
+  "raw_value": 18446744072638253680,
+  "st_info": 0,
+  "st_shndx": 3
+ },
+ "578": {
+  "name": "fuse_prepare_unload",
+  "value": 18446744072638277632,
+  "size": 18,
+  "raw_value": 18446744072638277632,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "579": {
+  "name": "fuse_send_init",
+  "value": 18446744072638238336,
+  "size": 327,
+  "raw_value": 18446744072638238336,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "580": {
+  "name": "virtio_fs_quiesce_notify_freeze",
+  "value": 18446744072638296624,
+  "size": 259,
+  "raw_value": 18446744072638296624,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "581": {
+  "name": "fuse_backend_set_bg_max",
+  "value": 18446744072638234832,
+  "size": 206,
+  "raw_value": 18446744072635810000,
+  "st_info": 0,
+  "st_shndx": 3
+ },
+ "582": {
+  "name": "virtiofs_ctl_remove_conn",
+  "value": 18446744072638180224,
+  "size": 235,
+  "raw_value": 18446744072638180224,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "583": {
+  "name": "vduse_domain_create",
+  "value": 18446744072638341760,
+  "size": 1242,
+  "raw_value": 18446744072638341760,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "584": {
+  "name": "virtio_fs_wait_completion_work",
+  "value": 18446744072638295552,
+  "size": 134,
+  "raw_value": 18446744072638295552,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "585": {
+  "name": "virtqueue_show_status",
+  "value": 18446744072638319408,
+  "size": 7,
+  "raw_value": 18446744072638319408,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "586": {
+  "name": "fb_show_status",
+  "value": 18446744072638284272,
+  "size": 431,
+  "raw_value": 18446744072638284272,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "587": {
+  "name": "fuse_lookup_name",
+  "value": 18446744072638191568,
+  "size": 741,
+  "raw_value": 18446744072638191568,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "588": {
+  "name": "iova_zone_degrade_030124",
+  "value": 18446744072638325008,
+  "size": 187,
+  "raw_value": 18446744072638325008,
+  "st_info": 0,
+  "st_shndx": 3
+ },
+ "589": {
+  "name": "vduse_domain_set_map",
+  "value": 18446744072638333040,
+  "size": 446,
+  "raw_value": 18446744072638333040,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "590": {
+  "name": "fuse_backend_init",
+  "value": 18446744072638232960,
+  "size": 421,
+  "raw_value": 18446744072638232960,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "591": {
+  "name": "fuse_degrade",
+  "value": 18446744072638276560,
+  "size": 774,
+  "raw_value": 18446744072638276560,
+  "st_info": 0,
+  "st_shndx": 3
+ },
+ "592": {
+  "name": "vduse_global_iovad_add_refcount",
+  "value": 18446744072638341488,
+  "size": 133,
+  "raw_value": 18446744072638341488,
+  "st_info": 0,
+  "st_shndx": 3
+ },
+ "593": {
+  "name": "iova_zone_restart_timer",
+  "value": 18446744072638322784,
+  "size": 73,
+  "raw_value": 18446744072638322784,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "594": {
+  "name": "pletion_work",
+  "value": 18446744072638260608,
+  "size": 145,
+  "raw_value": 18446744072638260608,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "595": {
+  "name": "fuse_iget",
+  "value": 18446744072638245536,
+  "size": 597,
+  "raw_value": 18446744072638245536,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "596": {
+  "name": "virtio_fs_upgrade_start",
+  "value": 18446744072638315344,
+  "size": 163,
+  "raw_value": 18446744072638315344,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "597": {
+  "name": "fuse_range_has_writeback",
+  "value": 18446744072638215472,
+  "size": 11,
+  "raw_value": 18446744072638215472,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "598": {
+  "name": "range_has_writeback",
+  "value": 18446744072638239936,
+  "size": 36,
+  "raw_value": 18446744072638239936,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "599": {
+  "name": "pfs_gvs_degrade",
+  "value": 18446744072638314208,
+  "size": 32,
+  "raw_value": 18446744072638314208,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "600": {
+  "name": "range_has_writeback",
+  "value": 18446744072638318528,
+  "size": 290,
+  "raw_value": 18446744072638318528,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "601": {
+  "name": "fuse_conn_init",
+  "value": 18446744072638240384,
+  "size": 1129,
+  "raw_value": 18446744072638240384,
+  "st_info": 0,
+  "st_shndx": 3
+ },
+ "602": {
+  "name": "pfs_gvs_upgrade",
+  "value": 18446744072638313680,
+  "size": 524,
+  "raw_value": 18446744072638313680,
+  "st_info": 0,
+  "st_shndx": 3
+ },
+ "603": {
+  "name": "vduse_global_iovad_create",
+  "value": 18446744072638335456,
+  "size": 486,
+  "raw_value": 18446744072638335456,
+  "st_info": 0,
+  "st_shndx": 3
+ },
+ "604": {
+  "name": "virtqueue_get_used_addr",
+  "value": 18446744072638319360,
+  "size": 9,
+  "raw_value": 18446744072638319360,
+  "st_info": 0,
+  "st_shndx": 3
+ },
+ "605": {
+  "name": "fc_call_post_init",
+  "value": 18446744072638239696,
+  "size": 53,
+  "raw_value": 18446744072638239696,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "606": {
+  "name": "vduse_recv_end",
+  "value": 18446744072638375600,
+  "size": 293,
+  "raw_value": 18446744072638375600,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "607": {
+  "name": "vduse_domain_map_sg",
+  "value": 18446744072638339184,
+  "size": 1505,
+  "raw_value": 18446744072638339184,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "608": {
+  "name": "iova_cache_upgrade",
+  "value": 18446744072638322304,
+  "size": 26,
+  "raw_value": 18446744072638322304,
+  "st_info": 0,
+  "st_shndx": 3
+ },
+ "609": {
+  "name": "__traceiter_vduse_dev_timeout_030507",
+  "value": 18446744072638253760,
+  "size": 53,
+  "raw_value": 18446744072638253760,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "610": {
+  "name": "eout_030507",
+  "value": 18446744072638383296,
+  "size": 39,
+  "raw_value": 18446744072638383296,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "611": {
+  "name": "fuse_do_ioctl",
+  "value": 18446744072638227296,
+  "size": 3333,
+  "raw_value": 18446744072638227296,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "612": {
+  "name": "iova_zone_init",
+  "value": 18446744072638320848,
+  "size": 1187,
+  "raw_value": 18446744072638320848,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "613": {
+  "name": "virtio_fs_cleanup_notify_reqs",
+  "value": 18446744072638318432,
+  "size": 96,
+  "raw_value": 18446744072638318432,
+  "st_info": 0,
+  "st_shndx": 3
+ },
+ "614": {
+  "name": "__traceiter_fuse_request_hang_030507",
+  "value": 18446744072638253584,
+  "size": 73,
+  "raw_value": 18446744072638253584,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "615": {
+  "name": "eout_030507",
+  "value": 18446744072638235456,
+  "size": 147,
+  "raw_value": 18446744072638235456,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "616": {
+  "name": "fuse_release_nowrite",
+  "value": 18446744072638218176,
+  "size": 70,
+  "raw_value": 18446744072638218176,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "617": {
+  "name": "eout_030507",
+  "value": 18446744072638284240,
+  "size": 30,
+  "raw_value": 18446744072638284240,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "618": {
+  "name": "fuse_conn_put",
+  "value": 18446744072638240064,
+  "size": 77,
+  "raw_value": 18446744072638240064,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "619": {
+  "name": "eout_030507",
+  "value": 18446744072638256912,
+  "size": 315,
+  "raw_value": 18446744072638256912,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "620": {
+  "name": "vringh_recover_desc_iotlb",
+  "value": 18446744072638385136,
+  "size": 164,
+  "raw_value": 18446744072638385136,
+  "st_info": 0,
+  "st_shndx": 3
+ },
+ "621": {
+  "name": "vhost_iotlb_add_range_ctx",
+  "value": 18446744072638382144,
+  "size": 773,
+  "raw_value": 18446744072638382144,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "622": {
+  "name": "fuse_conn_delete",
+  "value": 18446744072638239104,
+  "size": 352,
+  "raw_value": 18446744072638239104,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "623": {
+  "name": "fuse_backend_drain_bg",
+  "value": 18446744072638233680,
+  "size": 128,
+  "raw_value": 18446744072638233680,
+  "st_info": 0,
+  "st_shndx": 3
+ },
+ "624": {
+  "name": "fsvq_free_chan",
+  "value": 18446744072638290464,
+  "size": 42,
+  "raw_value": 18446744072638290464,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "625": {
+  "name": "e_ctx",
+  "value": 18446744072638258816,
+  "size": 25,
+  "raw_value": 18446744072638258816,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "626": {
+  "name": "fuse_wait_aborted",
+  "value": 18446744072638238672,
+  "size": 430,
+  "raw_value": 18446744072638238672,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "627": {
+  "name": "dstruct_upgrade",
+  "value": 18446744072638166688,
+  "size": 11,
+  "raw_value": 18446744072638166688,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "628": {
+  "name": "fuse_set_nowrite",
+  "value": 18446744072638212224,
+  "size": 204,
+  "raw_value": 18446744072638212224,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "629": {
+  "name": "e_ctx",
+  "value": 18446744072638374688,
+  "size": 912,
+  "raw_value": 18446744072638374688,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "630": {
+  "name": "fuse_unlock_inode",
+  "value": 18446744072638246400,
+  "size": 24,
+  "raw_value": 18446744072638246400,
+  "st_info": 0,
+  "st_shndx": 3
+ },
+ "631": {
+  "name": "__SCT__tp_func_vduse_msg_timeout_030507",
+  "value": 18446744072638388772,
+  "size": 8,
+  "raw_value": 18446744072638388772,
+  "st_info": 18,
+  "st_shndx": 11
+ },
+ "632": {
+  "name": "virtiofs_ctl_add_conn",
+  "value": 18446744072638180464,
+  "size": 297,
+  "raw_value": 18446744072638180464,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "633": {
+  "name": "vringh_complete_iotlb",
+  "value": 18446744072638387120,
+  "size": 303,
+  "raw_value": 18446744072638387120,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "634": {
+  "name": "fuse_req_phase_change",
+  "value": 18446744072638256624,
+  "size": 279,
+  "raw_value": 18446744072638256624,
+  "st_info": 0,
+  "st_shndx": 3
+ },
+ "635": {
+  "name": "virtio_dma_mapping_error",
+  "value": 18446744072638319568,
+  "size": 42,
+  "raw_value": 18446744072638319568,
+  "st_info": 0,
+  "st_shndx": 3
+ },
+ "636": {
+  "name": "fuse_alloc_conn",
+  "value": 18446744072638238000,
+  "size": 245,
+  "raw_value": 18446744072638238000,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "637": {
+  "name": "phase_change",
+  "value": 18446744072638239808,
+  "size": 36,
+  "raw_value": 18446744072638239808,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "638": {
+  "name": "pfs_stage2",
+  "value": 18446744072638314864,
+  "size": 218,
+  "raw_value": 18446744072638314864,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "639": {
+  "name": "phase_change",
+  "value": 18446744072638261824,
+  "size": 11,
+  "raw_value": 18446744072638261824,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "640": {
+  "name": "fuse_request_free",
+  "value": 18446744072638257584,
+  "size": 57,
+  "raw_value": 18446744072638257584,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "641": {
+  "name": "phase_change",
+  "value": 18446744072638322080,
+  "size": 29,
+  "raw_value": 18446744072638322080,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "642": {
+  "name": "fuse_request_end",
+  "value": 18446744072638259248,
+  "size": 681,
+  "raw_value": 18446744072638259248,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "643": {
+  "name": "fuse_opname_of",
+  "value": 18446744072638262608,
+  "size": 85,
+  "raw_value": 18446744072638262608,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "644": {
+  "name": "fuse_update_ctime",
+  "value": 18446744072638193088,
+  "size": 36,
+  "raw_value": 18446744072638193088,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "645": {
+  "name": "phase_change",
+  "value": 18446744072638193136,
+  "size": 71,
+  "raw_value": 18446744072638193136,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "646": {
+  "name": "fuse_send_interrupt",
+  "value": 18446744072638235792,
+  "size": 175,
+  "raw_value": 18446744072638235792,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "647": {
+  "name": "phase_change",
+  "value": 18446744072638224944,
+  "size": 448,
+  "raw_value": 18446744072638224944,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "648": {
+  "name": "fuse_flush_writepages",
+  "value": 18446744072638215520,
+  "size": 449,
+  "raw_value": 18446744072638215520,
+  "st_info": 0,
+  "st_shndx": 3
+ },
+ "649": {
+  "name": "fuse_fill_super_common",
+  "value": 18446744072638268752,
+  "size": 1521,
+  "raw_value": 18446744072638268752,
+  "st_info": 0,
+  "st_shndx": 3
+ },
+ "650": {
+  "name": "fsvq_abort",
+  "value": 18446744072638297952,
+  "size": 890,
+  "raw_value": 18446744072638297952,
+  "st_info": 0,
+  "st_shndx": 3
+ },
+ "651": {
+  "name": "vs_get_gvs_pflag",
+  "value": 18446744072638171168,
+  "size": 55,
+  "raw_value": 18446744072638171168,
+  "st_info": 0,
+  "st_shndx": 3
+ },
+ "652": {
+  "name": "fuse_bg_token_flush",
+  "value": 18446744072638232400,
+  "size": 464,
+  "raw_value": 18446744072638232400,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "653": {
+  "name": "get_global_iovad",
+  "value": 18446744072638373952,
+  "size": 21,
+  "raw_value": 18446744072638373952,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "654": {
+  "name": "fuse_req_layouts_destroy",
+  "value": 18446744072638257232,
+  "size": 311,
+  "raw_value": 18446744072638257232,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "655": {
+  "name": "fuse_simple_background",
+  "value": 18446744072638260768,
+  "size": 1046,
+  "raw_value": 18446744072638260768,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "656": {
+  "name": "virtio_fs_upgrade_end",
+  "value": 18446744072638315520,
+  "size": 141,
+  "raw_value": 18446744072638315520,
+  "st_info": 0,
+  "st_shndx": 3
+ },
+ "657": {
+  "name": "hpvs_iova_domain_alloc",
+  "value": 18446744072638325200,
+  "size": 399,
+  "raw_value": 18446744072638325200,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "658": {
+  "name": "fuse_getxattr",
+  "value": 18446744072638278320,
+  "size": 324,
+  "raw_value": 18446744072638278320,
+  "st_info": 0,
+  "st_shndx": 3
+ },
+ "659": {
+  "name": "fuse_upgrade",
+  "value": 18446744072638273360,
+  "size": 3187,
+  "raw_value": 18446744072638273360,
+  "st_info": 0,
+  "st_shndx": 3
+ },
+ "660": {
+  "name": "fuse_send_req_with_token",
+  "value": 18446744072638235984,
+  "size": 16,
+  "raw_value": 18446744072638235984,
+  "st_info": 0,
+  "st_shndx": 3
+ },
+ "661": {
+  "name": "virtio_fs_drain_vqs_freeze",
+  "value": 18446744072638296896,
+  "size": 690,
+  "raw_value": 18446744072638296896,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "662": {
+  "name": "vhost_iotlb_alloc",
+  "value": 18446744072638383168,
+  "size": 82,
+  "raw_value": 18446744072638383168,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "663": {
+  "name": "pfs_gvs_stage2",
+  "value": 18446744072638314240,
+  "size": 52,
+  "raw_value": 18446744072638314240,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "664": {
+  "name": "vduse_stage2",
+  "value": 18446744072638380608,
+  "size": 695,
+  "raw_value": 18446744072638380608,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "665": {
+  "name": "free_global_cached_iovas",
+  "value": 18446744072638322864,
+  "size": 161,
+  "raw_value": 18446744072638322864,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "666": {
+  "name": "__probestub_vduse_msg_timeout_030507",
+  "value": 18446744072638253744,
+  "size": 7,
+  "raw_value": 18446744072638253744,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "667": {
+  "name": "_vqs_freeze",
+  "value": 18446744072638315088,
+  "size": 18,
+  "raw_value": 18446744072638315088,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "668": {
+  "name": "vduse_cleanup",
+  "value": 18446744072638379360,
+  "size": 184,
+  "raw_value": 18446744072638379360,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "669": {
+  "name": "_vqs_freeze",
+  "value": 18446744072638265392,
+  "size": 455,
+  "raw_value": 18446744072638265392,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "670": {
+  "name": "vringh_notify_disable_iotlb",
+  "value": 18446744072638387904,
+  "size": 193,
+  "raw_value": 18446744072638387904,
+  "st_info": 0,
+  "st_shndx": 3
+ },
+ "671": {
+  "name": "virtio_fs_drain_vqs_upgrade",
+  "value": 18446744072638296256,
+  "size": 353,
+  "raw_value": 18446744072638296256,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "672": {
+  "name": "vring_del_virtqueue",
+  "value": 18446744072638319216,
+  "size": 38,
+  "raw_value": 18446744072638319216,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "673": {
+  "name": "fuse_write_update_size",
+  "value": 18446744072638212704,
+  "size": 104,
+  "raw_value": 18446744072638212704,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "674": {
+  "name": "rite_update_size",
+  "value": 18446744072638239856,
+  "size": 32,
+  "raw_value": 18446744072638239856,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "675": {
+  "name": "__probestub_fuse_request_end_030507",
+  "value": 18446744072638253568,
+  "size": 7,
+  "raw_value": 18446744072638253568,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "676": {
+  "name": "fuse_sync_release",
+  "value": 18446744072638209792,
+  "size": 130,
+  "raw_value": 18446744072638209792,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "677": {
+  "name": "vduse_domain_reset_bounce_map",
+  "value": 18446744072638337952,
+  "size": 162,
+  "raw_value": 18446744072638337952,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "678": {
+  "name": "rite_update_size",
+  "value": 18446744072638235184,
+  "size": 198,
+  "raw_value": 18446744072638235184,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "679": {
+  "name": "fsvq_queue_dispatch_work",
+  "value": 18446744072638295792,
+  "size": 42,
+  "raw_value": 18446744072638295792,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "680": {
+  "name": "rite_update_size",
+  "value": 18446744072638325712,
+  "size": 92,
+  "raw_value": 18446744072638325712,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "681": {
+  "name": "vduse_domain_add_user_bounce_pages",
+  "value": 18446744072638336528,
+  "size": 532,
+  "raw_value": 18446744072638336528,
+  "st_info": 18,
+  "st_shndx": 3
+ },
+ "682": {
+  "name": "fuse_direct_io",
+  "value": 18446744072638218256,
+  "size": 2907,
+  "raw_value": 18446744072638218256,
+  "st_info": 18,
+  "st_shndx": 3
+ }
+}

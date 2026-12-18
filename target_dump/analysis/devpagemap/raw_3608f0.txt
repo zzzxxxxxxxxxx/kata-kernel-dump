@@ -1,0 +1,380 @@
+      ╎╎╎   0xffff87ff813608f0      nop   dword [rax+rax*1], eax
+      ╎╎╎   0xffff87ff813608f5      nop
+      ╎╎╎   0xffff87ff813608f6      cmp   dword [rdi+0x60], 0x03
+     ┌────< 0xffff87ff813608fa      jz    0xffff87ff813608fd
+     │╎╎╎   0xffff87ff813608fc      ret
+     └────> 0xffff87ff813608fd      lea   rdi, qword [0xffff87ff83605c90]
+      ╎└──< 0xffff87ff81360904      jmp   0xffff87ff812a96f0
+      ╎ ╎   0xffff87ff81360909      nop   dword [rax], eax
+      ╎ ╎   0xffff87ff81360910      nop   dword [rax+rax*1], eax
+      ╎ ╎   0xffff87ff81360915      add   byte [rbx+0x7403607f], al
+      ╎ ╎   0xffff87ff8136091b      add   ebx, eax
+      ╎ ╎   0xffff87ff8136091d      lea   rdi, qword [0xffff87ff83605c90]
+      └───< 0xffff87ff81360924      jmp   0xffff87ff812a9d10
+        ╎   0xffff87ff81360929      nop   dword [rax], eax
+        ╎   0xffff87ff81360930      nop   dword [rax+rax*1], eax
+        ╎   0xffff87ff81360935      add   byte [rax-0x75], cl
+        ╎   0xffff87ff81360938      push  rdi
+        ╎   0xffff87ff81360939      or    byte [rax-0x75], cl
+        ╎   0xffff87ff8136093c      invalid
+        ╎   0xffff87ff8136093d      mov   r8d, 0xcc0                   ; 3264
+        ╎   0xffff87ff81360943      add   cl, cl
+        ╎   0xffff87ff81360945      lea   rdi, qword [0xffff87ff83605ca0]
+        ╎   0xffff87ff8136094c      shr   rdx, 0x0c
+        ╎   0xffff87ff81360950      shr   rsi, 0x0c
+        ╎   0xffff87ff81360954      call  0xffff87ff81cfc660
+        └─< 0xffff87ff81360959      jmp   0xffff87ff81178620
+            0xffff87ff8136095e      nop
+            0xffff87ff81360960      nop   dword [rax+rax*1], eax
+            0xffff87ff81360965      nop
+            0xffff87ff81360966      mov   rsi, rdi
+            0xffff87ff81360969      lea   rdi, qword [0xffff87ff83605ca0]
+            0xffff87ff81360970      call  0xffff87ff81cfbcc0
+            0xffff87ff81360975      test  rax, rax
+            0xffff87ff81360978      setnz al
+            0xffff87ff8136097b      ret
+            0xffff87ff8136097c      nop   dword [rax], eax
+            0xffff87ff81360980      nop   dword [rax+rax*1], eax
+            0xffff87ff81360985      nop
+            0xffff87ff81360986      mov   rdx, qword [rdi+0x08]
+            0xffff87ff8136098a      mov   rcx, rsi
+            0xffff87ff8136098d      mov   rsi, qword [rdi]
+            0xffff87ff81360990      mov   r8d, 0xcc0                   ; 3264
+            0xffff87ff81360996      lea   rdi, qword [0xffff87ff83605ca0]
+            0xffff87ff8136099d      shr   rdx, 0x0c
+            0xffff87ff813609a1      shr   rsi, 0x0c
+            0xffff87ff813609a5      call  0xffff87ff81cfc660
+            0xffff87ff813609aa      mov   rdx, rax
+            0xffff87ff813609ad      and   edx, 0x03
+            0xffff87ff813609b0      cmp   rdx, 0x02                    ; 2
+        ┌─< 0xffff87ff813609b4      jnz   0xffff87ff813609be
+        │   0xffff87ff813609b6      cmp   rax, 0xffffffffffffc005
+       ┌──< 0xffff87ff813609bc      jnbe  0xffff87ff813609c1
+       │└─> 0xffff87ff813609be      xor   eax, eax
+       │    0xffff87ff813609c0      ret
+       └──> 0xffff87ff813609c1      sar   rax, 0x02
+            0xffff87ff813609c5      ret
+            0xffff87ff813609c6      nop   word [rax+rax*1], ax
+            0xffff87ff813609d0      nop   dword [rax+rax*1], eax
+            0xffff87ff813609d5      add   byte [rcx-0x77], cl
+            0xffff87ff813609d8      stc
+            0xffff87ff813609d9      mov   rdi, rsi
+            0xffff87ff813609dc      test  byte [r9+0x64], 0x02
+        ┌─< 0xffff87ff813609e1      jnz   0xffff87ff81360a24
+        │   0xffff87ff813609e3      mov   r8d, dword [r9+0x80]
+        │   0xffff87ff813609ea      test  r8d, r8d
+        │   0xffff87ff813609ed      invalid
+        │   0xffff87ff813609ee      invalid
+        │   0xffff87ff813609ef      sahf
+        │   0xffff87ff813609f0      add   byte [rax], al
+        │   0xffff87ff813609f2      add   byte [rax], al
+        │   0xffff87ff813609f4      lea   edx, qword [rcx+0x88]
+        │   0xffff87ff813609fa      xor   ecx, ecx
+        │   0xffff87ff813609fc      mov   rax, qword [rdx]
+        │   0xffff87ff813609ff      shr   rax, 0x0c
+        │   0xffff87ff81360a03      cmp   rdi, rax
+        │   0xffff87ff81360a06      jb    0xffff87ff81360a15
+        │   0xffff87ff81360a08      mov   rsi, qword [rdx+0x08]
+        │   0xffff87ff81360a0c      shr   rsi, 0x0c
+        │   0xffff87ff81360a10      cmp   rsi, rdi
+        │   0xffff87ff81360a13      jnb   0xffff87ff81360a94
+        │   0xffff87ff81360a15      add   ecx, 0x01
+        │   0xffff87ff81360a18      add   rdx, 0x10                    ; 16
+        │   0xffff87ff81360a1c      cmp   ecx, r8d
+        │   0xffff87ff81360a1f      jnz   0xffff87ff813609fc
+        │   0xffff87ff81360a21      xor   eax, eax
+        │   0xffff87ff81360a23      ret
+        └─> 0xffff87ff81360a24      mov   rax, rsi
+            0xffff87ff81360a27      shr   rax, 0x34
+            0xffff87ff81360a2b      jnz   0xffff87ff81360a91
+            0xffff87ff81360a2d      mov   rax, rsi
+            0xffff87ff81360a30      shr   rax, 0x0f
+            0xffff87ff81360a34      cmp   rax, 0x7ffff
+            0xffff87ff81360a3a      jnbe  0xffff87ff81360a91
+            0xffff87ff81360a3c      mov   rdx, qword [0xffff87ff836030d8]
+            0xffff87ff81360a43      mov   rcx, rsi
+            0xffff87ff81360a46      shr   rcx, 0x16
+            0xffff87ff81360a4a      test  rdx, rdx
+            0xffff87ff81360a4d      jz    0xffff87ff81360abb
+            0xffff87ff81360a4f      mov   rdx, qword [rdx+rcx*8]
+            0xffff87ff81360a53      test  rdx, rdx
+            0xffff87ff81360a56      jz    0xffff87ff81360abb
+            0xffff87ff81360a58      and   eax, 0x7f                    ; 127
+            0xffff87ff81360a5b      shl   rax, 0x05
+            0xffff87ff81360a5f      add   rax, rdx
+            0xffff87ff81360a62      test  rax, rax
+            0xffff87ff81360a65      jz    0xffff87ff81360a91
+            0xffff87ff81360a67      mov   rdx, qword [rax]
+            0xffff87ff81360a6a      test  dl, 0x02                     ; 2
+            0xffff87ff81360a6d      jz    0xffff87ff81360a91
+            0xffff87ff81360a6f      and   edx, 0x08
+            0xffff87ff81360a72      jnz   0xffff87ff81360ab6
+            0xffff87ff81360a74      mov   rdx, rsi
+            0xffff87ff81360a77      mov   rax, qword [rax+0x08]
+            0xffff87ff81360a7b      shr   rdx, 0x09
+            0xffff87ff81360a7f      and   edx, 0x3f                    ; 63
+            0xffff87ff81360a82      test  rax, rax
+            0xffff87ff81360a85      jz    0xffff87ff81360a91
+            0xffff87ff81360a87      mov   rax, qword [rax+0x10]
+            0xffff87ff81360a8b      bt    rax, rdx
+            0xffff87ff81360a8f      jb    0xffff87ff81360ab6
+            0xffff87ff81360a91      xor   eax, eax
+            0xffff87ff81360a93      ret
+            0xffff87ff81360a94      test  ecx, ecx
+            0xffff87ff81360a96      jnz   0xffff87ff81360aaf
+            0xffff87ff81360a98      test  byte [r9+0x64], 0x01
+            0xffff87ff81360a9d      jz    0xffff87ff81360aaf
+            0xffff87ff81360a9f      test  r9, r9
+            0xffff87ff81360aa2      jz    0xffff87ff81360aaf
+            0xffff87ff81360aa4      mov   rdx, qword [r9+0x18]
+            0xffff87ff81360aa8      add   rdx, qword [r9+0x10]
+            0xffff87ff81360aac      add   rax, rdx
+            0xffff87ff81360aaf      cmp   rdi, rax
+            0xffff87ff81360ab2      setnb al
+            0xffff87ff81360ab5      ret
+            0xffff87ff81360ab6      jmp   0xffff87ff813609e3
+            0xffff87ff81360abb      jmp   0xffff87ff81360a91
+            0xffff87ff81360abd      nop   dword [rax], eax
+            0xffff87ff81360ac0      nop   dword [rax+rax*1], eax
+            0xffff87ff81360ac5      nop
+            0xffff87ff81360ac6      xor   eax, eax
+            0xffff87ff81360ac8      test  rdi, rdi
+            0xffff87ff81360acb      jz    0xffff87ff81360ad5
+            0xffff87ff81360acd      mov   rax, qword [rdi+0x18]
+            0xffff87ff81360ad1      add   rax, qword [rdi+0x10]
+            0xffff87ff81360ad5      ret
+            0xffff87ff81360ad6      nop   word [rax+rax*1], ax
+            0xffff87ff81360ae0      nop   dword [rax+rax*1], eax
+            0xffff87ff81360ae5      add   byte [rax+0x29], cl
+            0xffff87ff81360ae8      jnbe  0xffff87ff81360b12
+            0xffff87ff81360aea      ret
+            0xffff87ff81360aeb      nop   dword [rax+rax*1], eax
+            0xffff87ff81360af0      add   byte [rdi], bl
+            0xffff87ff81360af2      add   byte [rax], r8b
+            0xffff87ff81360af5      nop
+            0xffff87ff81360af6      mov   rax, qword [rdi+0x08]
+            0xffff87ff81360afa      mov   rax, qword [rax+0x70]
+            0xffff87ff81360afe      test  rax, rax
+            0xffff87ff81360b01      jz    0xffff87ff81360b76
+            0xffff87ff81360b03      cmp   qword [rax], 0x00
+            0xffff87ff81360b07      jz    0xffff87ff81360b76
+            0xffff87ff81360b09      push  rbx
+            0xffff87ff81360b0a      mov   rbx, rdi
+            0xffff87ff81360b0d      mov   rdi, qword [rdi+0x08]
+            0xffff87ff81360b11      test  dil, 0x01                    ; 1
+            0xffff87ff81360b15      jnz   0xffff87ff81360bde
+            0xffff87ff81360b1b      add   byte [rax+0x66df8948], dl
+            0xffff87ff81360b21      nop
+            0xffff87ff81360b22      call  0xffff87ff8134fec0
+            0xffff87ff81360b27      mov   rax, qword [rbx+0x08]
+            0xffff87ff81360b2b      test  al, 0x01                     ; 1
+            0xffff87ff81360b2d      jnz   0xffff87ff81360bd5
+            0xffff87ff81360b33      nop
+            0xffff87ff81360b35      mov   rax, rbx
+            0xffff87ff81360b38      test  byte [rax+0x18], 0x01
+            0xffff87ff81360b3c      jz    0xffff87ff81360b43
+            0xffff87ff81360b3e      btr   qword [rbx], 0x11
+            0xffff87ff81360b43      mov   rax, qword [rbx+0x08]
+            0xffff87ff81360b47      mov   qword [rbx+0x18], 0x00
+            0xffff87ff81360b4f      mov   rdi, rbx
+            0xffff87ff81360b52      mov   rax, qword [rax+0x70]
+            0xffff87ff81360b56      mov   rax, qword [rax]
+            0xffff87ff81360b59      call  rax
+            0xffff87ff81360b5b      nop   dword [rax], eax
+            0xffff87ff81360b5e      mov   rdx, qword [rbx+0x08]
+            0xffff87ff81360b62      mov   eax, dword [rdx+0x60]
+            0xffff87ff81360b65      sub   eax, 0x01
+            0xffff87ff81360b68      cmp   eax, 0x01                    ; 1
+            0xffff87ff81360b6b      jbe   0xffff87ff81360bc2
+            0xffff87ff81360b6d      mov   dword [rbx+0x34], 0x01
+            0xffff87ff81360b74      add   bl, al
+            0xffff87ff81360b76      ud2
+            0xffff87ff81360b78      ret
+            0xffff87ff81360b79      mov   rdi, rbx
+            0xffff87ff81360b7c      test  ebx, 0xfff
+            0xffff87ff81360b82      jnz   0xffff87ff81360b20
+            0xffff87ff81360b84      mov   rax, qword [rbx]
+            0xffff87ff81360b87      test  al, 0x40                     ; 64
+            0xffff87ff81360b89      jz    0xffff87ff81360b20
+            0xffff87ff81360b8b      mov   rax, qword [rbx+0x48]
+            0xffff87ff81360b8f      lea   rdi, qword [rax-0x01]
+            0xffff87ff81360b93      test  al, 0x01                     ; 1
+            0xffff87ff81360b95      cmovz rdi, rbx
+            0xffff87ff81360b99      jmp   0xffff87ff81360b20
+            0xffff87ff81360b9b      mov   rax, rbx
+            0xffff87ff81360b9e      test  ebx, 0xfff
+            0xffff87ff81360ba4      add   byte [rdx-0x7cec74b8], dl
+            0xffff87ff81360baa      loop  0xffff87ff81360bec
+            0xffff87ff81360bac      jz    0xffff87ff81360b38
+            0xffff87ff81360bae      mov   rdx, qword [rbx+0x48]
+            0xffff87ff81360bb2      lea   rax, qword [rdx-0x01]
+            0xffff87ff81360bb6      and   edx, 0x01
+            0xffff87ff81360bb9      cmovz rax, rbx
+            0xffff87ff81360bbd      jmp   0xffff87ff81360b38
+            0xffff87ff81360bc2      test  rdx, rdx
+            0xffff87ff81360bc5      jz    0xffff87ff81360b74
+            0xffff87ff81360bc7      mov   rax, qword [rdx+0x30]
+            0xffff87ff81360bcb      test  al, 0x03                     ; 3
+            0xffff87ff81360bcd      jnz   0xffff87ff81360be7
+            0xffff87ff81360bcf      dec   qword gs:[rax]
+            0xffff87ff81360bd3      pop   rbx
+            0xffff87ff81360bd4      ret
+            0xffff87ff81360bd5      sub   rax, 0x01
+            0xffff87ff81360bd9      jmp   0xffff87ff81360b38
+            0xffff87ff81360bde      sub   rdi, 0x01
+            0xffff87ff81360be2      jmp   0xffff87ff81360b20
+            0xffff87ff81360be7      mov   rax, qword [rdx+0x38]
+            0xffff87ff81360beb      lock  sub qword [rax], 0x01
+            0xffff87ff81360bf0      jnz   0xffff87ff81360bd3
+            0xffff87ff81360bf2      mov   rax, qword [rdx+0x38]
+            0xffff87ff81360bf6      lea   rdi, qword [rdx+0x30]
+            0xffff87ff81360bfa      mov   rax, qword [rax+0x08]
+            0xffff87ff81360bfe      call  rax
+            0xffff87ff81360c00      nop   dword [rax], eax
+            0xffff87ff81360c03      jmp   0xffff87ff81360bd3
+            0xffff87ff81360c05      int3
+            0xffff87ff81360c06      int3
+            0xffff87ff81360c07      int3
+            0xffff87ff81360c08      int3
+            0xffff87ff81360c09      int3
+            0xffff87ff81360c0a      int3
+            0xffff87ff81360c0b      int3
+            0xffff87ff81360c0c      int3
+            0xffff87ff81360c0d      int3
+            0xffff87ff81360c0e      int3
+            0xffff87ff81360c0f      int3
+            0xffff87ff81360c10      nop   dword [rax+rax*1], eax
+            0xffff87ff81360c15      nop
+            0xffff87ff81360c16      jmp   0xffff87ff812dc810
+            0xffff87ff81360c1b      nop   dword [rax+rax*1], eax
+            0xffff87ff81360c20      nop   dword [rax+rax*1], eax
+            0xffff87ff81360c25      add   byte [rax-0x7d], cl
+            0xffff87ff81360c28      invalid
+            0xffff87ff81360c29      adc   cl, ch
+            0xffff87ff81360c2b      invalid
+            0xffff87ff81360c2c      nop
+            0xffff87ff81360c2d      invalid
+            0xffff87ff81360c2e      call  qword [rax+0x441f0f]
+            0xffff87ff81360c34      add   byte [rax+0x4820468b], dl
+            0xffff87ff81360c3a      mov   ecx, edi
+            0xffff87ff81360c3c      mov   rdi, rdx
+            0xffff87ff81360c3f      mov   rdx, qword [rcx+0x40]
+            0xffff87ff81360c43      cmp   eax, 0x02                    ; 2
+            0xffff87ff81360c46      jz    0xffff87ff81360c8a
+            0xffff87ff81360c48      jnbe  0xffff87ff81360c61
+            0xffff87ff81360c4a      test  eax, eax
+            0xffff87ff81360c4c      jz    0xffff87ff81360ca1
+            0xffff87ff81360c4e      mov   rdx, qword [rdx+0x58]
+            0xffff87ff81360c52      lea   rsi, qword [0xffff87ff82286ed5]
+            0xffff87ff81360c59      call  0xffff87ff81400920
+            0xffff87ff81360c5e      cdqe
+            0xffff87ff81360c60      ret
+            0xffff87ff81360c61      cmp   eax, 0x03                    ; 3
+            0xffff87ff81360c64      jnz   0xffff87ff81360c79
+            0xffff87ff81360c66      mov   rdx, qword [rdx+0x60]
+            0xffff87ff81360c6a      lea   rsi, qword [0xffff87ff82286ed5]
+            0xffff87ff81360c71      call  0xffff87ff81400920
+            0xffff87ff81360c76      cdqe
+            0xffff87ff81360c78      ret
+            0xffff87ff81360c79      xor   edx, edx
+            0xffff87ff81360c7b      lea   rsi, qword [0xffff87ff82286ed5]
+            0xffff87ff81360c82      call  0xffff87ff81400920
+            0xffff87ff81360c87      cdqe
+            0xffff87ff81360c89      ret
+            0xffff87ff81360c8a      mov   rdx, qword [rdx+0x58]
+            0xffff87ff81360c8e      lea   rsi, qword [0xffff87ff82286ed5]
+            0xffff87ff81360c95      shl   rdx, 0x0f
+            0xffff87ff81360c99      call  0xffff87ff81400920
+            0xffff87ff81360c9e      cdqe
+            0xffff87ff81360ca0      ret
+            0xffff87ff81360ca1      mov   rdx, qword [rdx+0x18]
+            0xffff87ff81360ca5      lea   rsi, qword [0xffff87ff82286ed5]
+            0xffff87ff81360cac      call  0xffff87ff81400920
+            0xffff87ff81360cb1      cdqe
+            0xffff87ff81360cb3      ret
+            0xffff87ff81360cb4      nop   word [rax+rax*1], ax
+            0xffff87ff81360cbf      nop
+            0xffff87ff81360cc0      nop   dword [rax+rax*1], eax
+            0xffff87ff81360cc5      nop
+            0xffff87ff81360cc6      test  rdi, rdi
+            0xffff87ff81360cc9      jz    0xffff87ff81360d69
+            0xffff87ff81360ccf      add   byte [rbx+0x2a4fd93d], al
+            0xffff87ff81360cd5      add   al, byte [rax]
+            0xffff87ff81360cd7      jz    0xffff87ff81360d76
+            0xffff87ff81360cdd      add   byte [rbp+rdx*2+0x48], dl
+            0xffff87ff81360ce1      mov   ebp, esi
+            0xffff87ff81360ce3      push  rbx
+            0xffff87ff81360ce4      sub   rsp, 0x08
+            0xffff87ff81360ce8      test  rsi, rsi
+            0xffff87ff81360ceb      jz    0xffff87ff81360d62
+            0xffff87ff81360ced      cmp   byte [rsi], 0x00
+            0xffff87ff81360cf0      jz    0xffff87ff81360d62
+            0xffff87ff81360cf2      mov   r12, rdi
+            0xffff87ff81360cf5      mov   rdi, qword [0xffff87ff8234fba8]
+            0xffff87ff81360cfc      mov   edx, 0x480048                ; 'H'
+            0xffff87ff81360d01      mov   esi, 0xdc0                   ; 3520
+            0xffff87ff81360d06      call  0xffff87ff812dbff0
+            0xffff87ff81360d0b      mov   rbx, rax
+            0xffff87ff81360d0e      test  rax, rax
+            0xffff87ff81360d11      jz    0xffff87ff81360d6f
+            0xffff87ff81360d13      mov   qword [rax+0x40], r12
+            0xffff87ff81360d17      mov   r8, rbp
+            0xffff87ff81360d1a      mov   rdx, qword [0xffff87ff83605cb0]
+            0xffff87ff81360d21      lea   rcx, qword [0xffff87ff82254544]
+            0xffff87ff81360d28      lea   rsi, qword [0xffff87ff822ad840]
+            0xffff87ff81360d2f      mov   rdi, rax
+            0xffff87ff81360d32      call  0xffff87ff81cdd290
+            0xffff87ff81360d37      test  eax, eax
+            0xffff87ff81360d39      jnz   0xffff87ff81360d49
+            0xffff87ff81360d3b      mov   qword [r12+0x68], rbx
+            0xffff87ff81360d40      add   rsp, 0x08
+            0xffff87ff81360d44      pop   rbx
+            0xffff87ff81360d45      pop   rbp
+            0xffff87ff81360d46      pop   r12
+            0xffff87ff81360d48      ret
+            0xffff87ff81360d49      mov   rdi, rbx
+            0xffff87ff81360d4c      mov   dword [rsp+0x04], eax
+            0xffff87ff81360d50      call  0xffff87ff81cdc840
+            0xffff87ff81360d55      mov   eax, dword [rsp+0x04]
+            0xffff87ff81360d59      add   rsp, 0x08
+            0xffff87ff81360d5d      pop   rbx
+            0xffff87ff81360d5e      pop   rbp
+            0xffff87ff81360d5f      pop   r12
+            0xffff87ff81360d61      ret
+            0xffff87ff81360d62      mov   eax, 0xffffffed              ; 4294967277
+            0xffff87ff81360d67      jmp   0xffff87ff81360d40
+            0xffff87ff81360d69      mov   eax, 0xffffffea              ; 4294967274
+            0xffff87ff81360d6e      ret
+            0xffff87ff81360d6f      mov   eax, 0xfffffff4              ; 4294967284
+            0xffff87ff81360d74      jmp   0xffff87ff81360d40
+            0xffff87ff81360d76      mov   eax, 0xffffffed              ; 4294967277
+            0xffff87ff81360d7b      ret
+            0xffff87ff81360d7c      nop   dword [rax], eax
+            0xffff87ff81360d80      nop   dword [rax+rax*1], eax
+            0xffff87ff81360d85      nop
+            0xffff87ff81360d86      push  r15
+            0xffff87ff81360d88      mov   r15, 0xffffffffffffffea
+            0xffff87ff81360d8f      push  r14
+            0xffff87ff81360d91      push  r13
+            0xffff87ff81360d93      push  r12
+            0xffff87ff81360d95      push  rbp
+            0xffff87ff81360d96      push  rbx
+            0xffff87ff81360d97      sub   rsp, 0x40
+            0xffff87ff81360d9b      mov   rbp, qword [rdi+0x90]
+            0xffff87ff81360da2      add   byte [rbx+0x88a7], cl
+            0xffff87ff81360da8      add   byte [rcx+0x48042474], cl
+            0xffff87ff81360dae      shr   ebp, 0x0c
+            0xffff87ff81360db1      shr   r12, 0x0c
+            0xffff87ff81360db5      add   rbp, 0x01
+            0xffff87ff81360db9      mov   rax, qword gs:[0xffff880000020b70]
+            0xffff87ff81360dc1      mov   qword [rsp+0x38], rax
+            0xffff87ff81360dc6      xor   eax, eax
+            0xffff87ff81360dc8      cmp   r12, rbp
+            0xffff87ff81360dcb      jnb   0xffff87ff81360de0
+            0xffff87ff81360dcd      mov   r13, rbp
+            0xffff87ff81360dd0      sub   r13, r12
+            0xffff87ff81360dd3      mov   rax, r13
+            0xffff87ff81360dd6      or    rax, r12
+            0xffff87ff81360dd9      test  eax, 0x1ff                   ; 511
+            0xffff87ff81360dde      jz    0xffff87ff81360e05
+            0xffff87ff81360de0      mov   rax, qword [rsp+0x38]

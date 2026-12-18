@@ -1,0 +1,5306 @@
+[
+ {
+  "va": "0xffffffffc02b1005",
+  "file_offset": "0x5",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b1020",
+  "file_offset": "0x20",
+  "old": "00",
+  "new": "0f",
+  "reason": "entry NOP 0f->0f (was 00)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b1025",
+  "file_offset": "0x25",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b1049",
+  "file_offset": "0x49",
+  "old": "00",
+  "new": "4c",
+  "reason": "mov rdi,r12 mutex_lock",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b1073",
+  "file_offset": "0x73",
+  "old": "00",
+  "new": "ad",
+  "reason": "LIST_POISON1 immediate",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b10c5",
+  "file_offset": "0xc5",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b11d3",
+  "file_offset": "0x1d3",
+  "old": "be",
+  "new": "10",
+  "reason": "mov esi,PAGE_SIZE (0xbe00->0x1000; source PAGE_SIZE)",
+  "confidence": "med-high"
+ },
+ {
+  "va": "0xffffffffc02b11d6",
+  "file_offset": "0x1d6",
+  "old": "00",
+  "new": "5d",
+  "reason": "pop rbp missing in epilogue",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b11f0",
+  "file_offset": "0x1f0",
+  "old": "00",
+  "new": "0f",
+  "reason": "entry NOP 0f->0f (was 00)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b11f5",
+  "file_offset": "0x1f5",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b1211",
+  "file_offset": "0x211",
+  "old": "00",
+  "new": "84",
+  "reason": "test al,al",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b1250",
+  "file_offset": "0x250",
+  "old": "00",
+  "new": "0f",
+  "reason": "entry NOP 0f->0f (was 00)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b1255",
+  "file_offset": "0x255",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b1297",
+  "file_offset": "0x297",
+  "old": "00",
+  "new": "48",
+  "reason": "mov rdi,[kmalloc_caches]",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b12a8",
+  "file_offset": "0x2a8",
+  "old": "00",
+  "new": "e8",
+  "reason": "call kmalloc_trace",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b12b9",
+  "file_offset": "0x2b9",
+  "old": "00",
+  "new": "48",
+  "reason": "mov rax,[g_trace_ring]",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b12ee",
+  "file_offset": "0x2ee",
+  "old": "00",
+  "new": "83",
+  "reason": "or dword [rax+0x14],1 (f_mode)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b12f7",
+  "file_offset": "0x2f7",
+  "old": "00",
+  "new": "e8",
+  "reason": "call get_unused_fd_flags",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b1307",
+  "file_offset": "0x307",
+  "old": "00",
+  "new": "65",
+  "reason": "gs prefix current_task",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b1315",
+  "file_offset": "0x315",
+  "old": "00",
+  "new": "4c",
+  "reason": "lea r15,[lock]",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b1329",
+  "file_offset": "0x329",
+  "old": "00",
+  "new": "48",
+  "reason": "mov [rbx+0x20],rax",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b1334",
+  "file_offset": "0x334",
+  "old": "00",
+  "new": "48",
+  "reason": "mov [rbx+0x28],rax",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b133f",
+  "file_offset": "0x33f",
+  "old": "00",
+  "new": "48",
+  "reason": "mov rcx,[rdx+8] nsproxy->uts_ns",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b1460",
+  "file_offset": "0x460",
+  "old": "00",
+  "new": "0f",
+  "reason": "entry NOP 0f->0f (was 00)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b1465",
+  "file_offset": "0x465",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b14d5",
+  "file_offset": "0x4d5",
+  "old": "00",
+  "new": "48",
+  "reason": "epilogue add rsp,0x80",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b1507",
+  "file_offset": "0x507",
+  "old": "00",
+  "new": "48",
+  "reason": "test rbp,rbp access_ok",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b1576",
+  "file_offset": "0x576",
+  "old": "08",
+  "new": "00",
+  "reason": "mov edx,8 immediate fix (0x08->0)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b157f",
+  "file_offset": "0x57f",
+  "old": "00",
+  "new": "4c",
+  "reason": "mov rax,r13 sd_events loop",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b1615",
+  "file_offset": "0x615",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b1651",
+  "file_offset": "0x651",
+  "old": "00",
+  "new": "48",
+  "reason": "mov qword [rsp+0x10], -EBADF (ssize_t)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b1670",
+  "file_offset": "0x670",
+  "old": "00",
+  "new": "88",
+  "reason": "mov byte [rsp+7], al (tb_record_is_on result)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b16b4",
+  "file_offset": "0x6b4",
+  "old": "00",
+  "new": "48",
+  "reason": "lea rdi,g_trace_lock",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b16d0",
+  "file_offset": "0x6d0",
+  "old": "00",
+  "new": "48",
+  "reason": "lea rdi,g_trace_lock",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b16e8",
+  "file_offset": "0x6e8",
+  "old": "00",
+  "new": "48",
+  "reason": "mov rdi,rbp (ti)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b1734",
+  "file_offset": "0x734",
+  "old": "00",
+  "new": "31",
+  "reason": "xor edx,edx",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b1796",
+  "file_offset": "0x796",
+  "old": "00",
+  "new": "84",
+  "reason": "test al,al after tb_empty_cpu",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b17af",
+  "file_offset": "0x7af",
+  "old": "00",
+  "new": "48",
+  "reason": "test rax,rax after tb_peek",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b1804",
+  "file_offset": "0x804",
+  "old": "00",
+  "new": "85",
+  "reason": "test eax,eax after tb_event_size",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b182d",
+  "file_offset": "0x82d",
+  "old": "00",
+  "new": "48",
+  "reason": "mov rdi,[rsp+0x20] ubuf",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b1863",
+  "file_offset": "0x863",
+  "old": "00",
+  "new": "41",
+  "reason": "mov edi,[r12+0x80] ti->cpu REX.B",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b18ab",
+  "file_offset": "0x8ab",
+  "old": "00",
+  "new": "01",
+  "reason": "test byte [rax+0x7e9],1 fatal signal",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b18e5",
+  "file_offset": "0x8e5",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b1975",
+  "file_offset": "0x975",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b1985",
+  "file_offset": "0x985",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b1b05",
+  "file_offset": "0xb05",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b1b50",
+  "file_offset": "0xb50",
+  "old": "00",
+  "new": "0f",
+  "reason": "entry NOP 0f->0f (was 00)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b1b55",
+  "file_offset": "0xb55",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b1d90",
+  "file_offset": "0xd90",
+  "old": "00",
+  "new": "0f",
+  "reason": "entry NOP 0f->0f (was 00)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b1d95",
+  "file_offset": "0xd95",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b1e65",
+  "file_offset": "0xe65",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b1f45",
+  "file_offset": "0xf45",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b2090",
+  "file_offset": "0x1090",
+  "old": "00",
+  "new": "0f",
+  "reason": "entry NOP 0f->0f (was 00)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b2095",
+  "file_offset": "0x1095",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b2d15",
+  "file_offset": "0x1d15",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b2e15",
+  "file_offset": "0x1e15",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b2e70",
+  "file_offset": "0x1e70",
+  "old": "00",
+  "new": "0f",
+  "reason": "entry NOP 0f->0f (was 00)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b2e75",
+  "file_offset": "0x1e75",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b2ee0",
+  "file_offset": "0x1ee0",
+  "old": "00",
+  "new": "0f",
+  "reason": "entry NOP 0f->0f (was 00)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b2ee5",
+  "file_offset": "0x1ee5",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b2f35",
+  "file_offset": "0x1f35",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b2ff5",
+  "file_offset": "0x1ff5",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b3010",
+  "file_offset": "0x2010",
+  "old": "00",
+  "new": "0f",
+  "reason": "entry NOP 0f->0f (was 00)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b3015",
+  "file_offset": "0x2015",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b3075",
+  "file_offset": "0x2075",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b3085",
+  "file_offset": "0x2085",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b3095",
+  "file_offset": "0x2095",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b38a5",
+  "file_offset": "0x28a5",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b3905",
+  "file_offset": "0x2905",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b3915",
+  "file_offset": "0x2915",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b3925",
+  "file_offset": "0x2925",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b3975",
+  "file_offset": "0x2975",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b3995",
+  "file_offset": "0x2995",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b39b5",
+  "file_offset": "0x29b5",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b3ae5",
+  "file_offset": "0x2ae5",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b3e80",
+  "file_offset": "0x2e80",
+  "old": "00",
+  "new": "0f",
+  "reason": "entry NOP 0f->0f (was 00)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b3e85",
+  "file_offset": "0x2e85",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b4250",
+  "file_offset": "0x3250",
+  "old": "00",
+  "new": "0f",
+  "reason": "entry NOP 0f->0f (was 00)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b4255",
+  "file_offset": "0x3255",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b4765",
+  "file_offset": "0x3765",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b4770",
+  "file_offset": "0x3770",
+  "old": "00",
+  "new": "0f",
+  "reason": "entry NOP 0f->0f (was 00)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b4775",
+  "file_offset": "0x3775",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b4780",
+  "file_offset": "0x3780",
+  "old": "00",
+  "new": "0f",
+  "reason": "entry NOP 0f->0f (was 00)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b4785",
+  "file_offset": "0x3785",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b47a5",
+  "file_offset": "0x37a5",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b47c5",
+  "file_offset": "0x37c5",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b47d5",
+  "file_offset": "0x37d5",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b47f5",
+  "file_offset": "0x37f5",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b4815",
+  "file_offset": "0x3815",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b4835",
+  "file_offset": "0x3835",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b48a0",
+  "file_offset": "0x38a0",
+  "old": "00",
+  "new": "0f",
+  "reason": "entry NOP 0f->0f (was 00)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b48a5",
+  "file_offset": "0x38a5",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b48d0",
+  "file_offset": "0x38d0",
+  "old": "00",
+  "new": "0f",
+  "reason": "entry NOP 0f->0f (was 00)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b48d5",
+  "file_offset": "0x38d5",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b4910",
+  "file_offset": "0x3910",
+  "old": "00",
+  "new": "0f",
+  "reason": "entry NOP 0f->0f (was 00)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b4915",
+  "file_offset": "0x3915",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b4940",
+  "file_offset": "0x3940",
+  "old": "00",
+  "new": "0f",
+  "reason": "entry NOP 0f->0f (was 00)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b4945",
+  "file_offset": "0x3945",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b4970",
+  "file_offset": "0x3970",
+  "old": "00",
+  "new": "0f",
+  "reason": "entry NOP 0f->0f (was 00)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b4975",
+  "file_offset": "0x3975",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b49a0",
+  "file_offset": "0x39a0",
+  "old": "00",
+  "new": "0f",
+  "reason": "entry NOP 0f->0f (was 00)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b49a5",
+  "file_offset": "0x39a5",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b49d0",
+  "file_offset": "0x39d0",
+  "old": "00",
+  "new": "0f",
+  "reason": "entry NOP 0f->0f (was 00)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b49d5",
+  "file_offset": "0x39d5",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b4a40",
+  "file_offset": "0x3a40",
+  "old": "00",
+  "new": "0f",
+  "reason": "entry NOP 0f->0f (was 00)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b4a45",
+  "file_offset": "0x3a45",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b4aa5",
+  "file_offset": "0x3aa5",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b4bd5",
+  "file_offset": "0x3bd5",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b4d50",
+  "file_offset": "0x3d50",
+  "old": "00",
+  "new": "0f",
+  "reason": "entry NOP 0f->0f (was 00)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b4d55",
+  "file_offset": "0x3d55",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b4d90",
+  "file_offset": "0x3d90",
+  "old": "00",
+  "new": "0f",
+  "reason": "entry NOP 0f->0f (was 00)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b4d95",
+  "file_offset": "0x3d95",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b4db5",
+  "file_offset": "0x3db5",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b4e15",
+  "file_offset": "0x3e15",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b5145",
+  "file_offset": "0x4145",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b5280",
+  "file_offset": "0x4280",
+  "old": "00",
+  "new": "0f",
+  "reason": "entry NOP 0f->0f (was 00)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b5285",
+  "file_offset": "0x4285",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b52a5",
+  "file_offset": "0x42a5",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b52e5",
+  "file_offset": "0x42e5",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b5300",
+  "file_offset": "0x4300",
+  "old": "00",
+  "new": "0f",
+  "reason": "entry NOP 0f->0f (was 00)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b5305",
+  "file_offset": "0x4305",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b5325",
+  "file_offset": "0x4325",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b5395",
+  "file_offset": "0x4395",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b53d5",
+  "file_offset": "0x43d5",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b53f0",
+  "file_offset": "0x43f0",
+  "old": "00",
+  "new": "0f",
+  "reason": "entry NOP 0f->0f (was 00)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b53f5",
+  "file_offset": "0x43f5",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b5510",
+  "file_offset": "0x4510",
+  "old": "00",
+  "new": "0f",
+  "reason": "entry NOP 0f->0f (was 00)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b5515",
+  "file_offset": "0x4515",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b5530",
+  "file_offset": "0x4530",
+  "old": "00",
+  "new": "0f",
+  "reason": "entry NOP 0f->0f (was 00)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b5535",
+  "file_offset": "0x4535",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b5600",
+  "file_offset": "0x4600",
+  "old": "00",
+  "new": "0f",
+  "reason": "entry NOP 0f->0f (was 00)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b5605",
+  "file_offset": "0x4605",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b57a5",
+  "file_offset": "0x47a5",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b5805",
+  "file_offset": "0x4805",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b5995",
+  "file_offset": "0x4995",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b5cb0",
+  "file_offset": "0x4cb0",
+  "old": "00",
+  "new": "0f",
+  "reason": "entry NOP 0f->0f (was 00)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b5cb5",
+  "file_offset": "0x4cb5",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b5d60",
+  "file_offset": "0x4d60",
+  "old": "00",
+  "new": "0f",
+  "reason": "entry NOP 0f->0f (was 00)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b5d65",
+  "file_offset": "0x4d65",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b5db0",
+  "file_offset": "0x4db0",
+  "old": "00",
+  "new": "0f",
+  "reason": "entry NOP 0f->0f (was 00)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b5db5",
+  "file_offset": "0x4db5",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b5de0",
+  "file_offset": "0x4de0",
+  "old": "00",
+  "new": "8b",
+  "reason": "mov esi,[nr_cpu_ids]",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b5df0",
+  "file_offset": "0x4df0",
+  "old": "00",
+  "new": "0f",
+  "reason": "entry NOP 0f->0f (was 00)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b5df5",
+  "file_offset": "0x4df5",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b5ea5",
+  "file_offset": "0x4ea5",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b5f00",
+  "file_offset": "0x4f00",
+  "old": "00",
+  "new": "0f",
+  "reason": "entry NOP head 0f restored",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b5f05",
+  "file_offset": "0x4f05",
+  "old": "00",
+  "new": "90",
+  "reason": "trailing byte of 6-byte NOP entry (0x90 zeroed)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b6000",
+  "file_offset": "0x5000",
+  "old": "00",
+  "new": "0f",
+  "reason": "entry NOP 0f->0f (was 00)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b6005",
+  "file_offset": "0x5005",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b6030",
+  "file_offset": "0x5030",
+  "old": "00",
+  "new": "0f",
+  "reason": "entry NOP 0f->0f (was 00)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b6035",
+  "file_offset": "0x5035",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b6125",
+  "file_offset": "0x5125",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b6150",
+  "file_offset": "0x5150",
+  "old": "00",
+  "new": "0f",
+  "reason": "entry NOP 0f->0f (was 00)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b6155",
+  "file_offset": "0x5155",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b6180",
+  "file_offset": "0x5180",
+  "old": "00",
+  "new": "0f",
+  "reason": "entry NOP 0f->0f (was 00)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b6185",
+  "file_offset": "0x5185",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b6340",
+  "file_offset": "0x5340",
+  "old": "00",
+  "new": "0f",
+  "reason": "entry NOP 0f->0f (was 00)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b6345",
+  "file_offset": "0x5345",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b6415",
+  "file_offset": "0x5415",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b6715",
+  "file_offset": "0x5715",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b6890",
+  "file_offset": "0x5890",
+  "old": "00",
+  "new": "0f",
+  "reason": "entry NOP 0f->0f (was 00)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b6895",
+  "file_offset": "0x5895",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b69d5",
+  "file_offset": "0x59d5",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b6a45",
+  "file_offset": "0x5a45",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b6db5",
+  "file_offset": "0x5db5",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b6f05",
+  "file_offset": "0x5f05",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b6f70",
+  "file_offset": "0x5f70",
+  "old": "00",
+  "new": "0f",
+  "reason": "entry NOP 0f->0f (was 00)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b6f75",
+  "file_offset": "0x5f75",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b7100",
+  "file_offset": "0x6100",
+  "old": "00",
+  "new": "0f",
+  "reason": "entry NOP 0f->0f (was 00)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b7105",
+  "file_offset": "0x6105",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b7145",
+  "file_offset": "0x6145",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b71c5",
+  "file_offset": "0x61c5",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b72c0",
+  "file_offset": "0x62c0",
+  "old": "00",
+  "new": "0f",
+  "reason": "entry NOP 0f->0f (was 00)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b72c5",
+  "file_offset": "0x62c5",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b73f5",
+  "file_offset": "0x63f5",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b7485",
+  "file_offset": "0x6485",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b7550",
+  "file_offset": "0x6550",
+  "old": "00",
+  "new": "0f",
+  "reason": "entry NOP 0f->0f (was 00)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b7555",
+  "file_offset": "0x6555",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b7575",
+  "file_offset": "0x6575",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b7895",
+  "file_offset": "0x6895",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b7900",
+  "file_offset": "0x6900",
+  "old": "00",
+  "new": "0f",
+  "reason": "entry NOP head 0f restored",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b7905",
+  "file_offset": "0x6905",
+  "old": "00",
+  "new": "90",
+  "reason": "trailing byte of 6-byte NOP entry (0x90 zeroed)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b7b05",
+  "file_offset": "0x6b05",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b7c05",
+  "file_offset": "0x6c05",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b7d25",
+  "file_offset": "0x6d25",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b7e05",
+  "file_offset": "0x6e05",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b8405",
+  "file_offset": "0x7405",
+  "old": "00",
+  "new": "90",
+  "reason": "trailing byte of 6-byte NOP entry (0x90 zeroed)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b8790",
+  "file_offset": "0x7790",
+  "old": "00",
+  "new": "0f",
+  "reason": "entry NOP 0f->0f (was 00)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b8795",
+  "file_offset": "0x7795",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b8815",
+  "file_offset": "0x7815",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b8e40",
+  "file_offset": "0x7e40",
+  "old": "00",
+  "new": "41",
+  "reason": "entry push r15 41 was 00",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b9180",
+  "file_offset": "0x8180",
+  "old": "00",
+  "new": "0f",
+  "reason": "entry NOP 0f->0f (was 00)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b9185",
+  "file_offset": "0x8185",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b9300",
+  "file_offset": "0x8300",
+  "old": "00",
+  "new": "0f",
+  "reason": "entry NOP 0f->0f (was 00)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b9305",
+  "file_offset": "0x8305",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b9400",
+  "file_offset": "0x8400",
+  "old": "00",
+  "new": "0f",
+  "reason": "entry NOP 0f->0f (was 00)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b9405",
+  "file_offset": "0x8405",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b9635",
+  "file_offset": "0x8635",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b96e5",
+  "file_offset": "0x86e5",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b9780",
+  "file_offset": "0x8780",
+  "old": "00",
+  "new": "0f",
+  "reason": "entry NOP 0f->0f (was 00)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b9785",
+  "file_offset": "0x8785",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b9da5",
+  "file_offset": "0x8da5",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02b9dc5",
+  "file_offset": "0x8dc5",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02ba0d5",
+  "file_offset": "0x90d5",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02ba1d0",
+  "file_offset": "0x91d0",
+  "old": "00",
+  "new": "0f",
+  "reason": "entry NOP 0f->0f (was 00)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02ba1d5",
+  "file_offset": "0x91d5",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02ba570",
+  "file_offset": "0x9570",
+  "old": "00",
+  "new": "0f",
+  "reason": "entry NOP 0f->0f (was 00)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02ba575",
+  "file_offset": "0x9575",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02ba910",
+  "file_offset": "0x9910",
+  "old": "00",
+  "new": "0f",
+  "reason": "entry NOP 0f->0f (was 00)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02ba915",
+  "file_offset": "0x9915",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02bacc0",
+  "file_offset": "0x9cc0",
+  "old": "00",
+  "new": "41",
+  "reason": "entry push r15 41 was 00",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02bb000",
+  "file_offset": "0xa000",
+  "old": "00",
+  "new": "41",
+  "reason": "entry push r15 41 was 00",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02bb355",
+  "file_offset": "0xa355",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02bb490",
+  "file_offset": "0xa490",
+  "old": "00",
+  "new": "0f",
+  "reason": "entry NOP 0f->0f (was 00)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02bb495",
+  "file_offset": "0xa495",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02bbc05",
+  "file_offset": "0xac05",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02bbd50",
+  "file_offset": "0xad50",
+  "old": "00",
+  "new": "41",
+  "reason": "entry push r15 41 was 00",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02bc100",
+  "file_offset": "0xb100",
+  "old": "00",
+  "new": "0f",
+  "reason": "entry NOP 0f->0f (was 00)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02bc105",
+  "file_offset": "0xb105",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02bc285",
+  "file_offset": "0xb285",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02bc7d5",
+  "file_offset": "0xb7d5",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02bcd15",
+  "file_offset": "0xbd15",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02bd1a0",
+  "file_offset": "0xc1a0",
+  "old": "00",
+  "new": "0f",
+  "reason": "entry NOP 0f->0f (was 00)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02bd1a5",
+  "file_offset": "0xc1a5",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02bd615",
+  "file_offset": "0xc615",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02bd7d0",
+  "file_offset": "0xc7d0",
+  "old": "00",
+  "new": "0f",
+  "reason": "entry NOP 0f->0f (was 00)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02bd7d5",
+  "file_offset": "0xc7d5",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02bdd10",
+  "file_offset": "0xcd10",
+  "old": "00",
+  "new": "41",
+  "reason": "entry push r15 41 was 00",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02be100",
+  "file_offset": "0xd100",
+  "old": "00",
+  "new": "41",
+  "reason": "entry push r15 41 was 00",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02be4d0",
+  "file_offset": "0xd4d0",
+  "old": "00",
+  "new": "0f",
+  "reason": "entry NOP 0f->0f (was 00)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02be4d5",
+  "file_offset": "0xd4d5",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02bea55",
+  "file_offset": "0xda55",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02bf0d5",
+  "file_offset": "0xe0d5",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02bf615",
+  "file_offset": "0xe615",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02bfa40",
+  "file_offset": "0xea40",
+  "old": "00",
+  "new": "0f",
+  "reason": "entry NOP 0f->0f (was 00)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02bfa45",
+  "file_offset": "0xea45",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02bfef5",
+  "file_offset": "0xeef5",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02c0445",
+  "file_offset": "0xf445",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02c0fc0",
+  "file_offset": "0xffc0",
+  "old": "00",
+  "new": "0f",
+  "reason": "entry NOP 0f->0f (was 00)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02c0fc5",
+  "file_offset": "0xffc5",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02c1275",
+  "file_offset": "0x10275",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02c1480",
+  "file_offset": "0x10480",
+  "old": "00",
+  "new": "0f",
+  "reason": "entry NOP 0f->0f (was 00)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02c1485",
+  "file_offset": "0x10485",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02c1e80",
+  "file_offset": "0x10e80",
+  "old": "00",
+  "new": "0f",
+  "reason": "entry NOP 0f->0f (was 00)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02c1e85",
+  "file_offset": "0x10e85",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02c1fb0",
+  "file_offset": "0x10fb0",
+  "old": "00",
+  "new": "0f",
+  "reason": "entry NOP 0f->0f (was 00)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02c1fb5",
+  "file_offset": "0x10fb5",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02c20e5",
+  "file_offset": "0x110e5",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02c26f5",
+  "file_offset": "0x116f5",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02c2850",
+  "file_offset": "0x11850",
+  "old": "00",
+  "new": "0f",
+  "reason": "entry NOP 0f->0f (was 00)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02c2855",
+  "file_offset": "0x11855",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02c28c0",
+  "file_offset": "0x118c0",
+  "old": "00",
+  "new": "0f",
+  "reason": "entry NOP 0f->0f (was 00)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02c28c5",
+  "file_offset": "0x118c5",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02c2a40",
+  "file_offset": "0x11a40",
+  "old": "00",
+  "new": "41",
+  "reason": "entry push r15 41 was 00",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02c39d0",
+  "file_offset": "0x129d0",
+  "old": "00",
+  "new": "0f",
+  "reason": "entry NOP 0f->0f (was 00)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02c39d5",
+  "file_offset": "0x129d5",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02c3c20",
+  "file_offset": "0x12c20",
+  "old": "00",
+  "new": "41",
+  "reason": "entry push r15 41 was 00",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02c4175",
+  "file_offset": "0x13175",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02c47f5",
+  "file_offset": "0x137f5",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02c4f80",
+  "file_offset": "0x13f80",
+  "old": "00",
+  "new": "0f",
+  "reason": "entry NOP 0f->0f (was 00)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02c4f85",
+  "file_offset": "0x13f85",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02c5090",
+  "file_offset": "0x14090",
+  "old": "00",
+  "new": "41",
+  "reason": "entry push r15 41 was 00",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02c55d5",
+  "file_offset": "0x145d5",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02c6125",
+  "file_offset": "0x15125",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02c6355",
+  "file_offset": "0x15355",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02c6fe5",
+  "file_offset": "0x15fe5",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02c7950",
+  "file_offset": "0x16950",
+  "old": "00",
+  "new": "41",
+  "reason": "entry push r15 41 was 00",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02c84d0",
+  "file_offset": "0x174d0",
+  "old": "00",
+  "new": "41",
+  "reason": "entry push r15 41 was 00",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02c9b75",
+  "file_offset": "0x18b75",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02ca265",
+  "file_offset": "0x19265",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02ca275",
+  "file_offset": "0x19275",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02ca285",
+  "file_offset": "0x19285",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02ca2e5",
+  "file_offset": "0x192e5",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02ca485",
+  "file_offset": "0x19485",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02ca650",
+  "file_offset": "0x19650",
+  "old": "00",
+  "new": "0f",
+  "reason": "entry NOP 0f->0f (was 00)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02ca655",
+  "file_offset": "0x19655",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02ca855",
+  "file_offset": "0x19855",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cb255",
+  "file_offset": "0x1a255",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cb2b5",
+  "file_offset": "0x1a2b5",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cb2d0",
+  "file_offset": "0x1a2d0",
+  "old": "00",
+  "new": "0f",
+  "reason": "entry NOP 0f->0f (was 00)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cb2d5",
+  "file_offset": "0x1a2d5",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cb2f5",
+  "file_offset": "0x1a2f5",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cb310",
+  "file_offset": "0x1a310",
+  "old": "00",
+  "new": "0f",
+  "reason": "entry NOP 0f->0f (was 00)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cb315",
+  "file_offset": "0x1a315",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cb365",
+  "file_offset": "0x1a365",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cb395",
+  "file_offset": "0x1a395",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cb39d",
+  "file_offset": "0x1a39d",
+  "old": "00",
+  "new": "48",
+  "reason": "test rdi,rdi",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cb3c5",
+  "file_offset": "0x1a3c5",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cb3cd",
+  "file_offset": "0x1a3cd",
+  "old": "00",
+  "new": "48",
+  "reason": "test rsi,rsi mod_kset null check",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cb3e6",
+  "file_offset": "0x1a3e6",
+  "old": "00",
+  "new": "31",
+  "reason": "xor esi,esi init mod_name NULL",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cb40b",
+  "file_offset": "0x1a40b",
+  "old": "00",
+  "new": "48",
+  "reason": "cmp rbx,rcx module text base",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cb417",
+  "file_offset": "0x1a417",
+  "old": "00",
+  "new": "48",
+  "reason": "add rdx,0x18 mod->name",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cb450",
+  "file_offset": "0x1a450",
+  "old": "00",
+  "new": "0f",
+  "reason": "entry NOP 0f->0f (was 00)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cb455",
+  "file_offset": "0x1a455",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cb479",
+  "file_offset": "0x1a479",
+  "old": "00",
+  "new": "bf",
+  "reason": "mov edi,0xdbba0 timeout",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cb4a7",
+  "file_offset": "0x1a4a7",
+  "old": "00",
+  "new": "48",
+  "reason": "cmp rax,-4096 REX",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cb4aa",
+  "file_offset": "0x1a4aa",
+  "old": "00",
+  "new": "f0",
+  "reason": "cmp rax,-4096 imm",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cb4b3",
+  "file_offset": "0x1a4b3",
+  "old": "00",
+  "new": "48",
+  "reason": "mov rax,[rax+0xb0] REX",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cb4c3",
+  "file_offset": "0x1a4c3",
+  "old": "00",
+  "new": "48",
+  "reason": "cmp rax,-4096 REX",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cb4c6",
+  "file_offset": "0x1a4c6",
+  "old": "00",
+  "new": "f0",
+  "reason": "cmp rax,-4096 imm",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cb4cf",
+  "file_offset": "0x1a4cf",
+  "old": "00",
+  "new": "48",
+  "reason": "mov rbp,[rax+0x38] REX",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cb4da",
+  "file_offset": "0x1a4da",
+  "old": "00",
+  "new": "48",
+  "reason": "mov rdi,rbp REX",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cb4ea",
+  "file_offset": "0x1a4ea",
+  "old": "00",
+  "new": "31",
+  "reason": "xor esi,esi",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cb4fb",
+  "file_offset": "0x1a4fb",
+  "old": "00",
+  "new": "48",
+  "reason": "test rax,rax sct",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cb504",
+  "file_offset": "0x1a504",
+  "old": "00",
+  "new": "48",
+  "reason": "mov rdx,[ckt] REX",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cb50b",
+  "file_offset": "0x1a50b",
+  "old": "00",
+  "new": "48",
+  "reason": "test rdx,rdx",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cb514",
+  "file_offset": "0x1a514",
+  "old": "00",
+  "new": "49",
+  "reason": "mov r13, imm",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cb52a",
+  "file_offset": "0x1a52a",
+  "old": "00",
+  "new": "eb",
+  "reason": "jmp short",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cb537",
+  "file_offset": "0x1a537",
+  "old": "00",
+  "new": "0f",
+  "reason": "je opcode",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cb53b",
+  "file_offset": "0x1a53b",
+  "old": "e8",
+  "new": "00",
+  "reason": "je disp byte",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cb544",
+  "file_offset": "0x1a544",
+  "old": "00",
+  "new": "48",
+  "reason": "mov rdx,[ckt] REX",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cb54b",
+  "file_offset": "0x1a54b",
+  "old": "00",
+  "new": "48",
+  "reason": "mov rbp,[sct+rbx*8] REX",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cb562",
+  "file_offset": "0x1a562",
+  "old": "00",
+  "new": "48",
+  "reason": "test rdi,rdi mod_lock",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cb573",
+  "file_offset": "0x1a573",
+  "old": "00",
+  "new": "48",
+  "reason": "mov rdi,rbp REX",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cb584",
+  "file_offset": "0x1a584",
+  "old": "00",
+  "new": "48",
+  "reason": "mov rdi,[g_trace_ring] REX",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cb58b",
+  "file_offset": "0x1a58b",
+  "old": "00",
+  "new": "be",
+  "reason": "mov esi,0x58",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cb5b0",
+  "file_offset": "0x1a5b0",
+  "old": "00",
+  "new": "ff",
+  "reason": "call rax smith_ktime_get_real_ns",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cb5c9",
+  "file_offset": "0x1a5c9",
+  "old": "00",
+  "new": "48",
+  "reason": "cmp rbp,-4096 REX",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cb5d6",
+  "file_offset": "0x1a5d6",
+  "old": "00",
+  "new": "49",
+  "reason": "lea rdi,[r14+0x20] REX",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cb5ed",
+  "file_offset": "0x1a5ed",
+  "old": "00",
+  "new": "38",
+  "reason": "event type 0x380000",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cb5fa",
+  "file_offset": "0x1a5fa",
+  "old": "00",
+  "new": "e8",
+  "reason": "call tb_unlock_commit",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cb606",
+  "file_offset": "0x1a606",
+  "old": "00",
+  "new": "48",
+  "reason": "test rdi,rdi mod_lock",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cb61f",
+  "file_offset": "0x1a61f",
+  "old": "00",
+  "new": "0f",
+  "reason": "jne loop opcode",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cb62c",
+  "file_offset": "0x1a62c",
+  "old": "00",
+  "new": "48",
+  "reason": "test rax,rax mod_kset",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cb635",
+  "file_offset": "0x1a635",
+  "old": "00",
+  "new": "48",
+  "reason": "mov rdi,[mod_lock]",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cb63c",
+  "file_offset": "0x1a63c",
+  "old": "00",
+  "new": "48",
+  "reason": "test rdi,rdi",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cb64d",
+  "file_offset": "0x1a64d",
+  "old": "00",
+  "new": "48",
+  "reason": "lea rdi,[mod_kset+0x10]",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cb65d",
+  "file_offset": "0x1a65d",
+  "old": "00",
+  "new": "48",
+  "reason": "mov rax,[rdx] list head",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cb69e",
+  "file_offset": "0x1a69e",
+  "old": "00",
+  "new": "48",
+  "reason": "test rax,rax mod_find_module",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cb6b3",
+  "file_offset": "0x1a6b3",
+  "old": "00",
+  "new": "48",
+  "reason": "test rax,rax find_module result",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cb6c3",
+  "file_offset": "0x1a6c3",
+  "old": "00",
+  "new": "be",
+  "reason": "mov esi,0x58 event size",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cb6c4",
+  "file_offset": "0x1a6c4",
+  "old": "54",
+  "new": "58",
+  "reason": "mov esi imm 0x58",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cb6e8",
+  "file_offset": "0x1a6e8",
+  "old": "00",
+  "new": "ff",
+  "reason": "call rax smith_ktime_get_real_ns",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cb709",
+  "file_offset": "0x1a709",
+  "old": "00",
+  "new": "48",
+  "reason": "mov [rbp+0x10],rax",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cb716",
+  "file_offset": "0x1a716",
+  "old": "00",
+  "new": "49",
+  "reason": "cmp r12,-4096 REX.B",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cb723",
+  "file_offset": "0x1a723",
+  "old": "00",
+  "new": "48",
+  "reason": "lea rdi,[rbp+0x1c]",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cb743",
+  "file_offset": "0x1a743",
+  "old": "00",
+  "new": "e8",
+  "reason": "call tb_unlock_commit",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cb753",
+  "file_offset": "0x1a753",
+  "old": "00",
+  "new": "48",
+  "reason": "lea rbx,[rax-8]",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cb771",
+  "file_offset": "0x1a771",
+  "old": "00",
+  "new": "48",
+  "reason": "test rdi,rdi mod_lock",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cb782",
+  "file_offset": "0x1a782",
+  "old": "00",
+  "new": "48",
+  "reason": "test rdx,rdx mod_kset",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cb7b5",
+  "file_offset": "0x1a7b5",
+  "old": "00",
+  "new": "48",
+  "reason": "mov rax,rbp index",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cb7e6",
+  "file_offset": "0x1a7e6",
+  "old": "00",
+  "new": "ff",
+  "reason": "call rax ckt",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cb7f6",
+  "file_offset": "0x1a7f6",
+  "old": "00",
+  "new": "48",
+  "reason": "test rdi,rdi mod_lock",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cb807",
+  "file_offset": "0x1a807",
+  "old": "00",
+  "new": "48",
+  "reason": "mov rdi,rbx isr addr",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cb818",
+  "file_offset": "0x1a818",
+  "old": "00",
+  "new": "48",
+  "reason": "mov rdi,[mod_lock]",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cb81f",
+  "file_offset": "0x1a81f",
+  "old": "00",
+  "new": "be",
+  "reason": "mov esi,0x58 event size",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cb844",
+  "file_offset": "0x1a844",
+  "old": "00",
+  "new": "ff",
+  "reason": "call rax smith_ktime",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cb85c",
+  "file_offset": "0x1a85c",
+  "old": "00",
+  "new": "48",
+  "reason": "mov [r12+0x10],rax",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cb89e",
+  "file_offset": "0x1a89e",
+  "old": "00",
+  "new": "e8",
+  "reason": "call tb_unlock_commit",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cb8aa",
+  "file_offset": "0x1a8aa",
+  "old": "00",
+  "new": "48",
+  "reason": "test rdi,rdi mod_lock",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cb8f1",
+  "file_offset": "0x1a8f1",
+  "old": "00",
+  "new": "be",
+  "reason": "mov esi,0x58",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cb916",
+  "file_offset": "0x1a916",
+  "old": "00",
+  "new": "ff",
+  "reason": "call rax smith_ktime",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cb960",
+  "file_offset": "0x1a960",
+  "old": "00",
+  "new": "be",
+  "reason": "mov esi,0x58 (correct insertion point; previous VA typo at 0x2cb95c)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cb985",
+  "file_offset": "0x1a985",
+  "old": "00",
+  "new": "ff",
+  "reason": "call rax smith_ktime",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cb99d",
+  "file_offset": "0x1a99d",
+  "old": "00",
+  "new": "48",
+  "reason": "mov [r12+0x10],rax",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cb9bb",
+  "file_offset": "0x1a9bb",
+  "old": "00",
+  "new": "48",
+  "reason": "test rdi,rdi mod_lock",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cb9cc",
+  "file_offset": "0x1a9cc",
+  "old": "00",
+  "new": "48",
+  "reason": "test rax,rax mod_find_module",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cb9ff",
+  "file_offset": "0x1a9ff",
+  "old": "00",
+  "new": "be",
+  "reason": "mov esi,0x58",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cba00",
+  "file_offset": "0x1aa00",
+  "old": "54",
+  "new": "58",
+  "reason": "mov esi imm 0x58",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cba4f",
+  "file_offset": "0x1aa4f",
+  "old": "00",
+  "new": "49",
+  "reason": "mov [r12+0x10],rax",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cba60",
+  "file_offset": "0x1aa60",
+  "old": "00",
+  "new": "41",
+  "reason": "mov dword [r12+0x18],0",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cba75",
+  "file_offset": "0x1aa75",
+  "old": "00",
+  "new": "48",
+  "reason": "test rdi,rdi mod_lock",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cbad0",
+  "file_offset": "0x1aad0",
+  "old": "00",
+  "new": "0f",
+  "reason": "entry NOP 0f->0f (was 00)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cbad5",
+  "file_offset": "0x1aad5",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cbadd",
+  "file_offset": "0x1aadd",
+  "old": "00",
+  "new": "48",
+  "reason": "test rax,rax",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cbb25",
+  "file_offset": "0x1ab25",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cbb2d",
+  "file_offset": "0x1ab2d",
+  "old": "00",
+  "new": "48",
+  "reason": "test rax,rax",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cbb85",
+  "file_offset": "0x1ab85",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cbbb5",
+  "file_offset": "0x1abb5",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cbbbd",
+  "file_offset": "0x1abbd",
+  "old": "00",
+  "new": "48",
+  "reason": "test rdi,rdi",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cbbc9",
+  "file_offset": "0x1abc9",
+  "old": "00",
+  "new": "31",
+  "reason": "xor edx,edx",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cbbe1",
+  "file_offset": "0x1abe1",
+  "old": "00",
+  "new": "48",
+  "reason": "cmp rdi,rax",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cbc00",
+  "file_offset": "0x1ac00",
+  "old": "00",
+  "new": "0f",
+  "reason": "entry NOP 0f",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cbc05",
+  "file_offset": "0x1ac05",
+  "old": "00",
+  "new": "90",
+  "reason": "NOP tail of entry",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cbc0d",
+  "file_offset": "0x1ac0d",
+  "old": "00",
+  "new": "48",
+  "reason": "test rdi,rdi",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cbc19",
+  "file_offset": "0x1ac19",
+  "old": "00",
+  "new": "31",
+  "reason": "xor edx,edx",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cbc31",
+  "file_offset": "0x1ac31",
+  "old": "00",
+  "new": "48",
+  "reason": "cmp rdi,rax",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cbc50",
+  "file_offset": "0x1ac50",
+  "old": "00",
+  "new": "0f",
+  "reason": "entry NOP 0f",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cbc55",
+  "file_offset": "0x1ac55",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cbc85",
+  "file_offset": "0x1ac85",
+  "old": "00",
+  "new": "4c",
+  "reason": "mov rdi,r12",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cbc94",
+  "file_offset": "0x1ac94",
+  "old": "00",
+  "new": "48",
+  "reason": "mov rsi,rax flags",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cbcf5",
+  "file_offset": "0x1acf5",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cbd19",
+  "file_offset": "0x1ad19",
+  "old": "00",
+  "new": "48",
+  "reason": "lea rbp,[lock]",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cbd20",
+  "file_offset": "0x1ad20",
+  "old": "00",
+  "new": "48",
+  "reason": "mov rdi,rbp",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cbd32",
+  "file_offset": "0x1ad32",
+  "old": "00",
+  "new": "48",
+  "reason": "mov rsi,rax flags",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cbd95",
+  "file_offset": "0x1ad95",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cbda1",
+  "file_offset": "0x1ada1",
+  "old": "00",
+  "new": "41",
+  "reason": "push r13 in rule_enum prologue",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cbdb6",
+  "file_offset": "0x1adb6",
+  "old": "00",
+  "new": "48",
+  "reason": "lea rdi format string for printk",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cbdcc",
+  "file_offset": "0x1adcc",
+  "old": "00",
+  "new": "48",
+  "reason": "test rbx,rbx hlist head",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cbe50",
+  "file_offset": "0x1ae50",
+  "old": "00",
+  "new": "0f",
+  "reason": "entry NOP 0f->0f (was 00)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cbe55",
+  "file_offset": "0x1ae55",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cbf05",
+  "file_offset": "0x1af05",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cbf1f",
+  "file_offset": "0x1af1f",
+  "old": "00",
+  "new": "48",
+  "reason": "sub rsp,0x18",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cbf32",
+  "file_offset": "0x1af32",
+  "old": "00",
+  "new": "48",
+  "reason": "test rbx,rbx",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cbf44",
+  "file_offset": "0x1af44",
+  "old": "00",
+  "new": "48",
+  "reason": "mov [rsp+0x10],rbx",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cbf5a",
+  "file_offset": "0x1af5a",
+  "old": "00",
+  "new": "44",
+  "reason": "movsx r13d,word [rax+0x68]",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cbf6f",
+  "file_offset": "0x1af6f",
+  "old": "00",
+  "new": "48",
+  "reason": "mov [rsp],rax",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cc03e",
+  "file_offset": "0x1b03e",
+  "old": "00",
+  "new": "e8",
+  "reason": "call read_unlock_irqrestore",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cc090",
+  "file_offset": "0x1b090",
+  "old": "00",
+  "new": "0f",
+  "reason": "entry NOP 0f->0f (was 00)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cc095",
+  "file_offset": "0x1b095",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cc09f",
+  "file_offset": "0x1b09f",
+  "old": "00",
+  "new": "41",
+  "reason": "push r14 in image_md5_enum prologue",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cc0c6",
+  "file_offset": "0x1b0c6",
+  "old": "00",
+  "new": "48",
+  "reason": "mov [rsp],rax save read_lock flags",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cc194",
+  "file_offset": "0x1b194",
+  "old": "00",
+  "new": "5b",
+  "reason": "pop rbx in image_md5_enum epilogue",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cc1b0",
+  "file_offset": "0x1b1b0",
+  "old": "00",
+  "new": "0f",
+  "reason": "entry NOP 0f->0f (was 00)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cc1b5",
+  "file_offset": "0x1b1b5",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cc1c9",
+  "file_offset": "0x1b1c9",
+  "old": "00",
+  "new": "53",
+  "reason": "push rbx in print_argv prologue",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cc1da",
+  "file_offset": "0x1b1da",
+  "old": "00",
+  "new": "48",
+  "reason": "mov [rsp],rax save flags",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cc27d",
+  "file_offset": "0x1b27d",
+  "old": "00",
+  "new": "e8",
+  "reason": "call read_unlock_irqrestore",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cc2a0",
+  "file_offset": "0x1b2a0",
+  "old": "00",
+  "new": "0f",
+  "reason": "entry NOP 0f->0f (was 00)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cc2a5",
+  "file_offset": "0x1b2a5",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cc2b9",
+  "file_offset": "0x1b2b9",
+  "old": "00",
+  "new": "53",
+  "reason": "push rbx in print_execve prologue",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cc2ca",
+  "file_offset": "0x1b2ca",
+  "old": "00",
+  "new": "48",
+  "reason": "mov [rsp],rax save flags",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cc36d",
+  "file_offset": "0x1b36d",
+  "old": "00",
+  "new": "e8",
+  "reason": "call read_unlock_irqrestore",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cc390",
+  "file_offset": "0x1b390",
+  "old": "00",
+  "new": "0f",
+  "reason": "entry NOP 0f->0f (was 00)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cc395",
+  "file_offset": "0x1b395",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cc39e",
+  "file_offset": "0x1b39e",
+  "old": "00",
+  "new": "53",
+  "reason": "push rbx in image_md5_check prologue",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cc3b9",
+  "file_offset": "0x1b3b9",
+  "old": "00",
+  "new": "48",
+  "reason": "test rcx,rcx image hash root",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cc475",
+  "file_offset": "0x1b475",
+  "old": "00",
+  "new": "90",
+  "reason": "entry 5-byte NOP tail 90 (0f1f440000 90)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cc4a2",
+  "file_offset": "0x1b4a2",
+  "old": "00",
+  "new": "89",
+  "reason": "mov ebx,edi (0x00->0x89), save cmd for 2nd switch",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cc4aa",
+  "file_offset": "0x1b4aa",
+  "old": "00",
+  "new": "83",
+  "reason": "cmp edi,0x64",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cc4b3",
+  "file_offset": "0x1b4b3",
+  "old": "00",
+  "new": "83",
+  "reason": "cmp edi,0x62",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cc4bc",
+  "file_offset": "0x1b4bc",
+  "old": "00",
+  "new": "0f",
+  "reason": "jne 0x2cd089",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cc4c2",
+  "file_offset": "0x1b4c2",
+  "old": "00",
+  "new": "0f",
+  "reason": "movzx eax,word [rsi]",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cc4cf",
+  "file_offset": "0x1b4cf",
+  "old": "00",
+  "new": "0f",
+  "reason": "movzx esi,ax",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cc4dc",
+  "file_offset": "0x1b4dc",
+  "old": "00",
+  "new": "39",
+  "reason": "cmp edx,esi (size vs len)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cc4e4",
+  "file_offset": "0x1b4e4",
+  "old": "00",
+  "new": "66",
+  "reason": "66 41 83 7c 24 02 04 cmp word [r12+2],4",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cc4f1",
+  "file_offset": "0x1b4f1",
+  "old": "00",
+  "new": "49",
+  "reason": "lea rax,[r12+0xc] items start",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cc514",
+  "file_offset": "0x1b514",
+  "old": "00",
+  "new": "8d",
+  "reason": "lea edx,[rdx+rcx+1] off+len+1",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cc520",
+  "file_offset": "0x1b520",
+  "old": "00",
+  "new": "8d",
+  "reason": "lea edi,[rdi+rcx+1] next+=len+1",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cc535",
+  "file_offset": "0x1b535",
+  "old": "00",
+  "new": "90",
+  "reason": "NOP alignment before allocation",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cc53e",
+  "file_offset": "0x1b53e",
+  "old": "00",
+  "new": "90",
+  "reason": "NOP 1-byte alignment before lea",
+  "confidence": "medium"
+ },
+ {
+  "va": "0xffffffffc02cc557",
+  "file_offset": "0x1b557",
+  "old": "00",
+  "new": "49",
+  "reason": "mov rax,[r12+4] id copy",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cc574",
+  "file_offset": "0x1b574",
+  "old": "00",
+  "new": "41",
+  "reason": "REX.B lea ebx,[r15+0x18] items base",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cc58d",
+  "file_offset": "0x1b58d",
+  "old": "00",
+  "new": "48",
+  "reason": "movsxd? 48 63 d0",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cc604",
+  "file_offset": "0x1b604",
+  "old": "00",
+  "new": "48",
+  "reason": "mov rcx,[rbx] reload next array for write",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cc626",
+  "file_offset": "0x1b626",
+  "old": "00",
+  "new": "7c",
+  "reason": "jl 0x2cc652 for cmd<0x44",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cc631",
+  "file_offset": "0x1b631",
+  "old": "00",
+  "new": "e8",
+  "reason": "call image_md5_enum 0x2cc090",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cc63d",
+  "file_offset": "0x1b63d",
+  "old": "00",
+  "new": "83",
+  "reason": "cmp edi,0x65",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cc646",
+  "file_offset": "0x1b646",
+  "old": "00",
+  "new": "e8",
+  "reason": "call rule_enum 0x2cbd90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cc652",
+  "file_offset": "0x1b652",
+  "old": "00",
+  "new": "83",
+  "reason": "cmp edi,0x41",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cc664",
+  "file_offset": "0x1b664",
+  "old": "00",
+  "new": "4c",
+  "reason": "lea r13,[rip+] md5 lock",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cc66b",
+  "file_offset": "0x1b66b",
+  "old": "00",
+  "new": "4c",
+  "reason": "mov rdi,r13",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cc67a",
+  "file_offset": "0x1b67a",
+  "old": "00",
+  "new": "41",
+  "reason": "mov r14d,eax save flags",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cc6b1",
+  "file_offset": "0x1b6b1",
+  "old": "00",
+  "new": "31",
+  "reason": "xor eax,eax compare loop",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cc6c6",
+  "file_offset": "0x1b6c6",
+  "old": "00",
+  "new": "41",
+  "reason": "movzx edx,[r12+rax+0x10]",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cc6f0",
+  "file_offset": "0x1b6f0",
+  "old": "00",
+  "new": "48",
+  "reason": "mov rbx,[rbx+8] list next",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cc6ff",
+  "file_offset": "0x1b6ff",
+  "old": "00",
+  "new": "48",
+  "reason": "mov rdi,[rip+kmalloc_caches]",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cc710",
+  "file_offset": "0x1b710",
+  "old": "00",
+  "new": "e8",
+  "reason": "call kmalloc_trace 56 bytes",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cc721",
+  "file_offset": "0x1b721",
+  "old": "00",
+  "new": "49",
+  "reason": "mov rdx,[r12] copy size",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cc72c",
+  "file_offset": "0x1b72c",
+  "old": "00",
+  "new": "4c",
+  "reason": "mov rdi,r13 lock arg",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cc75a",
+  "file_offset": "0x1b75a",
+  "old": "00",
+  "new": "4c",
+  "reason": "lea r8,[rip+list head]",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cc761",
+  "file_offset": "0x1b761",
+  "old": "00",
+  "new": "41",
+  "reason": "mov r14d,eax save flags",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cc76d",
+  "file_offset": "0x1b76d",
+  "old": "00",
+  "new": "4c",
+  "reason": "mov r9,[rbx+0x18] new hash size",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cc79a",
+  "file_offset": "0x1b79a",
+  "old": "00",
+  "new": "48",
+  "reason": "add rdi,0x28 (hash offset)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cc7b7",
+  "file_offset": "0x1b7b7",
+  "old": "00",
+  "new": "0f",
+  "reason": "movzx ecx,[rbx+rax]",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cc7d4",
+  "file_offset": "0x1b7d4",
+  "old": "00",
+  "new": "48",
+  "reason": "mov rdx,rax next node",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cc7ea",
+  "file_offset": "0x1b7ea",
+  "old": "00",
+  "new": "48",
+  "reason": "test rsi,rsi",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cc7f3",
+  "file_offset": "0x1b7f3",
+  "old": "00",
+  "new": "4b",
+  "reason": "lea rax,[r12+r14-1]",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cc809",
+  "file_offset": "0x1b809",
+  "old": "00",
+  "new": "48",
+  "reason": "sub rax,1",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cc871",
+  "file_offset": "0x1b871",
+  "old": "00",
+  "new": "0f",
+  "reason": "jg",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cc877",
+  "file_offset": "0x1b877",
+  "old": "00",
+  "new": "83",
+  "reason": "cmp ebx,0x4a",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cc880",
+  "file_offset": "0x1b880",
+  "old": "00",
+  "new": "83",
+  "reason": "cmp ebx,0x59",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cc889",
+  "file_offset": "0x1b889",
+  "old": "00",
+  "new": "4c",
+  "reason": "lea r13",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cc890",
+  "file_offset": "0x1b890",
+  "old": "00",
+  "new": "4c",
+  "reason": "mov rdi,r13",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cc8a2",
+  "file_offset": "0x1b8a2",
+  "old": "00",
+  "new": "41",
+  "reason": "mov r14d,eax",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cc8b4",
+  "file_offset": "0x1b8b4",
+  "old": "00",
+  "new": "48",
+  "reason": "test rbx,rbx",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cc8ca",
+  "file_offset": "0x1b8ca",
+  "old": "00",
+  "new": "48",
+  "reason": "mov rbx,[rbx+0x10]",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cc8df",
+  "file_offset": "0x1b8df",
+  "old": "00",
+  "new": "4c",
+  "reason": "mov rdi,r13",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cc8ee",
+  "file_offset": "0x1b8ee",
+  "old": "00",
+  "new": "48",
+  "reason": "mov rsi,rax flags for unlock",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cc8fa",
+  "file_offset": "0x1b8fa",
+  "old": "00",
+  "new": "49",
+  "reason": "mov rdx,[r12] id first 8B",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cc90c",
+  "file_offset": "0x1b90c",
+  "old": "00",
+  "new": "48",
+  "reason": "cmp rdx,[rbx+0x10]",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cc92d",
+  "file_offset": "0x1b92d",
+  "old": "00",
+  "new": "ad",
+  "reason": "LIST_POISON1 0xdead000000000100",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cc951",
+  "file_offset": "0x1b951",
+  "old": "00",
+  "new": "8b",
+  "reason": "mov eax,[rsi+0x18]",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cc95d",
+  "file_offset": "0x1b95d",
+  "old": "00",
+  "new": "83",
+  "reason": "cmp eax,0xa",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cc971",
+  "file_offset": "0x1b971",
+  "old": "00",
+  "new": "48",
+  "reason": "mov [rsi+0x10],rax psad->ip6s",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cc984",
+  "file_offset": "0x1b984",
+  "old": "00",
+  "new": "8b",
+  "reason": "mov eax,[rbp-0x34]",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cc9bd",
+  "file_offset": "0x1b9bd",
+  "old": "00",
+  "new": "39",
+  "reason": "cmp ecx,edx",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cca85",
+  "file_offset": "0x1ba85",
+  "old": "00",
+  "new": "eb",
+  "reason": "jmp 0x2cca8f (skip reload before first cmpxchg)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cca9b",
+  "file_offset": "0x1ba9b",
+  "old": "00",
+  "new": "4c",
+  "reason": "cmp rax,r13 cmpxchg loop",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02ccacc",
+  "file_offset": "0x1bacc",
+  "old": "00",
+  "new": "83",
+  "reason": "cmp ebx,0x7d",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02ccad5",
+  "file_offset": "0x1bad5",
+  "old": "00",
+  "new": "48",
+  "reason": "mov rsi,rbp",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02ccafc",
+  "file_offset": "0x1bafc",
+  "old": "00",
+  "new": "48",
+  "reason": "lea rsp,[rbp-0x30]",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02ccb1c",
+  "file_offset": "0x1bb1c",
+  "old": "00",
+  "new": "48",
+  "reason": "mov rdi,[rip+kmalloc_caches ptr]",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02ccb2d",
+  "file_offset": "0x1bb2d",
+  "old": "00",
+  "new": "e8",
+  "reason": "call kmalloc_trace",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02ccb3e",
+  "file_offset": "0x1bb3e",
+  "old": "00",
+  "new": "4c",
+  "reason": "mov [rax+0x18],r12 (node->data=data)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02ccb4c",
+  "file_offset": "0x1bb4c",
+  "old": "00",
+  "new": "e8",
+  "reason": "call strlen",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02ccb5e",
+  "file_offset": "0x1bb5e",
+  "old": "00",
+  "new": "4c",
+  "reason": "mov rdi,r13 (allowlist lock)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02ccb71",
+  "file_offset": "0x1bb71",
+  "old": "00",
+  "new": "48",
+  "reason": "mov rsi,rax flags",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02ccb7b",
+  "file_offset": "0x1bb7b",
+  "old": "00",
+  "new": "48",
+  "reason": "test rdx,rdx REX",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02ccb84",
+  "file_offset": "0x1bb84",
+  "old": "00",
+  "new": "48",
+  "reason": "mov rdi,[rbx+0x20]",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02ccbda",
+  "file_offset": "0x1bbda",
+  "old": "00",
+  "new": "01",
+  "reason": "add [limit],1 imm",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02ccc49",
+  "file_offset": "0x1bc49",
+  "old": "00",
+  "new": "e8",
+  "reason": "call 81cf0e00",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02ccc73",
+  "file_offset": "0x1bc73",
+  "old": "00",
+  "new": "48",
+  "reason": "mov rsi,rbp",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cccc2",
+  "file_offset": "0x1bcc2",
+  "old": "00",
+  "new": "e8",
+  "reason": "call kmalloc_trace 0xffffffff812dbff0",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cccd3",
+  "file_offset": "0x1bcd3",
+  "old": "00",
+  "new": "4c",
+  "reason": "mov [rax+0x18],r12",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02ccce1",
+  "file_offset": "0x1bce1",
+  "old": "00",
+  "new": "e8",
+  "reason": "call strlen 81cf3690",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cccf3",
+  "file_offset": "0x1bcf3",
+  "old": "00",
+  "new": "4c",
+  "reason": "mov rdi,r13 argv allowlist lock",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02ccd06",
+  "file_offset": "0x1bd06",
+  "old": "00",
+  "new": "48",
+  "reason": "mov rsi,rax flags",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02ccd10",
+  "file_offset": "0x1bd10",
+  "old": "00",
+  "new": "48",
+  "reason": "test rdx,rdx REX",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02ccd19",
+  "file_offset": "0x1bd19",
+  "old": "00",
+  "new": "48",
+  "reason": "mov rdi,[rbx+0x20]",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02ccd73",
+  "file_offset": "0x1bd73",
+  "old": "00",
+  "new": "01",
+  "reason": "add [limit],1 imm",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02ccdde",
+  "file_offset": "0x1bdde",
+  "old": "00",
+  "new": "4c",
+  "reason": "mov rdi,r13",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02ccdf0",
+  "file_offset": "0x1bdf0",
+  "old": "00",
+  "new": "49",
+  "reason": "mov [r15],rax hlist next",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cce03",
+  "file_offset": "0x1be03",
+  "old": "00",
+  "new": "4c",
+  "reason": "mov [list],r15 hlist head",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cce0a",
+  "file_offset": "0x1be0a",
+  "old": "00",
+  "new": "4c",
+  "reason": "mov rdi,r13 unlock",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cce26",
+  "file_offset": "0x1be26",
+  "old": "00",
+  "new": "48",
+  "reason": "mov rbx,[rbx+8] rbtree child",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cce5b",
+  "file_offset": "0x1be5b",
+  "old": "00",
+  "new": "4c",
+  "reason": "mov rdi,r13 write lock",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cce6d",
+  "file_offset": "0x1be6d",
+  "old": "00",
+  "new": "48",
+  "reason": "mov rsi,rax flags",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cce7f",
+  "file_offset": "0x1be7f",
+  "old": "00",
+  "new": "48",
+  "reason": "test rbx,rbx",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02ccea8",
+  "file_offset": "0x1bea8",
+  "old": "00",
+  "new": "48",
+  "reason": "mov rbx,[rbx+8]",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02ccebd",
+  "file_offset": "0x1bebd",
+  "old": "00",
+  "new": "48",
+  "reason": "mov [rsi+0x10],rax",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02ccf40",
+  "file_offset": "0x1bf40",
+  "old": "00",
+  "new": "eb",
+  "reason": "jmp 0x2ccf4a",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02ccf56",
+  "file_offset": "0x1bf56",
+  "old": "00",
+  "new": "4c",
+  "reason": "cmp rax,r13 cmpxchg loop",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02ccfb9",
+  "file_offset": "0x1bfb9",
+  "old": "00",
+  "new": "48",
+  "reason": "mov rdi,rbx",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02ccfc7",
+  "file_offset": "0x1bfc7",
+  "old": "00",
+  "new": "01",
+  "reason": "sub [limit],1 imm",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02ccff7",
+  "file_offset": "0x1bff7",
+  "old": "00",
+  "new": "48",
+  "reason": "mov rdi,rbx",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cd005",
+  "file_offset": "0x1c005",
+  "old": "00",
+  "new": "01",
+  "reason": "sub [limit],1 imm",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cd0b0",
+  "file_offset": "0x1c0b0",
+  "old": "00",
+  "new": "0f",
+  "reason": "entry NOP 0f->0f (was 00)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cd0b5",
+  "file_offset": "0x1c0b5",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cd785",
+  "file_offset": "0x1c785",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cd793",
+  "file_offset": "0x1c793",
+  "old": "00",
+  "new": "41",
+  "reason": "push r12 in image_md5_clear prologue",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cd7a6",
+  "file_offset": "0x1c7a6",
+  "old": "00",
+  "new": "48",
+  "reason": "mov rbp,rax save flags",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cd7b2",
+  "file_offset": "0x1c7b2",
+  "old": "00",
+  "new": "4c",
+  "reason": "mov r12,[rbx+0x10] left child",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cd970",
+  "file_offset": "0x1c970",
+  "old": "00",
+  "new": "0f",
+  "reason": "entry NOP 0f->0f (was 00)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cd975",
+  "file_offset": "0x1c975",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cdf50",
+  "file_offset": "0x1cf50",
+  "old": "00",
+  "new": "0f",
+  "reason": "entry NOP 0f->0f (was 00)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cdf55",
+  "file_offset": "0x1cf55",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cdf61",
+  "file_offset": "0x1cf61",
+  "old": "00",
+  "new": "41",
+  "reason": "push r12",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cdf74",
+  "file_offset": "0x1cf74",
+  "old": "00",
+  "new": "48",
+  "reason": "mov rbp,rax flags",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cdf80",
+  "file_offset": "0x1cf80",
+  "old": "00",
+  "new": "4c",
+  "reason": "mov r12,[rbx+0x10]",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02ce0e5",
+  "file_offset": "0x1d0e5",
+  "old": "00",
+  "new": "48",
+  "reason": "mov qword [rip+0x8530],0",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02ce104",
+  "file_offset": "0x1d104",
+  "old": "00",
+  "new": "48",
+  "reason": "mov rbp,rax flags",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02ce110",
+  "file_offset": "0x1d110",
+  "old": "00",
+  "new": "4c",
+  "reason": "mov r12,[rbx+0x10]",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02ce2c5",
+  "file_offset": "0x1d2c5",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02ce2d3",
+  "file_offset": "0x1d2d3",
+  "old": "00",
+  "new": "41",
+  "reason": "push r12 in del_all_exe prologue",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02ce2e6",
+  "file_offset": "0x1d2e6",
+  "old": "00",
+  "new": "48",
+  "reason": "mov rbp,rax save flags",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02ce2f2",
+  "file_offset": "0x1d2f2",
+  "old": "00",
+  "new": "4c",
+  "reason": "mov r12,[rbx+0x10] left child",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02ce2ff",
+  "file_offset": "0x1d2ff",
+  "old": "00",
+  "new": "4d",
+  "reason": "mov r14,[r12+0x10] left child",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02ce560",
+  "file_offset": "0x1d560",
+  "old": "00",
+  "new": "0f",
+  "reason": "entry NOP 0f->0f (was 00)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02ce565",
+  "file_offset": "0x1d565",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02ce573",
+  "file_offset": "0x1d573",
+  "old": "00",
+  "new": "41",
+  "reason": "push r12 in del_all_argv prologue",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02ce586",
+  "file_offset": "0x1d586",
+  "old": "00",
+  "new": "48",
+  "reason": "mov rbp,rax save flags",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02ce592",
+  "file_offset": "0x1d592",
+  "old": "00",
+  "new": "4c",
+  "reason": "mov r12,[rbx+0x10] left child",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02ce695",
+  "file_offset": "0x1d695",
+  "old": "00",
+  "new": "4d",
+  "reason": "mov r14,[r12+0x10] left child",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02ce800",
+  "file_offset": "0x1d800",
+  "old": "00",
+  "new": "0f",
+  "reason": "entry NOP 0f->0f (was 00)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02ce805",
+  "file_offset": "0x1d805",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02ce814",
+  "file_offset": "0x1d814",
+  "old": "00",
+  "new": "89",
+  "reason": "mov ebx,esi",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02ce882",
+  "file_offset": "0x1d882",
+  "old": "00",
+  "new": "83",
+  "reason": "cmp ebp,0x45",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02ce88b",
+  "file_offset": "0x1d88b",
+  "old": "00",
+  "new": "83",
+  "reason": "cmp ebp,0x43",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02ce894",
+  "file_offset": "0x1d894",
+  "old": "00",
+  "new": "83",
+  "reason": "cmp ebp,0x65",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02ce89d",
+  "file_offset": "0x1d89d",
+  "old": "00",
+  "new": "83",
+  "reason": "cmp ebp,0x52",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02ce8a6",
+  "file_offset": "0x1d8a6",
+  "old": "00",
+  "new": "83",
+  "reason": "cmp ebp,0x55",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02ce8ee",
+  "file_offset": "0x1d8ee",
+  "old": "00",
+  "new": "77",
+  "reason": "ja 0x2ce92c len>max",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02ce8fb",
+  "file_offset": "0x1d8fb",
+  "old": "00",
+  "new": "e8",
+  "reason": "call 0xffffffff812dc640 __kmalloc",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02ce9d5",
+  "file_offset": "0x1d9d5",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cea03",
+  "file_offset": "0x1da03",
+  "old": "00",
+  "new": "83",
+  "reason": "cmp ebx,0x71",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cea0c",
+  "file_offset": "0x1da0c",
+  "old": "00",
+  "new": "83",
+  "reason": "cmp ebx,0x6e",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cea15",
+  "file_offset": "0x1da15",
+  "old": "00",
+  "new": "48",
+  "reason": "mov rbp,rsi (buf)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cea21",
+  "file_offset": "0x1da21",
+  "old": "00",
+  "new": "83",
+  "reason": "cmp ebx,0x2b",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cea2a",
+  "file_offset": "0x1da2a",
+  "old": "00",
+  "new": "83",
+  "reason": "cmp ebx,0x61",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cea33",
+  "file_offset": "0x1da33",
+  "old": "00",
+  "new": "83",
+  "reason": "cmp ebx,0x43",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cea3c",
+  "file_offset": "0x1da3c",
+  "old": "00",
+  "new": "83",
+  "reason": "cmp ebx,0x52",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cea45",
+  "file_offset": "0x1da45",
+  "old": "00",
+  "new": "83",
+  "reason": "cmp ebx,0x55",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cea5c",
+  "file_offset": "0x1da5c",
+  "old": "00",
+  "new": "8d",
+  "reason": "lea eax,[rdi+0x2ff240bf] cmd-0x41",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cea7d",
+  "file_offset": "0x1da7d",
+  "old": "00",
+  "new": "83",
+  "reason": "and edi,0xffffffdf",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cea8c",
+  "file_offset": "0x1da8c",
+  "old": "00",
+  "new": "83",
+  "reason": "cmp ebx,0x4e",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cea95",
+  "file_offset": "0x1da95",
+  "old": "00",
+  "new": "65",
+  "reason": "mov rdx,gs pcpu_hot",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02ceaa3",
+  "file_offset": "0x1daa3",
+  "old": "00",
+  "new": "01",
+  "reason": "add [rdx+0xafc],1 preempt",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02ceaad",
+  "file_offset": "0x1daad",
+  "old": "00",
+  "new": "0f",
+  "reason": "stac 0f 01 cb",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02ceacb",
+  "file_offset": "0x1dacb",
+  "old": "00",
+  "new": "01",
+  "reason": "sub [rdx+0xafc],1",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cead5",
+  "file_offset": "0x1dad5",
+  "old": "00",
+  "new": "8b",
+  "reason": "mov ecx,[rsp+8] type",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02ceae7",
+  "file_offset": "0x1dae7",
+  "old": "00",
+  "new": "8b",
+  "reason": "mov eax,[rsp+0xc] nips",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02ceaf3",
+  "file_offset": "0x1daf3",
+  "old": "00",
+  "new": "3d",
+  "reason": "cmp eax,0xfffff",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02ceafe",
+  "file_offset": "0x1dafe",
+  "old": "00",
+  "new": "89",
+  "reason": "mov edx,eax (nips)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02ceb2d",
+  "file_offset": "0x1db2d",
+  "old": "20",
+  "new": "00",
+  "reason": "imm len high byte 0",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02ceb32",
+  "file_offset": "0x1db32",
+  "old": "20",
+  "new": "00",
+  "reason": "imm edi high byte 0",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02ceb48",
+  "file_offset": "0x1db48",
+  "old": "00",
+  "new": "48",
+  "reason": "test rdx,rdx REX.W",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02ceb51",
+  "file_offset": "0x1db51",
+  "old": "00",
+  "new": "83",
+  "reason": "add edi,1 opcode",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02ceb59",
+  "file_offset": "0x1db59",
+  "old": "00",
+  "new": "48",
+  "reason": "movsxd rdi,edi REX",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02ceb6d",
+  "file_offset": "0x1db6d",
+  "old": "00",
+  "new": "8b",
+  "reason": "mov ecx,[rsp+4] len",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02ceb86",
+  "file_offset": "0x1db86",
+  "old": "00",
+  "new": "01",
+  "reason": "add [rax+0xafc],1",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cebbb",
+  "file_offset": "0x1dbbb",
+  "old": "00",
+  "new": "01",
+  "reason": "sub [rax+0xafc],1",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cebc5",
+  "file_offset": "0x1dbc5",
+  "old": "00",
+  "new": "8b",
+  "reason": "mov edx,[rsp+4] len",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cebe6",
+  "file_offset": "0x1dbe6",
+  "old": "00",
+  "new": "48",
+  "reason": "add rsp,0x18 REX",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cec3f",
+  "file_offset": "0x1dc3f",
+  "old": "08",
+  "new": "00",
+  "reason": "imm 8 high byte 0",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cec44",
+  "file_offset": "0x1dc44",
+  "old": "08",
+  "new": "00",
+  "reason": "imm edi high byte 0",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cec66",
+  "file_offset": "0x1dc66",
+  "old": "00",
+  "new": "01",
+  "reason": "add [rdx+0xafc],1",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cec8a",
+  "file_offset": "0x1dc8a",
+  "old": "00",
+  "new": "01",
+  "reason": "sub [rdx+0xafc],1",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cec9a",
+  "file_offset": "0x1dc9a",
+  "old": "00",
+  "new": "77",
+  "reason": "ja errorout",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cecb2",
+  "file_offset": "0x1dcb2",
+  "old": "00",
+  "new": "01",
+  "reason": "sub [rdx+0xafc],1",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cecc5",
+  "file_offset": "0x1dcc5",
+  "old": "00",
+  "new": "e8",
+  "reason": "call strnlen_user",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02ced10",
+  "file_offset": "0x1dd10",
+  "old": "00",
+  "new": "0f",
+  "reason": "entry NOP 0f->0f (was 00)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02ced15",
+  "file_offset": "0x1dd15",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02ced95",
+  "file_offset": "0x1dd95",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cede0",
+  "file_offset": "0x1dde0",
+  "old": "00",
+  "new": "0f",
+  "reason": "entry NOP 0f->0f (was 00)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cede5",
+  "file_offset": "0x1dde5",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cee75",
+  "file_offset": "0x1de75",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cee85",
+  "file_offset": "0x1de85",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cee95",
+  "file_offset": "0x1de95",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cf495",
+  "file_offset": "0x1e495",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cf4e5",
+  "file_offset": "0x1e4e5",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cf510",
+  "file_offset": "0x1e510",
+  "old": "00",
+  "new": "0f",
+  "reason": "entry NOP 0f->0f (was 00)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cf515",
+  "file_offset": "0x1e515",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cf595",
+  "file_offset": "0x1e595",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cf5f5",
+  "file_offset": "0x1e5f5",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cf655",
+  "file_offset": "0x1e655",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cf6a0",
+  "file_offset": "0x1e6a0",
+  "old": "00",
+  "new": "0f",
+  "reason": "entry NOP 0f->0f (was 00)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cf6a5",
+  "file_offset": "0x1e6a5",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cf755",
+  "file_offset": "0x1e755",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cf7d0",
+  "file_offset": "0x1e7d0",
+  "old": "00",
+  "new": "0f",
+  "reason": "entry NOP 0f->0f (was 00)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cf7d5",
+  "file_offset": "0x1e7d5",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cf8a0",
+  "file_offset": "0x1e8a0",
+  "old": "00",
+  "new": "0f",
+  "reason": "entry NOP 0f->0f (was 00)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cf8a5",
+  "file_offset": "0x1e8a5",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cf975",
+  "file_offset": "0x1e975",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cf9c5",
+  "file_offset": "0x1e9c5",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cfa15",
+  "file_offset": "0x1ea15",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cfa85",
+  "file_offset": "0x1ea85",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cfb20",
+  "file_offset": "0x1eb20",
+  "old": "00",
+  "new": "0f",
+  "reason": "entry NOP 0f->0f (was 00)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cfb25",
+  "file_offset": "0x1eb25",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cfe05",
+  "file_offset": "0x1ee05",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cfe60",
+  "file_offset": "0x1ee60",
+  "old": "00",
+  "new": "0f",
+  "reason": "entry NOP 0f->0f (was 00)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cfe65",
+  "file_offset": "0x1ee65",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cfef0",
+  "file_offset": "0x1eef0",
+  "old": "00",
+  "new": "0f",
+  "reason": "entry NOP 0f->0f (was 00)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cfef5",
+  "file_offset": "0x1eef5",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cff25",
+  "file_offset": "0x1ef25",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02cff45",
+  "file_offset": "0x1ef45",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02d0065",
+  "file_offset": "0x1f065",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02d0105",
+  "file_offset": "0x1f105",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02d0190",
+  "file_offset": "0x1f190",
+  "old": "00",
+  "new": "0f",
+  "reason": "entry NOP 0f->0f (was 00)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02d0195",
+  "file_offset": "0x1f195",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02d01f5",
+  "file_offset": "0x1f1f5",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02d0275",
+  "file_offset": "0x1f275",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02d02e0",
+  "file_offset": "0x1f2e0",
+  "old": "00",
+  "new": "0f",
+  "reason": "entry NOP 0f->0f (was 00)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02d02e5",
+  "file_offset": "0x1f2e5",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02d0310",
+  "file_offset": "0x1f310",
+  "old": "00",
+  "new": "0f",
+  "reason": "entry NOP 0f->0f (was 00)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02d0315",
+  "file_offset": "0x1f315",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02d03b5",
+  "file_offset": "0x1f3b5",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02d03f5",
+  "file_offset": "0x1f3f5",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02d0435",
+  "file_offset": "0x1f435",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02d0495",
+  "file_offset": "0x1f495",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02d04e5",
+  "file_offset": "0x1f4e5",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02d04f5",
+  "file_offset": "0x1f4f5",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02d05c5",
+  "file_offset": "0x1f5c5",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02d0635",
+  "file_offset": "0x1f635",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02d0685",
+  "file_offset": "0x1f685",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02d06b9",
+  "file_offset": "0x1f6b9",
+  "old": "00",
+  "new": "eb",
+  "reason": "jmp first strcmp at 0x2d06cb",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02d06f0",
+  "file_offset": "0x1f6f0",
+  "old": "00",
+  "new": "0f",
+  "reason": "entry NOP 0f->0f (was 00)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02d06f5",
+  "file_offset": "0x1f6f5",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02d0770",
+  "file_offset": "0x1f770",
+  "old": "00",
+  "new": "8b",
+  "reason": "mov esi,[nr_cpu_ids]",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02d0790",
+  "file_offset": "0x1f790",
+  "old": "00",
+  "new": "0f",
+  "reason": "entry NOP 0f->0f (was 00)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02d0795",
+  "file_offset": "0x1f795",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02d0a35",
+  "file_offset": "0x1fa35",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02d0a90",
+  "file_offset": "0x1fa90",
+  "old": "00",
+  "new": "0f",
+  "reason": "entry NOP 0f->0f (was 00)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02d0a95",
+  "file_offset": "0x1fa95",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02d0ba5",
+  "file_offset": "0x1fba5",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02d0bd5",
+  "file_offset": "0x1fbd5",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02d0c30",
+  "file_offset": "0x1fc30",
+  "old": "00",
+  "new": "0f",
+  "reason": "entry NOP 0f->0f (was 00)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02d0c35",
+  "file_offset": "0x1fc35",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02d0c95",
+  "file_offset": "0x1fc95",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02d0ca0",
+  "file_offset": "0x1fca0",
+  "old": "00",
+  "new": "0f",
+  "reason": "entry NOP 0f->0f (was 00)",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02d0ca5",
+  "file_offset": "0x1fca5",
+  "old": "00",
+  "new": "90",
+  "reason": "entry NOP tail 00->90",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02d0cb0",
+  "file_offset": "0x1fcb0",
+  "old": "00",
+  "new": "55",
+  "reason": "push rbp",
+  "confidence": "high"
+ },
+ {
+  "va": "0xffffffffc02d0cb9",
+  "file_offset": "0x1fcb9",
+  "old": "00",
+  "new": "48",
+  "reason": "lea rbp,[rbx-0x20] REX",
+  "confidence": "high"
+ }
+]
