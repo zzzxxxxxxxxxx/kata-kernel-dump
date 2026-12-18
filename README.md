@@ -5,7 +5,7 @@
 ## 仓库索引
 
 - [poc/kdump.c](</home/zzx/projects/kata-kernel-dump/poc/kdump.c>)：基于 CVE-2026-23111 的快速任意读 dump 工具（内核全段 + 已加载模块）。
-- [target_dump/analysis/README.md](</home/zzx/projects/kata-kernel-dump/target_dump/analysis/README.md>)：目标内核四个厂商组件（Elkeid、HPVS、fmmap、dev_pagemap_lazy）的分析索引；[OPEN_SOURCE_CHECK.md](</home/zzx/projects/kata-kernel-dump/target_dump/analysis/OPEN_SOURCE_CHECK.md>) 为开源来源核查。
+- [target_dump/analysis/README.md](</home/zzx/projects/kata-kernel-dump/target_dump/analysis/README.md>)：目标内核四个厂商组件（Elkeid、HPVS、fmmap、dev_pagemap_lazy）的分析索引。
 - [target_dump/analysis/devpagemap/DEVPAGEMAP_LAZY_PORT.md](</home/zzx/projects/kata-kernel-dump/target_dump/analysis/devpagemap/DEVPAGEMAP_LAZY_PORT.md>)：`dev_pagemap_lazy` 主线移植、QEMU 测试结果与目标收益测算；补丁：[dev_pagemap_lazy_6.6.95.patch](</home/zzx/projects/kata-kernel-dump/dev_pagemap_lazy_6.6.95.patch>)。
 > 大型原始 dump（`target_dump/direct.bin`）与干净 BTF（`target_dump/btf_sysfs.bin`）保留在本地工作区，已由 `.gitignore` 排除，不纳入 git。
 
@@ -101,8 +101,6 @@ Marker 自动选择：`/proc/version` 含 `bck.4` / `-amd64` / `Debian` 时使�
 - **HPVS**：内部 FUSE/virtiofs/vduse/PFS 存储虚拟化 + 热升级框架（未发现公开来源）。
 - **fmmap / virtio_fmmap**：内部跨进程页映射与自定义 virtio 驱动（18 条字节修复，报告记录了多处安全缺陷）。
 - **dev_pagemap_lazy**：内建 FS_DAX/virtio_pmem 懒 vmemmap 扩展（63 条字节修复）。
-
-开源来源核查见 [target_dump/analysis/OPEN_SOURCE_CHECK.md](</home/zzx/projects/kata-kernel-dump/target_dump/analysis/OPEN_SOURCE_CHECK.md>)。
 
 ## 4. `dev_pagemap_lazy` 主线移植
 

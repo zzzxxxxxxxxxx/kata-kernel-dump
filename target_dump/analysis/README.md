@@ -2,9 +2,7 @@
 
 分析对象：`6.6.95.bck.4-rc6-amd64`（GCC 12.2.0，ByteDance STE-Kernel）内建/外挂组件。原始 dump 未修改，所有修复产物、符号恢复、合成 ELF 与反编译均在各子目录中。
 
-## 开源来源核查
-
-详细核查与检索限制见 [OPEN_SOURCE_CHECK.md](</home/zzx/projects/kata-kernel-dump/target_dump/analysis/OPEN_SOURCE_CHECK.md>)：
+## 组件来源
 
 - **Elkeid**：确认是开源 ByteDance Elkeid（`bytedance/Elkeid` / `pandaychen/elkeid_fork` v1.9.1.9 fork）的定制版，有目标定制点（`trace_instance` 0x90 字节、`'O'` 调试分支、`CAP_SYS_MODULE` + comm 白名单、KMP next 表、版本串字面量 `LKM_VERSION`）。
 - **HPVS**：未发现公开项目；源码路径指向 ByteDance 内部 `bytevs/HPVS`，底层含 Linux FUSE/vduse/vringh/virtio_ring 移植代码，但 HPVS 主体与热升级 proxy 无公开来源。此前“华为 HPVS”无字符串依据，已更正。
