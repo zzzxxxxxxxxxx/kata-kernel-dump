@@ -1,6 +1,6 @@
 # HPvS 模块行为分析与损坏字节修复报告（hpvs_030507 / hpvs_proxy）
 
-目标：内核 6.6.95.bck.4-rc6-amd64（GCC 12.2.0）中的两个 ByteDance 内部 bytevs/HPVS 厂商模块 `hpvs_030507` 与 `hpvs_proxy`（源码路径 `/data.system.ste.virtualization.bytevs_1.0.0.373`；公开渠道未检索到对应开源项目，来源核查见 [OPEN_SOURCE_CHECK.md](</home/zzx/projects/kata-kernel-dump/target_dump/analysis/OPEN_SOURCE_CHECK.md>)）；日志前缀 `hpvs-3.5.7` / `hpvs-proxy-3.5.7`，符号版本 30507 = 3.5.7）。本报告基于 CPU 执行语义无依赖的静态字节分析、模块自身 `core_kallsyms` 符号恢复、损坏字节原位修补、合成带符号 ELF 与 rizin 0.9.1 + rz-ghidra 0.9.0-1.1 反编译。**全程未调用 `mcp__rea__*`，未使用 `objdump`，未修改原始 dump。**
+目标：内核 6.6.95.bck.4-rc6-amd64（GCC 12.2.0）中的两个 ByteDance 内部 bytevs/HPVS 厂商模块 `hpvs_030507` 与 `hpvs_proxy`（源码路径 `/data.system.ste.virtualization.bytevs_1.0.0.373`；公开渠道未检索到对应开源项目）；日志前缀 `hpvs-3.5.7` / `hpvs-proxy-3.5.7`，符号版本 30507 = 3.5.7）。本报告基于 CPU 执行语义无依赖的静态字节分析、模块自身 `core_kallsyms` 符号恢复、损坏字节原位修补、合成带符号 ELF 与 rizin 0.9.1 + rz-ghidra 0.9.0-1.1 反编译。**全程未调用 `mcp__rea__*`，未使用 `objdump`，未修改原始 dump。**
 
 输出目录：`target_dump/analysis/hpvs/`。
 
