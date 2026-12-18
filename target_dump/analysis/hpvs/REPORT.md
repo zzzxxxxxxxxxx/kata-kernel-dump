@@ -219,7 +219,7 @@
 - 新字节分布：`0x48` 49，`0x90` 46，`0x44` 21，`0x0f` 20，`0x65` 19，`0xc7` 14，`0x8b` 9，`0xe8` 8，`0x85` 7，`0xbe` 4，`0xc3` 3，`0x53` 2，`0x89` 2，`0x75/0x4c/0x83/0xf0` 各 1。
 - 置信度：207 条 `high`（语义/寄存器/对齐/调用目标均吻合）；1 条 `medium`：VA `0xffffffffc021a35d` old 00 new 85（`vsp_resume_send` 中推测的 `test ecx,ecx`）。
 - `hpvs_proxy.data`、`hpvs_proxy.rodata` 未修改（0 补丁）。
-- 入口 6 字节 NOP+`90` 与 `hpvs_proxy.syms_repaired` 的 284 个符号入口/16 个零化值按顺序+size 修复共同构成符号映射；symbol 表原始损坏未写回 data（只生成 repaired JSON 供分析）。
+- 入口 6 字节 NOP+`90` 与 `artifacts/hpvs_proxy_syms_repaired.json` 的 284 个符号入口/16 个零化值按顺序+size 修复共同构成符号映射；symbol 表原始损坏未写回 data（只生成 repaired JSON 供分析）。
 
 ### 5.3 hpvs_030507 修复统计
 
@@ -231,27 +231,28 @@
 
 ## 6. 补丁清单与产物
 
-目录 `target_dump/analysis/hpvs/` 下产物：
+目录 `target_dump/analysis/hpvs/` 下产物（`artifacts/` 为修复产物、`decompiled/` 为反编译输出、`scripts/` 为脚本）：
 
 | 文件 | 内容 |
 |---|---|
 | `REPORT.md` | 本报告 |
-| `hpvs_proxy_fixed2.text.bin` | hpvs_proxy.text 修复后的最终文本段（0xc000 字节，与 fixed.text.bin 相同） |
-| `hpvs_proxy_fixed.text.bin` | 同 fixed2 的兼容副本 |
-| `hpvs_proxy_synth.elf` | hpvs_proxy 合成 ELF（text/rodata/data 段 + 修复后 symtab，283 唯一函数入口；含 `.symtab`） |
-| `hpvs_proxy_analysis.elf` | 仅供 rz-ghidra 分析：在 synth 基础上将 221 处 `call __stack_chk_fail`（0xffffffff81d051b0）替换为 `0f 0b 90 90 90` 以阻止 Ghidra 跨函数合并；**非真实修复，不写入补丁清单** |
-| `hpvs_030507_synth.elf` | hpvs_030507 合成 ELF（text/rodata/data/ro_after_init 段 + 682 符号） |
-| `hpvs_030507_analysis.elf` | 同上分析辅助版（126 处 stack_chk_fail 替换） |
-| `hpvs_patches.json` | 合并补丁清单（hpvs_proxy 208 条，hpvs_030507 0 条，含 module/va/offset/old/new/confidence/where/reason） |
-| `hpvs_proxy_patches_all.tsv` | hpvs_proxy 208 条（含 VA、原/新字节、函数、原因、置信度） |
-| `hpvs_030507_code_patches.tsv` | hpvs_030507 代码补丁清单（0 条及审计说明） |
-| `hpvs_030507_symbol_repairs.tsv` / `hpvs_030507_syms_repaired.json` / `hpvs_030507_raw_entries.json` | 030507 符号恢复映射与原始/修复值 |
-| `hpvs_proxy_syms_repaired.json` | hpvs_proxy 符号恢复（284 有效符号 + 空项，含 16 个零化低字节修复） |
-| `hpvs_proxy_key_functions.c` | hpvs_proxy 22 个关键函数反编译（936 行） |
-| `hpvs_030507_key_functions.c` | hpvs_030507 43 个关键函数反编译（5729 行） |
-| `extra_upgrade_module.txt`, `extra_proxy_exit.txt`, `extra_dstruct_stage2.txt`, `extra_fuse_gvs_stage2.txt` | 补充反编译 |
-| `hpvs_proxy_body_patches_stage2.json`, `hpvs_proxy_patches.json`, `hpvs_proxy_syms_repaired.json`, `repair_proxy.py`, `repair_body_auto.py`, `repair_030507_syms.py`, `build_elf.py`, `build_030507_elf.py`, `audit_030507.py`, `audit2_030507.py`, `generate_final.py` | 可复现脚本/中间补丁 |
-| `hpvs_proxy_all_decompiled2.txt`, `proxy_blocks.pkl`, `key1.txt`, `key_iface.txt`, `key2.txt`, `strings.txt` | 全量/关键反编译文本与字符串提取 |
+| `artifacts/hpvs_proxy_fixed2.text.bin` | hpvs_proxy.text 修复后的最终文本段（0xc000 字节；`hpvs_proxy_fixed.text.bin` 是 `repair_proxy.py` 的中间产物，已由 fixed2 取代且不纳入仓库） |
+| `artifacts/hpvs_proxy_fixed.data.bin`、`artifacts/hpvs_proxy_fixed.rodata.bin` | hpvs_proxy 未修改的 data/rodata 段副本 |
+| `artifacts/hpvs_proxy_synth.elf` | hpvs_proxy 合成 ELF（text/rodata/data 段 + 修复后 symtab，283 唯一函数入口；含 `.symtab`） |
+| `artifacts/hpvs_proxy_analysis.elf` | 仅供 rz-ghidra 分析：在 synth 基础上将 221 处 `call __stack_chk_fail`（0xffffffff81d051b0）替换为 `0f 0b 90 90 90` 以阻止 Ghidra 跨函数合并；**非真实修复，不写入补丁清单** |
+| `artifacts/hpvs_030507_synth.elf` | hpvs_030507 合成 ELF（text/rodata/data/ro_after_init 段 + 682 符号） |
+| `artifacts/hpvs_030507_analysis.elf` | 同上分析辅助版（126 处 stack_chk_fail 替换） |
+| `artifacts/hpvs_patches.json` | 合并补丁清单（hpvs_proxy 208 条，hpvs_030507 0 条，含 module/va/offset/old/new/confidence/where/reason） |
+| `artifacts/hpvs_proxy_patches_all.tsv` | hpvs_proxy 208 条（含 VA、原/新字节、函数、原因、置信度） |
+| `artifacts/hpvs_030507_code_patches.tsv` | hpvs_030507 代码补丁清单（0 条及审计说明） |
+| `artifacts/hpvs_030507_symbol_repairs.tsv` / `artifacts/hpvs_030507_syms_repaired.json` / `artifacts/hpvs_030507_raw_entries.json` | 030507 符号恢复映射与原始/修复值 |
+| `artifacts/hpvs_proxy_syms_repaired.json` | hpvs_proxy 符号恢复（284 有效符号 + 空项，含 16 个零化低字节修复） |
+| `decompiled/hpvs_proxy_key_functions.c` | hpvs_proxy 22 个关键函数反编译（936 行） |
+| `decompiled/hpvs_030507_key_functions.c` | hpvs_030507 43 个关键函数反编译（5729 行） |
+| `decompiled/extra_upgrade_module.txt`, `decompiled/extra_proxy_exit.txt`, `decompiled/extra_dstruct_stage2.txt`, `decompiled/extra_fuse_gvs_stage2.txt` | 补充反编译 |
+| `artifacts/proxy_body_patches_stage2.json`、`artifacts/hpvs_proxy_patches.json`、`artifacts/hpvs_proxy_syms_repaired.json` | 中间补丁与符号恢复结果 |
+| `scripts/repair_proxy.py`, `scripts/repair_body_auto.py`, `scripts/repair_030507_syms.py`, `scripts/build_elf.py`, `scripts/build_030507_elf.py`, `scripts/audit_030507.py`, `scripts/audit2_030507.py`, `scripts/generate_final.py`, `scripts/x86util.py` | 可复现脚本 |
+| `decompiled/hpvs_proxy_all_decompiled2.txt`, `decompiled/key1.txt`, `decompiled/key_iface.txt`, `decompiled/key2.txt` | 全量/关键反编译文本 |
 
 部分代表性补丁（完整 208 条见 JSON/TSV）：
 
@@ -294,26 +295,29 @@
 全部在 `/home/zzx/projects/kata-kernel-dump` 下执行（禁止 `mcp__rea__*`、`objdump`；不修改原始 `target_dump/modules/extracted/*.bin`）：
 
 ```bash
-cd /home/zzx/projects/kata-kernel-dump/target_dump/analysis/hpvs
+cd /home/zzx/projects/kata-kernel-dump
 # 1. 符号恢复（使用模块自身 core_kallsyms + 16B NOP/对齐/size 约束）
-python3 repair_proxy.py
-python3 repair_030507_syms.py
+python3 target_dump/analysis/hpvs/scripts/repair_proxy.py
+python3 target_dump/analysis/hpvs/scripts/repair_030507_syms.py
 # 2. hpvs_proxy 入口 65 处与函数体 143 处原位修补
-python3 repair_proxy.py          # 生成 hpvs_proxy_patches.json / fixed.text
-python3 repair_body_auto.py      # 生成 body_patches_stage2.json / fixed2.text
+python3 target_dump/analysis/hpvs/scripts/repair_proxy.py          # 生成 patches.json 与中间 fixed.text
+python3 target_dump/analysis/hpvs/scripts/repair_body_auto.py      # 生成 body_patches_stage2.json / fixed2.text
 # 3. 文本审计（030507 0 patch；proxy diff 校验）
-python3 audit_030507.py && python3 audit2_030507.py
+python3 target_dump/analysis/hpvs/scripts/audit_030507.py && \
+  python3 target_dump/analysis/hpvs/scripts/audit2_030507.py
 # 4. 合成 ELF 与分析辅助副本（替换 __stack_chk_fail 为 ud2+nop 仅用于函数边界）
-python3 build_elf.py
-python3 build_030507_elf.py
+python3 target_dump/analysis/hpvs/scripts/build_elf.py
+python3 target_dump/analysis/hpvs/scripts/build_030507_elf.py
 # 5. 单函数 rz-ghidra 反编译示例（body = 符号入口 + 6，跳过 0f1f44000090）
-rizin -q -e scr.color=0 -c 's 0xffffffffc0219156; af; pdg' hpvs_proxy_analysis.elf
-rizin -q -e scr.color=0 -c 's 0xffffffffc0240306; af; pdg' hpvs_030507_analysis.elf
+rizin -q -e scr.color=0 -c 's 0xffffffffc0219156; af; pdg' \
+  target_dump/analysis/hpvs/artifacts/hpvs_proxy_analysis.elf
+rizin -q -e scr.color=0 -c 's 0xffffffffc0240306; af; pdg' \
+  target_dump/analysis/hpvs/artifacts/hpvs_030507_analysis.elf
 # 6. 重新生成关键函数 .c / 合并清单（按脚本内函数列表）
-python3 generate_final.py
+python3 target_dump/analysis/hpvs/scripts/generate_final.py
 ```
 
-验证：`hpvs_proxy_fixed2.text.bin` 与原始 `../../modules/extracted/hpvs_proxy.text.bin` 的字节 diff 应精确等于 `hpvs_patches.json` 中 208 条；`hpvs_proxy_synth.elf` / `hpvs_030507_synth.elf` 的 .text 内容应分别对应修复后文本与原始 030507 文本。
+验证：`artifacts/hpvs_proxy_fixed2.text.bin` 与原始 `target_dump/modules/extracted/hpvs_proxy.text.bin` 的字节 diff 应精确等于 `artifacts/hpvs_patches.json` 中 208 条；`artifacts/hpvs_proxy_synth.elf` / `artifacts/hpvs_030507_synth.elf` 的 .text 内容应分别对应修复后文本与原始 030507 文本。
 
 ---
 
@@ -329,7 +333,7 @@ python3 generate_final.py
 
 ## 10. 交付/核对备忘
 
-- 原 dump 未修改；所有产物位于 `target_dump/analysis/hpvs/`。
+- 原 dump 未修改；所有产物位于 `target_dump/analysis/hpvs/{artifacts,decompiled,scripts}/`。
 - hpvs_proxy：208 条单字节原位补丁，全为 0x00 恢复；入口 65 + 函数体 143；1 条中等置信度（0xffffffffc021a35d: 00->85），其余高置信度。
 - hpvs_030507：0 条代码补丁；242 个 st_value 符号修复 + 11 个空名/无法恢复名保留；module struct 偏移纠正为 data 0xb0c0（VA 0xffffffffc02820c0）。
 - 两个模块的 `module->list` 互相指向，证实同属 HPVS 系统；`hpvs_proxy` 提供稳定 `vs_*` 转发与热升级状态机，`hpvs_030507` 提供 FUSE/virtiofs/vduse/PFS 实现及升级回调。

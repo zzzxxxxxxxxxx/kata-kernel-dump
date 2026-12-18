@@ -52,7 +52,7 @@
       QEMU_EXTRA="-object memory-backend-file,id=mem1,share=on,mem-path=$PWD/pmem.img,size=2G -device virtio-pmem-pci,memdev=mem1,id=nv1" \
       ./run.sh env_pmem_lazy.txt 60
 
-测试输出保存在 [pmem_test_baseline.txt](</home/zzx/projects/kata-kernel-dump/target_dump/analysis/devpagemap/pmem_test_baseline.txt>)、[pmem_test_lazy.txt](</home/zzx/projects/kata-kernel-dump/target_dump/analysis/devpagemap/pmem_test_lazy.txt>)、[pmem_test_lazy_unbind.txt](</home/zzx/projects/kata-kernel-dump/target_dump/analysis/devpagemap/pmem_test_lazy_unbind.txt>)。
+测试输出保存在 [pmem_test_baseline.txt](</home/zzx/projects/kata-kernel-dump/target_dump/analysis/devpagemap/artifacts/pmem_test_baseline.txt>)、[pmem_test_lazy.txt](</home/zzx/projects/kata-kernel-dump/target_dump/analysis/devpagemap/artifacts/pmem_test_lazy.txt>)、[pmem_test_lazy_unbind.txt](</home/zzx/projects/kata-kernel-dump/target_dump/analysis/devpagemap/artifacts/pmem_test_lazy_unbind.txt>)。
 
 结果摘要：
 

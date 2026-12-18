@@ -332,32 +332,31 @@ module_exit(kprobes_exit) 逆序调用各 exit（filter → trace → anti_rootk
 ### 10.1 产物（目标目录 `target_dump/analysis/elkeid/`）
 
 - `REPORT.md`：本报告；
-- `elkeid_text_patched.bin`：修复后的 .text 副本（131072 字节）；
-- `elkeid_synth_fixed.elf`：修复后的合成 ELF（4 个 PT_LOAD + symtab/strtab/shstrtab，0x39280 字节，entry `0xffffffffc02b1000`，可直接交给 rizin/rz-ghidra）；
-- `patch_list.json`、`patch_list.csv`：663 条有效补丁，字段含 VA/文件偏移/原字节/新字节/原因/置信度；
-- `symbols.json`：修复后的 282 个符号（含 `st_name`/`st_value` 修复）；
-- `rebuild.py`：由原始段 + `/tmp/ek_patches.json` + `symbols.json` 重建文本/补丁/ELF；
-- `decompile_key_funcs.py`：批量调用 rizin + rz-ghidra 生成关键函数 .c；
-- `decompiled/`：32 个关键函数反编译 `.c` 与 `manifest.json`；
-- `../elkeid_synth.elf`（原始提供的示例 ELF，未修改）。
+- `artifacts/elkeid_text_patched.bin`：修复后的 .text 副本（131072 字节）；
+- `artifacts/elkeid_synth_fixed.elf`：修复后的合成 ELF（4 个 PT_LOAD + symtab/strtab/shstrtab，0x39280 字节，entry `0xffffffffc02b1000`，可直接交给 rizin/rz-ghidra）；
+- `artifacts/patch_list.json`、`artifacts/patch_list.csv`：663 条有效补丁，字段含 VA/文件偏移/原字节/新字节/原因/置信度；
+- `artifacts/symbols.json`：修复后的 282 个符号（含 `st_name`/`st_value` 修复）；
+- `scripts/rebuild.py`：由原始段 + `artifacts/patch_list.json` + `artifacts/symbols.json` 重建文本/补丁/ELF；
+- `scripts/decompile_key_funcs.py`：批量调用 rizin + rz-ghidra 生成关键函数 .c；
+- `decompiled/`：32 个关键函数反编译 `.c` 与 `manifest.json`。
 
 ### 10.2 复现命令（工作目录 `/home/zzx/projects/kata-kernel-dump`）
 
 ```bash
 # 1) 重建修复文本、补丁清单、合成 ELF
-python3 target_dump/analysis/elkeid/rebuild.py
-# 输出：effective patches 663 skipped noop 9 elf size 0x39280
+python3 target_dump/analysis/elkeid/scripts/rebuild.py
+# 输出：effective patches 663 skipped noop 0 elf size 0x39280
 
 # 2) 重新反编译关键函数（需安装 rizin 0.9.1 + rz-ghidra）
-python3 target_dump/analysis/elkeid/decompile_key_funcs.py
+python3 target_dump/analysis/elkeid/scripts/decompile_key_funcs.py
 
 # 3) 单函数反汇编检查（raw 文本段）
 rizin -q -e scr.color=0 -a x86 -b 64 -m 0xffffffffc02b1000 \
   -c 'e asm.bytes=true; s 0xffffffffc02cc470; pd 40' \
-  target_dump/analysis/elkeid/elkeid_text_patched.bin
+  target_dump/analysis/elkeid/artifacts/elkeid_text_patched.bin
 
 # 4) 合成 ELF 检查
-readelf -h -S -l target_dump/analysis/elkeid/elkeid_synth_fixed.elf
+readelf -h -S -l target_dump/analysis/elkeid/artifacts/elkeid_synth_fixed.elf
 ```
 
 ### 10.3 关键校验数据
