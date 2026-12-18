@@ -22,11 +22,8 @@
 __pycache__/
 *.pyc
 
-# 大型原始 dump / 中间产物（保留在工作区，不纳入 git）
-/target_dump/direct.bin
-/target_dump/direct.bin.zip
+# 大型修复后 dump / 中间产物（保留在工作区，不纳入 git）
 /target_dump/fixed/
-/target_dump/new/
 /target_dump/btf/
 /target_dump/analysis/devpagemap/_work/*.bin
 /target_dump/analysis/devpagemap/_work/*.elf
