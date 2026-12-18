@@ -1,0 +1,2565 @@
+[
+ {
+  "i": 0,
+  "name": "",
+  "info": 0,
+  "shndx": 0,
+  "value": 0,
+  "size": 0,
+  "st_name": 0
+ },
+ {
+  "i": 1,
+  "name": "kprobes_exit",
+  "info": 2,
+  "shndx": 7,
+  "value": 18446744072638762160,
+  "size": 48,
+  "st_name": 1
+ },
+ {
+  "i": 2,
+  "name": "print_event_exit",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638631936,
+  "size": 24,
+  "st_name": 14,
+  "st_name_orig": 0
+ },
+ {
+  "i": 3,
+  "name": "trace_release_pipe",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638631968,
+  "size": 156,
+  "st_name": 31
+ },
+ {
+  "i": 4,
+  "name": "trace_set_control",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638632128,
+  "size": 290,
+  "st_name": 50
+ },
+ {
+  "i": 5,
+  "name": "trace_is_empty",
+  "info": 0,
+  "shndx": 3,
+  "value": 18446744072638632432,
+  "size": 87,
+  "st_name": 68
+ },
+ {
+  "i": 6,
+  "name": "trace_get_control",
+  "info": 0,
+  "shndx": 3,
+  "value": 18446744072638632528,
+  "size": 523,
+  "st_name": 83
+ },
+ {
+  "i": 7,
+  "name": "trace_ioctl_pipe",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638633056,
+  "size": 425,
+  "st_name": 101
+ },
+ {
+  "i": 8,
+  "name": "trace_read_pipe",
+  "info": 0,
+  "shndx": 3,
+  "value": 18446744072638633488,
+  "size": 706,
+  "st_name": 118
+ },
+ {
+  "i": 9,
+  "name": "tb_set_head_page",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638634208,
+  "size": 129,
+  "st_name": 134
+ },
+ {
+  "i": 10,
+  "name": "tb_clock_local",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638634352,
+  "size": 12,
+  "st_name": 151
+ },
+ {
+  "i": 11,
+  "name": "tb_commit",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638634368,
+  "size": 372,
+  "st_name": 166
+ },
+ {
+  "i": 12,
+  "name": "tb_wake_up_waiters",
+  "info": 0,
+  "shndx": 3,
+  "value": 18446744072638634752,
+  "size": 69,
+  "st_name": 176
+ },
+ {
+  "i": 13,
+  "name": "tb_get_reader_page",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638634832,
+  "size": 570,
+  "st_name": 195
+ },
+ {
+  "i": 14,
+  "name": "tb_wake_waiters_cpu",
+  "info": 0,
+  "shndx": 3,
+  "value": 18446744072638635408,
+  "size": 205,
+  "st_name": 214
+ },
+ {
+  "i": 15,
+  "name": "tb_free_cpu_ring",
+  "info": 0,
+  "shndx": 3,
+  "value": 18446744072638635616,
+  "size": 224,
+  "st_name": 234
+ },
+ {
+  "i": 16,
+  "name": "tb_advance_reader",
+  "info": 0,
+  "shndx": 3,
+  "value": 18446744072638635840,
+  "size": 325,
+  "st_name": 251
+ },
+ {
+  "i": 17,
+  "name": "tb_buffer_peek",
+  "info": 2,
+  "shndx": 0,
+  "value": 18446744072638636176,
+  "size": 307,
+  "st_name": 269
+ },
+ {
+  "i": 18,
+  "name": "tb_move_tail",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638636288,
+  "size": 1194,
+  "st_name": 284
+ },
+ {
+  "i": 19,
+  "name": "__tb_reserve_next.constprop.0",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638637568,
+  "size": 970,
+  "st_name": 297,
+  "st_name_orig": 256
+ },
+ {
+  "i": 20,
+  "name": "tb_update_pages_handler",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638638592,
+  "size": 691,
+  "st_name": 327,
+  "st_name_orig": 256
+ },
+ {
+  "i": 21,
+  "name": "tb_empty_cpu.part.0.isra.0",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638639376,
+  "size": 243,
+  "st_name": 351,
+  "st_name_orig": 256
+ },
+ {
+  "i": 22,
+  "name": "smith_cmp_conn",
+  "info": 0,
+  "shndx": 3,
+  "value": 18446744072638648960,
+  "size": 30,
+  "st_name": 378
+ },
+ {
+  "i": 23,
+  "name": "rm_handler",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638648992,
+  "size": 52,
+  "st_name": 393,
+  "st_name_orig": 256
+ },
+ {
+  "i": 24,
+  "name": "smith_cmp_tid",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638649056,
+  "size": 22,
+  "st_name": 404
+ },
+ {
+  "i": 25,
+  "name": "smith_hash_tid",
+  "info": 0,
+  "shndx": 3,
+  "value": 18446744072638649088,
+  "size": 17,
+  "st_name": 418
+ },
+ {
+  "i": 26,
+  "name": "smith_locate_section",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638649120,
+  "size": 108,
+  "st_name": 433
+ },
+ {
+  "i": 27,
+  "name": "smith_query_tracepoints",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638649232,
+  "size": 61,
+  "st_name": 454
+ },
+ {
+  "i": 28,
+  "name": "smith_nf_psad_unreg",
+  "info": 0,
+  "shndx": 3,
+  "value": 18446744072638649296,
+  "size": 23,
+  "st_name": 478
+ },
+ {
+  "i": 29,
+  "name": "drvstats_get_params",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638649328,
+  "size": 277,
+  "st_name": 498,
+  "st_name_orig": 256
+ },
+ {
+  "i": 30,
+  "name": "smith_nf_psad_reg",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638649616,
+  "size": 23,
+  "st_name": 518
+ },
+ {
+  "i": 31,
+  "name": "smith_load_section",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638649648,
+  "size": 197,
+  "st_name": 536
+ },
+ {
+  "i": 32,
+  "name": "smith_query_ipinfo",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638649856,
+  "size": 401,
+  "st_name": 555
+ },
+ {
+  "i": 33,
+  "name": "smith_lookup_conn",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638650272,
+  "size": 96,
+  "st_name": 574
+ },
+ {
+  "i": 34,
+  "name": "smith_update_comm",
+  "info": 0,
+  "shndx": 3,
+  "value": 18446744072638650368,
+  "size": 400,
+  "st_name": 592
+ },
+ {
+  "i": 35,
+  "name": "smith_trace_prepare_exec",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638650768,
+  "size": 791,
+  "st_name": 610,
+  "st_name_orig": 512
+ },
+ {
+  "i": 36,
+  "name": "smith_deref_head_node",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638651568,
+  "size": 166,
+  "st_name": 635
+ },
+ {
+  "i": 37,
+  "name": "smith_stop_delayed_put",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638651744,
+  "size": 72,
+  "st_name": 657
+ },
+ {
+  "i": 38,
+  "name": "smith_delayed_put_worker",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638651824,
+  "size": 40,
+  "st_name": 680
+ },
+ {
+  "i": 39,
+  "name": "cpumask_weight",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638651872,
+  "size": 11,
+  "st_name": 705
+ },
+ {
+  "i": 40,
+  "name": "smith_compare_conns.part.0",
+  "info": 0,
+  "shndx": 3,
+  "value": 18446744072638651888,
+  "size": 164,
+  "st_name": 720
+ },
+ {
+  "i": 41,
+  "name": "smith_cmp_img",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638652064,
+  "size": 86,
+  "st_name": 747,
+  "st_name_orig": 512
+ },
+ {
+  "i": 42,
+  "name": "psad_get_params",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638652160,
+  "size": 250,
+  "st_name": 761
+ },
+ {
+  "i": 43,
+  "name": "smith_show_tid",
+  "info": 0,
+  "shndx": 3,
+  "value": 18446744072638652416,
+  "size": 42,
+  "st_name": 777
+ },
+ {
+  "i": 44,
+  "name": "psad_set_params",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638652464,
+  "size": 237,
+  "st_name": 792
+ },
+ {
+  "i": 45,
+  "name": "smith_trace_proc_fork",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638652704,
+  "size": 42,
+  "st_name": 808
+ },
+ {
+  "i": 46,
+  "name": "smith_trace_proc_exit",
+  "info": 0,
+  "shndx": 3,
+  "value": 18446744072638652752,
+  "size": 39,
+  "st_name": 830
+ },
+ {
+  "i": 47,
+  "name": "smith_init_img",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638652800,
+  "size": 434,
+  "st_name": 852,
+  "st_name_orig": 768
+ },
+ {
+  "i": 48,
+  "name": "smith_get_pwd_path.constprop.0",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638653248,
+  "size": 196,
+  "st_name": 867
+ },
+ {
+  "i": 49,
+  "name": "smith_get_hash_file",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638653456,
+  "size": 765,
+  "st_name": 898
+ },
+ {
+  "i": 50,
+  "name": "smith_nf_psad_v6_handler",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638654224,
+  "size": 375,
+  "st_name": 918,
+  "st_name_orig": 768
+ },
+ {
+  "i": 51,
+  "name": "smith_nf_psad_v4_handler",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638654608,
+  "size": 308,
+  "st_name": 943
+ },
+ {
+  "i": 52,
+  "name": "smith_release_img",
+  "info": 2,
+  "shndx": 0,
+  "value": 18446744072638654928,
+  "size": 110,
+  "st_name": 968
+ },
+ {
+  "i": 53,
+  "name": "kprobe_hook_exit",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638655040,
+  "size": 877,
+  "st_name": 986
+ },
+ {
+  "i": 54,
+  "name": "smith_enum_img_lru",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638655920,
+  "size": 221,
+  "st_name": 1003
+ },
+ {
+  "i": 55,
+  "name": "smith_show_img",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638656000,
+  "size": 112,
+  "st_name": 1022
+ },
+ {
+  "i": 56,
+  "name": "smith_release_conn",
+  "info": 0,
+  "shndx": 3,
+  "value": 18446744072638656256,
+  "size": 106,
+  "st_name": 1037
+ },
+ {
+  "i": 57,
+  "name": "smith_put_img",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638656368,
+  "size": 391,
+  "st_name": 1056
+ },
+ {
+  "i": 58,
+  "name": "smith_release_tid",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638656768,
+  "size": 61,
+  "st_name": 1070
+ },
+ {
+  "i": 59,
+  "name": "smith_trace_task_rename",
+  "info": 0,
+  "shndx": 3,
+  "value": 18446744072638656832,
+  "size": 115,
+  "st_name": 1088
+ },
+ {
+  "i": 60,
+  "name": "smith_is_dns_armed.constprop.0",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638656960,
+  "size": 251,
+  "st_name": 1112,
+  "st_name_orig": 1024
+ },
+ {
+  "i": 61,
+  "name": "smith_find_img",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638657216,
+  "size": 304,
+  "st_name": 1143
+ },
+ {
+  "i": 62,
+  "name": "smith_find_file_img",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638657520,
+  "size": 142,
+  "st_name": 1158
+ },
+ {
+  "i": 63,
+  "name": "smith_query_mntns_id",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638657664,
+  "size": 203,
+  "st_name": 1178
+ },
+ {
+  "i": 64,
+  "name": "smith_query_mntns.part.0",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638657872,
+  "size": 19,
+  "st_name": 1199
+ },
+ {
+  "i": 65,
+  "name": "smith_show_conn",
+  "info": 0,
+  "shndx": 3,
+  "value": 18446744072638657904,
+  "size": 797,
+  "st_name": 1224
+ },
+ {
+  "i": 66,
+  "name": "smith_enum_conn_lru",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638658704,
+  "size": 104,
+  "st_name": 1240
+ },
+ {
+  "i": 67,
+  "name": "drvstats_set_params",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638658816,
+  "size": 505,
+  "st_name": 1260
+ },
+ {
+  "i": 68,
+  "name": "smith_find_task_img",
+  "info": 0,
+  "shndx": 3,
+  "value": 18446744072638659328,
+  "size": 252,
+  "st_name": 1280
+ },
+ {
+  "i": 69,
+  "name": "smith_trace_proc_exec",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638659584,
+  "size": 118,
+  "st_name": 1300
+ },
+ {
+  "i": 70,
+  "name": "smith_fget_raw",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638659584,
+  "size": 160,
+  "st_name": 1322
+ },
+ {
+  "i": 71,
+  "name": "smith_get_file_path.constprop.0",
+  "info": 0,
+  "shndx": 3,
+  "value": 18446744072638659872,
+  "size": 221,
+  "st_name": 1337
+ },
+ {
+  "i": 72,
+  "name": "smith_init_tid",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638660096,
+  "size": 1523,
+  "st_name": 1369,
+  "st_name_orig": 1280
+ },
+ {
+  "i": 73,
+  "name": "get_process_socket.constprop.0",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638661632,
+  "size": 906,
+  "st_name": 1384
+ },
+ {
+  "i": 74,
+  "name": "smith_init_conn",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638662544,
+  "size": 127,
+  "st_name": 1415
+ },
+ {
+  "i": 75,
+  "name": "call_usermodehelper_exec_pre_handler",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638662672,
+  "size": 782,
+  "st_name": 1431
+ },
+ {
+  "i": 76,
+  "name": "tcpconn4_print.isra.0",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638663456,
+  "size": 790,
+  "st_name": 1468
+ },
+ {
+  "i": 77,
+  "name": "tcpconn6_print.isra.0",
+  "info": 2,
+  "shndx": 0,
+  "value": 18446744072638664256,
+  "size": 827,
+  "st_name": 1490
+ },
+ {
+  "i": 78,
+  "name": "smith_drop_head_conn.isra.0",
+  "info": 0,
+  "shndx": 3,
+  "value": 18446744072638665088,
+  "size": 379,
+  "st_name": 1512
+ },
+ {
+  "i": 79,
+  "name": "smith_remove_conn.isra.0",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638665472,
+  "size": 248,
+  "st_name": 1540
+ },
+ {
+  "i": 80,
+  "name": "smith_insert_conn",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638665728,
+  "size": 545,
+  "st_name": 1565
+ },
+ {
+  "i": 81,
+  "name": "tcp_finish_connect_handler",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638666288,
+  "size": 163,
+  "st_name": 1583
+ },
+ {
+  "i": 82,
+  "name": "inet_release_handler",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638666464,
+  "size": 155,
+  "st_name": 1610
+ },
+ {
+  "i": 83,
+  "name": "exit_handler",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638666624,
+  "size": 1566,
+  "st_name": 1631
+ },
+ {
+  "i": 84,
+  "name": "exit_pre_handler",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638668192,
+  "size": 19,
+  "st_name": 1644
+ },
+ {
+  "i": 85,
+  "name": "exit_group_pre_handler",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638668224,
+  "size": 16,
+  "st_name": 1661
+ },
+ {
+  "i": 86,
+  "name": "nanosleep_print.isra.0",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638668240,
+  "size": 764,
+  "st_name": 1684
+ },
+ {
+  "i": 87,
+  "name": "smith_trace_sysret_nanosleep",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638669008,
+  "size": 246,
+  "st_name": 1707
+ },
+ {
+  "i": 88,
+  "name": "smith_trace_sysret_tkill",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638669264,
+  "size": 922,
+  "st_name": 1736
+ },
+ {
+  "i": 89,
+  "name": "smith_trace_sysret_kill",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638670192,
+  "size": 922,
+  "st_name": 1761
+ },
+ {
+  "i": 90,
+  "name": "smith_trace_sysret_tgkill",
+  "info": 2,
+  "shndx": 0,
+  "value": 18446744072638671120,
+  "size": 936,
+  "st_name": 1785
+ },
+ {
+  "i": 91,
+  "name": "accept_print.isra.0",
+  "info": 0,
+  "shndx": 3,
+  "value": 18446744072638672064,
+  "size": 822,
+  "st_name": 1811
+ },
+ {
+  "i": 92,
+  "name": "accept6_print.isra.0",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638672896,
+  "size": 833,
+  "st_name": 1831
+ },
+ {
+  "i": 93,
+  "name": "smith_trace_sysret_accept",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638673744,
+  "size": 311,
+  "st_name": 1852
+ },
+ {
+  "i": 94,
+  "name": "delete_file_handler",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638674064,
+  "size": 1891,
+  "st_name": 1878
+ },
+ {
+  "i": 95,
+  "name": "security_path_rmdir_pre_handler",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638675968,
+  "size": 163,
+  "st_name": 1898,
+  "st_name_orig": 1792
+ },
+ {
+  "i": 96,
+  "name": "security_path_unlink_pre_handler",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638675968,
+  "size": 154,
+  "st_name": 1930
+ },
+ {
+  "i": 97,
+  "name": "file_creation_print.isra.0",
+  "info": 0,
+  "shndx": 3,
+  "value": 18446744072638676304,
+  "size": 930,
+  "st_name": 1963
+ },
+ {
+  "i": 98,
+  "name": "smith_trace_sysent_close",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638677248,
+  "size": 382,
+  "st_name": 1990
+ },
+ {
+  "i": 99,
+  "name": "smith_trace_sysret_memfd_create.constprop.0",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638677632,
+  "size": 1358,
+  "st_name": 2015
+ },
+ {
+  "i": 100,
+  "name": "smith_trace_sysent_prctl",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638678992,
+  "size": 1337,
+  "st_name": 2059
+ },
+ {
+  "i": 101,
+  "name": "smith_trace_sysent_setsid",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638680336,
+  "size": 1158,
+  "st_name": 2084,
+  "st_name_orig": 2048
+ },
+ {
+  "i": 102,
+  "name": "smith_trace_sys_enter",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638681504,
+  "size": 174,
+  "st_name": 2110
+ },
+ {
+  "i": 103,
+  "name": "open_print.isra.0",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638681680,
+  "size": 948,
+  "st_name": 2132
+ },
+ {
+  "i": 104,
+  "name": "openat_pre_handler",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638682640,
+  "size": 439,
+  "st_name": 2150,
+  "st_name_orig": 2048
+ },
+ {
+  "i": 105,
+  "name": "open_pre_handler",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638683088,
+  "size": 356,
+  "st_name": 2169
+ },
+ {
+  "i": 106,
+  "name": "bind4_print.isra.0",
+  "info": 2,
+  "shndx": 0,
+  "value": 18446744072638683456,
+  "size": 965,
+  "st_name": 2186
+ },
+ {
+  "i": 107,
+  "name": "connect4_print.isra.0",
+  "info": 0,
+  "shndx": 3,
+  "value": 18446744072638684432,
+  "size": 998,
+  "st_name": 2205
+ },
+ {
+  "i": 108,
+  "name": "bind6_print.isra.0",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638685440,
+  "size": 967,
+  "st_name": 2227
+ },
+ {
+  "i": 109,
+  "name": "smith_trace_sysret_bind",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638686416,
+  "size": 318,
+  "st_name": 2246
+ },
+ {
+  "i": 110,
+  "name": "connect6_print.isra.0",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638686736,
+  "size": 1075,
+  "st_name": 2270
+ },
+ {
+  "i": 111,
+  "name": "write_pre_handler",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638687824,
+  "size": 1649,
+  "st_name": 2292,
+  "st_name_orig": 2048
+ },
+ {
+  "i": 112,
+  "name": "to_print_privilege_escalation",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638689488,
+  "size": 1332,
+  "st_name": 2310
+ },
+ {
+  "i": 113,
+  "name": "smith_check_privilege_escalation.isra.0",
+  "info": 2,
+  "shndx": 0,
+  "value": 18446744072638690832,
+  "size": 1063,
+  "st_name": 2340
+ },
+ {
+  "i": 114,
+  "name": "update_cred_pre_handler",
+  "info": 0,
+  "shndx": 3,
+  "value": 18446744072638691904,
+  "size": 1196,
+  "st_name": 2380
+ },
+ {
+  "i": 115,
+  "name": "smith_trace_sysret_ptrace.constprop.0",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638693104,
+  "size": 1357,
+  "st_name": 2404
+ },
+ {
+  "i": 116,
+  "name": "smith_process_dns.isra.0",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638694464,
+  "size": 2938,
+  "st_name": 2442
+ },
+ {
+  "i": 117,
+  "name": "smith_trace_sysret_recvmsg.constprop.0",
+  "info": 2,
+  "shndx": 0,
+  "value": 18446744072638697408,
+  "size": 681,
+  "st_name": 2467
+ },
+ {
+  "i": 118,
+  "name": "smith_trace_sysret_recvdat",
+  "info": 0,
+  "shndx": 3,
+  "value": 18446744072638698096,
+  "size": 517,
+  "st_name": 2506
+ },
+ {
+  "i": 119,
+  "name": "rename_and_link_handler",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638698624,
+  "size": 2546,
+  "st_name": 2533
+ },
+ {
+  "i": 120,
+  "name": "rename_pre_handler",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638701184,
+  "size": 295,
+  "st_name": 2557
+ },
+ {
+  "i": 121,
+  "name": "link_pre_handler",
+  "info": 2,
+  "shndx": 0,
+  "value": 18446744072638701488,
+  "size": 292,
+  "st_name": 2576
+ },
+ {
+  "i": 122,
+  "name": "smith_trace_sysret_chmod_comm",
+  "info": 0,
+  "shndx": 3,
+  "value": 18446744072638701792,
+  "size": 1540,
+  "st_name": 2593
+ },
+ {
+  "i": 123,
+  "name": "smith_trace_sysret_chmod.part.0",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638703344,
+  "size": 346,
+  "st_name": 2623
+ },
+ {
+  "i": 124,
+  "name": "smith_trace_sysret_fchmod.part.0",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638703696,
+  "size": 106,
+  "st_name": 2655
+ },
+ {
+  "i": 125,
+  "name": "smith_trace_sysret_fchmodat.part.0",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638703808,
+  "size": 375,
+  "st_name": 2688
+ },
+ {
+  "i": 126,
+  "name": "security_inode_create_nosocket_print.isra.0",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638704192,
+  "size": 1241,
+  "st_name": 2723,
+  "st_name_orig": 2560
+ },
+ {
+  "i": 127,
+  "name": "security_inode4_create_print.isra.0",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638705440,
+  "size": 1327,
+  "st_name": 2767
+ },
+ {
+  "i": 128,
+  "name": "security_inode6_create_print.isra.0",
+  "info": 2,
+  "shndx": 0,
+  "value": 18446744072638706768,
+  "size": 1399,
+  "st_name": 2803
+ },
+ {
+  "i": 129,
+  "name": "security_inode_create_pre_handler",
+  "info": 0,
+  "shndx": 3,
+  "value": 18446744072638708176,
+  "size": 582,
+  "st_name": 2839
+ },
+ {
+  "i": 130,
+  "name": "do_init_module_print.isra.0",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638708768,
+  "size": 1359,
+  "st_name": 2873
+ },
+ {
+  "i": 131,
+  "name": "smith_trace_sysret_init_module.constprop.0",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638710128,
+  "size": 1652,
+  "st_name": 2901
+ },
+ {
+  "i": 132,
+  "name": "smith_trace_sysret_finit_module.constprop.0",
+  "info": 2,
+  "shndx": 0,
+  "value": 18446744072638711792,
+  "size": 513,
+  "st_name": 2944
+ },
+ {
+  "i": 133,
+  "name": "udev_print.isra.0",
+  "info": 0,
+  "shndx": 3,
+  "value": 18446744072638712320,
+  "size": 1402,
+  "st_name": 2988
+ },
+ {
+  "i": 134,
+  "name": "smith_usb_ncb",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638713728,
+  "size": 262,
+  "st_name": 3006,
+  "st_name_orig": 2816
+ },
+ {
+  "i": 135,
+  "name": "mprotect_print.isra.0",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638714000,
+  "size": 1332,
+  "st_name": 3020
+ },
+ {
+  "i": 136,
+  "name": "mprotect_pre_handler",
+  "info": 2,
+  "shndx": 0,
+  "value": 18446744072638715344,
+  "size": 1148,
+  "st_name": 3042
+ },
+ {
+  "i": 137,
+  "name": "exe_warn_md5_print.isra.0",
+  "info": 0,
+  "shndx": 3,
+  "value": 18446744072638716496,
+  "size": 1737,
+  "st_name": 3063
+ },
+ {
+  "i": 138,
+  "name": "md5_block_notify",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638718240,
+  "size": 559,
+  "st_name": 3089
+ },
+ {
+  "i": 139,
+  "name": "smith_exec_load",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638718800,
+  "size": 3209,
+  "st_name": 3106
+ },
+ {
+  "i": 140,
+  "name": "mount_pre_handler",
+  "info": 2,
+  "shndx": 0,
+  "value": 18446744072638722016,
+  "size": 2408,
+  "st_name": 3122
+ },
+ {
+  "i": 141,
+  "name": "execve_print.isra.0",
+  "info": 0,
+  "shndx": 3,
+  "value": 18446744072638724432,
+  "size": 2935,
+  "st_name": 3140
+ },
+ {
+  "i": 142,
+  "name": "execve_nosocket_print.isra.0",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638727376,
+  "size": 2852,
+  "st_name": 3160
+ },
+ {
+  "i": 143,
+  "name": "execve6_print.isra.0",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638730240,
+  "size": 2916,
+  "st_name": 3189
+ },
+ {
+  "i": 144,
+  "name": "smith_trace_process_exec.isra.0",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638733168,
+  "size": 1772,
+  "st_name": 3210
+ },
+ {
+  "i": 145,
+  "name": "connect4_lru_cache_insert",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638735072,
+  "size": 412,
+  "st_name": 3242,
+  "st_name_orig": 3072
+ },
+ {
+  "i": 146,
+  "name": "connect6_lru_cache_insert",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638735488,
+  "size": 455,
+  "st_name": 3268
+ },
+ {
+  "i": 147,
+  "name": "smith_trace_sysret_connect.constprop.0",
+  "info": 2,
+  "shndx": 0,
+  "value": 18446744072638735952,
+  "size": 508,
+  "st_name": 3294
+ },
+ {
+  "i": 148,
+  "name": "smith_trace_sys_exit",
+  "info": 0,
+  "shndx": 3,
+  "value": 18446744072638736464,
+  "size": 2558,
+  "st_name": 3333
+ },
+ {
+  "i": 149,
+  "name": "anti_rootkit_exit",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638739344,
+  "size": 33,
+  "st_name": 3354
+ },
+ {
+  "i": 150,
+  "name": "anti_rootkit_worker",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638739536,
+  "size": 1659,
+  "st_name": 3372
+ },
+ {
+  "i": 151,
+  "name": "find_hidden_module",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638739392,
+  "size": 139,
+  "st_name": 3392
+ },
+ {
+  "i": 152,
+  "name": "psad_ip4_check",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638741200,
+  "size": 74,
+  "st_name": 3411
+ },
+ {
+  "i": 153,
+  "name": "psad_ip6_check",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638741280,
+  "size": 81,
+  "st_name": 3426
+ },
+ {
+  "i": 154,
+  "name": "psad_free_list_rcu",
+  "info": 0,
+  "shndx": 3,
+  "value": 18446744072638741376,
+  "size": 41,
+  "st_name": 3441
+ },
+ {
+  "i": 155,
+  "name": "psad_ip4_clear",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638741424,
+  "size": 75,
+  "st_name": 3460,
+  "st_name_orig": 3328
+ },
+ {
+  "i": 156,
+  "name": "psad_ip6_clear",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638741504,
+  "size": 75,
+  "st_name": 3475
+ },
+ {
+  "i": 157,
+  "name": "execve_exe_check",
+  "info": 0,
+  "shndx": 3,
+  "value": 18446744072638741584,
+  "size": 153,
+  "st_name": 3490
+ },
+ {
+  "i": 158,
+  "name": "execve_argv_check",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638741744,
+  "size": 147,
+  "st_name": 3507,
+  "st_name_orig": 3328
+ },
+ {
+  "i": 159,
+  "name": "rule_enum.constprop.0",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638741904,
+  "size": 184,
+  "st_name": 3525
+ },
+ {
+  "i": 160,
+  "name": "rule_clear.constprop.0",
+  "info": 0,
+  "shndx": 3,
+  "value": 18446744072638742096,
+  "size": 172,
+  "st_name": 3547
+ },
+ {
+  "i": 161,
+  "name": "rule_check",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638742272,
+  "size": 386,
+  "st_name": 3570,
+  "st_name_orig": 3328
+ },
+ {
+  "i": 162,
+  "name": "image_md5_enum",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638742672,
+  "size": 280,
+  "st_name": 3581
+ },
+ {
+  "i": 163,
+  "name": "print_argv_allowlist",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638742960,
+  "size": 235,
+  "st_name": 3596
+ },
+ {
+  "i": 164,
+  "name": "print_execve_allowlist",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638743200,
+  "size": 235,
+  "st_name": 3617
+ },
+ {
+  "i": 165,
+  "name": "image_md5_check",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638743440,
+  "size": 212,
+  "st_name": 3640
+ },
+ {
+  "i": 166,
+  "name": "filter_ioctl_internal",
+  "info": 0,
+  "shndx": 3,
+  "value": 18446744072638743664,
+  "size": 3127,
+  "st_name": 3656
+ },
+ {
+  "i": 167,
+  "name": "clear_rb_hash",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638746800,
+  "size": 1741,
+  "st_name": 3678
+ },
+ {
+  "i": 168,
+  "name": "image_md5_clear",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638748544,
+  "size": 487,
+  "st_name": 3692
+ },
+ {
+  "i": 169,
+  "name": "rbtree_clear.part.0",
+  "info": 2,
+  "shndx": 0,
+  "value": 18446744072638749040,
+  "size": 1493,
+  "st_name": 3708
+ },
+ {
+  "i": 170,
+  "name": "filter_exit",
+  "info": 0,
+  "shndx": 3,
+  "value": 18446744072638750544,
+  "size": 867,
+  "st_name": 3728
+ },
+ {
+  "i": 171,
+  "name": "del_all_execve_exe_allowlist",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638751424,
+  "size": 662,
+  "st_name": 3740
+ },
+ {
+  "i": 172,
+  "name": "del_all_execve_argv_allowlist",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638752096,
+  "size": 658,
+  "st_name": 3769
+ },
+ {
+  "i": 173,
+  "name": "filter_store",
+  "info": 2,
+  "shndx": 0,
+  "value": 18446744072638752768,
+  "size": 451,
+  "st_name": 3799
+ },
+ {
+  "i": 174,
+  "name": "filter_ioctl",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638753232,
+  "size": 827,
+  "st_name": 3812
+ },
+ {
+  "i": 175,
+  "name": "tt_rb_init_node",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638754064,
+  "size": 9,
+  "st_name": 3825
+ },
+ {
+  "i": 176,
+  "name": "hlist_lookup_key_noref",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638754048,
+  "size": 110,
+  "st_name": 3841
+ },
+ {
+  "i": 177,
+  "name": "hlist_remove_node_nolock",
+  "info": 0,
+  "shndx": 3,
+  "value": 18446744072638754192,
+  "size": 74,
+  "st_name": 3864
+ },
+ {
+  "i": 178,
+  "name": "get_kallsyms_func",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638754272,
+  "size": 143,
+  "st_name": 3889,
+  "st_name_orig": 3840
+ },
+ {
+  "i": 179,
+  "name": "_kallsyms_lookup_kprobe",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638754432,
+  "size": 9,
+  "st_name": 3907
+ },
+ {
+  "i": 180,
+  "name": "hlist_init_node",
+  "info": 0,
+  "shndx": 3,
+  "value": 18446744072638754416,
+  "size": 9,
+  "st_name": 3931
+ },
+ {
+  "i": 181,
+  "name": "tt_rb_clear_node",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638754448,
+  "size": 1533,
+  "st_name": 3947,
+  "st_name_orig": 3840
+ },
+ {
+  "i": 182,
+  "name": "hlist_free_node_rcu",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638758688,
+  "size": 30,
+  "st_name": 3964
+ },
+ {
+  "i": 183,
+  "name": "memcache_fini_percpu_slots",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638760688,
+  "size": 123,
+  "st_name": 3984
+ },
+ {
+  "i": 184,
+  "name": "cpumask_weight.constprop.0",
+  "info": 2,
+  "shndx": 3,
+  "value": 18446744072638760816,
+  "size": 18,
+  "st_name": 4011
+ },
+ {
+  "i": 185,
+  "name": "tb_record_is_set_on",
+  "info": 18,
+  "shndx": 3,
+  "value": 18446744072638646224,
+  "size": 19,
+  "st_name": 4038
+ },
+ {
+  "i": 186,
+  "name": "tb_record_on",
+  "info": 18,
+  "shndx": 3,
+  "value": 18446744072638646176,
+  "size": 32,
+  "st_name": 4058
+ },
+ {
+  "i": 187,
+  "name": "tt_rb_query_key",
+  "info": 18,
+  "shndx": 3,
+  "value": 18446744072638757392,
+  "size": 97,
+  "st_name": 4071
+ },
+ {
+  "i": 188,
+  "name": "smith_strstr",
+  "info": 18,
+  "shndx": 3,
+  "value": 18446744072638760384,
+  "size": 111,
+  "st_name": 4087
+ },
+ {
+  "i": 189,
+  "name": "tb_bytes_cpu",
+  "info": 18,
+  "shndx": 3,
+  "value": 18446744072638646432,
+  "size": 43,
+  "st_name": 4100
+ },
+ {
+  "i": 190,
+  "name": "smith_query_tid",
+  "info": 18,
+  "shndx": 3,
+  "value": 18446744072638739024,
+  "size": 83,
+  "st_name": 4113
+ },
+ {
+  "i": 191,
+  "name": "memcache_nobjs",
+  "info": 18,
+  "shndx": 3,
+  "value": 18446744072638762128,
+  "size": 10,
+  "st_name": 4129
+ },
+ {
+  "i": 192,
+  "name": "tb_overruns",
+  "info": 18,
+  "shndx": 3,
+  "value": 18446744072638646848,
+  "size": 83,
+  "st_name": 4144
+ },
+ {
+  "i": 193,
+  "name": "memcache_push",
+  "info": 18,
+  "shndx": 3,
+  "value": 18446744072638761520,
+  "size": 87,
+  "st_name": 4156
+ },
+ {
+  "i": 194,
+  "name": "tt_rb_lookup_nolock",
+  "info": 18,
+  "shndx": 3,
+  "value": 18446744072638756240,
+  "size": 81,
+  "st_name": 4170
+ },
+ {
+  "i": 195,
+  "name": "smith_query_sb_uuid",
+  "info": 18,
+  "shndx": 3,
+  "value": 18446744072638760160,
+  "size": 14,
+  "st_name": 4190
+ },
+ {
+  "i": 196,
+  "name": "hlist_deref_node",
+  "info": 18,
+  "shndx": 3,
+  "value": 18446744072638759536,
+  "size": 104,
+  "st_name": 4210
+ },
+ {
+  "i": 197,
+  "name": "memcache_init",
+  "info": 18,
+  "shndx": 3,
+  "value": 18446744072638760848,
+  "size": 659,
+  "st_name": 4227
+ },
+ {
+  "i": 198,
+  "name": "tt_rb_free_node",
+  "info": 18,
+  "shndx": 3,
+  "value": 18446744072638756064,
+  "size": 38,
+  "st_name": 4241
+ },
+ {
+  "i": 199,
+  "name": "tb_wake_up",
+  "info": 18,
+  "shndx": 3,
+  "value": 18446744072638640240,
+  "size": 16,
+  "st_name": 4257
+ },
+ {
+  "i": 200,
+  "name": "tt_rb_remove_key",
+  "info": 18,
+  "shndx": 3,
+  "value": 18446744072638756512,
+  "size": 175,
+  "st_name": 4268
+ },
+ {
+  "i": 201,
+  "name": "tt_rb_enum",
+  "info": 18,
+  "shndx": 3,
+  "value": 18446744072638758400,
+  "size": 90,
+  "st_name": 4285
+ },
+ {
+  "i": 202,
+  "name": "cleanup_module",
+  "info": 18,
+  "shndx": 7,
+  "value": 18446744072638762160,
+  "size": 48,
+  "st_name": 4296
+ },
+ {
+  "i": 203,
+  "name": "smith_strnlen",
+  "info": 18,
+  "shndx": 3,
+  "value": 18446744072638760176,
+  "size": 201,
+  "st_name": 4311
+ },
+ {
+  "i": 204,
+  "name": "tb_dropped_events_cpu",
+  "info": 18,
+  "shndx": 3,
+  "value": 18446744072638646640,
+  "size": 39,
+  "st_name": 4325
+ },
+ {
+  "i": 205,
+  "name": "smith_remove_ent",
+  "info": 18,
+  "shndx": 3,
+  "value": 18446744072638734960,
+  "size": 12,
+  "st_name": 4347
+ },
+ {
+  "i": 206,
+  "name": "hlist_remove_key",
+  "info": 18,
+  "shndx": 3,
+  "value": 18446744072638759408,
+  "size": 124,
+  "st_name": 4364
+ },
+ {
+  "i": 207,
+  "name": "tb_event_length",
+  "info": 18,
+  "shndx": 3,
+  "value": 18446744072638639664,
+  "size": 54,
+  "st_name": 4381
+ },
+ {
+  "i": 208,
+  "name": "tb_event_data",
+  "info": 18,
+  "shndx": 3,
+  "value": 18446744072638639840,
+  "size": 65,
+  "st_name": 4397
+ },
+ {
+  "i": 209,
+  "name": "tt_rb_init",
+  "info": 18,
+  "shndx": 3,
+  "value": 18446744072638756112,
+  "size": 127,
+  "st_name": 4411
+ },
+ {
+  "i": 210,
+  "name": "hlist_remove_node",
+  "info": 18,
+  "shndx": 3,
+  "value": 18446744072638759312,
+  "size": 89,
+  "st_name": 4422
+ },
+ {
+  "i": 211,
+  "name": "__tb_alloc",
+  "info": 18,
+  "shndx": 3,
+  "value": 18446744072638640272,
+  "size": 2062,
+  "st_name": 4440
+ },
+ {
+  "i": 212,
+  "name": "memcache_fini",
+  "info": 18,
+  "shndx": 3,
+  "value": 18446744072638762032,
+  "size": 81,
+  "st_name": 4451
+ },
+ {
+  "i": 213,
+  "name": "tt_rb_deref_node",
+  "info": 18,
+  "shndx": 3,
+  "value": 18446744072638756688,
+  "size": 114,
+  "st_name": 4465
+ },
+ {
+  "i": 214,
+  "name": "tb_unlock_commit",
+  "info": 18,
+  "shndx": 3,
+  "value": 18446744072638642608,
+  "size": 292,
+  "st_name": 4482
+ },
+ {
+  "i": 215,
+  "name": "tt_rb_insert_key_nolock",
+  "info": 18,
+  "shndx": 3,
+  "value": 18446744072638757024,
+  "size": 201,
+  "st_name": 4499
+ },
+ {
+  "i": 216,
+  "name": "tt_rb_remove_node",
+  "info": 18,
+  "shndx": 3,
+  "value": 18446744072638756432,
+  "size": 66,
+  "st_name": 4523
+ },
+ {
+  "i": 217,
+  "name": "tb_record_is_on",
+  "info": 18,
+  "shndx": 3,
+  "value": 18446744072638646208,
+  "size": 15,
+  "st_name": 4541
+ },
+ {
+  "i": 218,
+  "name": "tb_entries",
+  "info": 18,
+  "shndx": 3,
+  "value": 18446744072638646736,
+  "size": 103,
+  "st_name": 4557
+ },
+ {
+  "i": 219,
+  "name": "tb_set_time_stamp_abs",
+  "info": 18,
+  "shndx": 3,
+  "value": 18446744072638642432,
+  "size": 14,
+  "st_name": 4568
+ },
+ {
+  "i": 220,
+  "name": "memcache_user",
+  "info": 18,
+  "shndx": 3,
+  "value": 18446744072638762144,
+  "size": 11,
+  "st_name": 4590,
+  "st_name_orig": 4352
+ },
+ {
+  "i": 221,
+  "name": "tt_rb_fini",
+  "info": 18,
+  "shndx": 3,
+  "value": 18446744072638757664,
+  "size": 723,
+  "st_name": 4604
+ },
+ {
+  "i": 222,
+  "name": "smith_put_tid",
+  "info": 18,
+  "shndx": 3,
+  "value": 18446744072638739152,
+  "size": 29,
+  "st_name": 4615
+ },
+ {
+  "i": 223,
+  "name": "tb_free",
+  "info": 18,
+  "shndx": 3,
+  "value": 18446744072638642336,
+  "size": 89,
+  "st_name": 4629
+ },
+ {
+  "i": 224,
+  "name": "tt_rb_lookup_key",
+  "info": 18,
+  "shndx": 3,
+  "value": 18446744072638757312,
+  "size": 77,
+  "st_name": 4637
+ },
+ {
+  "i": 225,
+  "name": "tb_record_disable_cpu",
+  "info": 18,
+  "shndx": 3,
+  "value": 18446744072638646256,
+  "size": 31,
+  "st_name": 4654
+ },
+ {
+  "i": 226,
+  "name": "memcache_pop",
+  "info": 18,
+  "shndx": 3,
+  "value": 18446744072638761616,
+  "size": 257,
+  "st_name": 4676
+ },
+ {
+  "i": 227,
+  "name": "hlist_query_key",
+  "info": 18,
+  "shndx": 3,
+  "value": 18446744072638759920,
+  "size": 57,
+  "st_name": 4689
+ },
+ {
+  "i": 228,
+  "name": "tb_lock_reserve",
+  "info": 18,
+  "shndx": 3,
+  "value": 18446744072638642912,
+  "size": 920,
+  "st_name": 4705
+ },
+ {
+  "i": 229,
+  "name": "smith_is_trusted_agent",
+  "info": 18,
+  "shndx": 3,
+  "value": 18446744072638760576,
+  "size": 104,
+  "st_name": 4721
+ },
+ {
+  "i": 230,
+  "name": "hlist_free_node",
+  "info": 18,
+  "shndx": 3,
+  "value": 18446744072638758640,
+  "size": 46,
+  "st_name": 4744
+ },
+ {
+  "i": 231,
+  "name": "tb_nest_end",
+  "info": 18,
+  "shndx": 3,
+  "value": 18446744072638642576,
+  "size": 29,
+  "st_name": 4760
+ },
+ {
+  "i": 232,
+  "name": "hlist_fini",
+  "info": 18,
+  "shndx": 3,
+  "value": 18446744072638759008,
+  "size": 148,
+  "st_name": 4772
+ },
+ {
+  "i": 233,
+  "name": "tb_consume",
+  "info": 0,
+  "shndx": 3,
+  "value": 18446744072638647248,
+  "size": 378,
+  "st_name": 4783
+ },
+ {
+  "i": 234,
+  "name": "hlist_insert_key",
+  "info": 18,
+  "shndx": 3,
+  "value": 18446744072638759856,
+  "size": 57,
+  "st_name": 4794
+ },
+ {
+  "i": 235,
+  "name": "memcache_drop",
+  "info": 18,
+  "shndx": 3,
+  "value": 18446744072638761936,
+  "size": 86,
+  "st_name": 4811
+ },
+ {
+  "i": 236,
+  "name": "tb_stat",
+  "info": 18,
+  "shndx": 3,
+  "value": 18446744072638648640,
+  "size": 314,
+  "st_name": 4825
+ },
+ {
+  "i": 237,
+  "name": "tb_read_events_cpu",
+  "info": 18,
+  "shndx": 3,
+  "value": 18446744072638646688,
+  "size": 39,
+  "st_name": 4833
+ },
+ {
+  "i": 238,
+  "name": "tb_empty",
+  "info": 18,
+  "shndx": 3,
+  "value": 18446744072638647728,
+  "size": 92,
+  "st_name": 4852
+ },
+ {
+  "i": 239,
+  "name": "tb_record_enable",
+  "info": 18,
+  "shndx": 3,
+  "value": 18446744072638646128,
+  "size": 11,
+  "st_name": 4861
+ },
+ {
+  "i": 240,
+  "name": "tb_discard_commit",
+  "info": 18,
+  "shndx": 3,
+  "value": 18446744072638643840,
+  "size": 966,
+  "st_name": 4878
+ },
+ {
+  "i": 241,
+  "name": "tb_nr_pages",
+  "info": 18,
+  "shndx": 3,
+  "value": 18446744072638640112,
+  "size": 22,
+  "st_name": 4896
+ },
+ {
+  "i": 242,
+  "name": "tb_nr_dirty_pages",
+  "info": 18,
+  "shndx": 3,
+  "value": 18446744072638640144,
+  "size": 84,
+  "st_name": 4908
+ },
+ {
+  "i": 243,
+  "name": "tb_event_data_length",
+  "info": 18,
+  "shndx": 3,
+  "value": 18446744072638639632,
+  "size": 31,
+  "st_name": 4926
+ },
+ {
+  "i": 244,
+  "name": "hlist_alloc_node",
+  "info": 18,
+  "shndx": 3,
+  "value": 18446744072638758496,
+  "size": 130,
+  "st_name": 4947
+ },
+ {
+  "i": 245,
+  "name": "tt_rb_deref_key",
+  "info": 18,
+  "shndx": 3,
+  "value": 18446744072638756816,
+  "size": 198,
+  "st_name": 4964
+ },
+ {
+  "i": 246,
+  "name": "memcache_free",
+  "info": 18,
+  "shndx": 3,
+  "value": 18446744072638761888,
+  "size": 47,
+  "st_name": 4980
+ },
+ {
+  "i": 247,
+  "name": "hlist_lookup_key",
+  "info": 18,
+  "shndx": 3,
+  "value": 18446744072638759168,
+  "size": 133,
+  "st_name": 4994
+ },
+ {
+  "i": 248,
+  "name": "tb_commit_overrun_cpu",
+  "info": 0,
+  "shndx": 3,
+  "value": 18446744072638646592,
+  "size": 39,
+  "st_name": 5011
+ },
+ {
+  "i": 249,
+  "name": "hlist_insert_key_nolock",
+  "info": 18,
+  "shndx": 3,
+  "value": 18446744072638759696,
+  "size": 147,
+  "st_name": 5033
+ },
+ {
+  "i": 250,
+  "name": "tb_entries_cpu",
+  "info": 18,
+  "shndx": 3,
+  "value": 18446744072638646480,
+  "size": 56,
+  "st_name": 5057
+ },
+ {
+  "i": 251,
+  "name": "smith_register_exec_load",
+  "info": 18,
+  "shndx": 3,
+  "value": 18446744072638739216,
+  "size": 68,
+  "st_name": 5072
+ },
+ {
+  "i": 252,
+  "name": "tb_record_disable",
+  "info": 18,
+  "shndx": 3,
+  "value": 18446744072638646112,
+  "size": 11,
+  "st_name": 5097
+ },
+ {
+  "i": 253,
+  "name": "tb_peek",
+  "info": 18,
+  "shndx": 3,
+  "value": 18446744072638646944,
+  "size": 303,
+  "st_name": 5115
+ },
+ {
+  "i": 254,
+  "name": "smith_drop_tid",
+  "info": 18,
+  "shndx": 3,
+  "value": 18446744072638739184,
+  "size": 21,
+  "st_name": 5123
+ },
+ {
+  "i": 255,
+  "name": "tb_nest_start",
+  "info": 18,
+  "shndx": 3,
+  "value": 18446744072638642544,
+  "size": 29,
+  "st_name": 5138
+ },
+ {
+  "i": 256,
+  "name": "smith_unregister_exec_load",
+  "info": 18,
+  "shndx": 3,
+  "value": 18446744072638739296,
+  "size": 46,
+  "st_name": 5152
+ },
+ {
+  "i": 257,
+  "name": "tt_rb_find_key",
+  "info": 18,
+  "shndx": 3,
+  "value": 18446744072638757504,
+  "size": 149,
+  "st_name": 5179
+ },
+ {
+  "i": 258,
+  "name": "hash_murmur_OAAT64",
+  "info": 18,
+  "shndx": 3,
+  "value": 18446744072638760496,
+  "size": 67,
+  "st_name": 5194
+ },
+ {
+  "i": 259,
+  "name": "tt_rb_insert_key",
+  "info": 18,
+  "shndx": 3,
+  "value": 18446744072638757232,
+  "size": 73,
+  "st_name": 5213
+ },
+ {
+  "i": 260,
+  "name": "tb_time_stamp",
+  "info": 18,
+  "shndx": 3,
+  "value": 18446744072638640256,
+  "size": 12,
+  "st_name": 5230
+ },
+ {
+  "i": 261,
+  "name": "hlist_deref_key",
+  "info": 18,
+  "shndx": 3,
+  "value": 18446744072638759648,
+  "size": 40,
+  "st_name": 5244
+ },
+ {
+  "i": 262,
+  "name": "tb_record_off",
+  "info": 18,
+  "shndx": 3,
+  "value": 18446744072638646144,
+  "size": 32,
+  "st_name": 5260
+ },
+ {
+  "i": 263,
+  "name": "tb_empty_cpu",
+  "info": 18,
+  "shndx": 3,
+  "value": 18446744072638647696,
+  "size": 30,
+  "st_name": 5274
+ },
+ {
+  "i": 264,
+  "name": "smith_lookup_tid",
+  "info": 18,
+  "shndx": 3,
+  "value": 18446744072638739120,
+  "size": 21,
+  "st_name": 5287
+ },
+ {
+  "i": 265,
+  "name": "hlist_enum",
+  "info": 18,
+  "shndx": 3,
+  "value": 18446744072638759984,
+  "size": 96,
+  "st_name": 5304
+ },
+ {
+  "i": 266,
+  "name": "tt_rb_remove_node_nolock",
+  "info": 18,
+  "shndx": 3,
+  "value": 18446744072638756336,
+  "size": 89,
+  "st_name": 5315
+ },
+ {
+  "i": 267,
+  "name": "smith_insert_ent",
+  "info": 18,
+  "shndx": 3,
+  "value": 18446744072638734944,
+  "size": 12,
+  "st_name": 5340
+ },
+ {
+  "i": 268,
+  "name": "tb_write",
+  "info": 18,
+  "shndx": 3,
+  "value": 18446744072638644816,
+  "size": 1289,
+  "st_name": 5357
+ },
+ {
+  "i": 269,
+  "name": "tb_wait",
+  "info": 18,
+  "shndx": 3,
+  "value": 18446744072638647824,
+  "size": 814,
+  "st_name": 5366
+ },
+ {
+  "i": 270,
+  "name": "tb_overrun_cpu",
+  "info": 18,
+  "shndx": 3,
+  "value": 18446744072638646544,
+  "size": 39,
+  "st_name": 5374
+ },
+ {
+  "i": 271,
+  "name": "hlist_init",
+  "info": 18,
+  "shndx": 3,
+  "value": 18446744072638758720,
+  "size": 288,
+  "st_name": 5389
+ },
+ {
+  "i": 272,
+  "name": "tb_time_stamp_abs",
+  "info": 18,
+  "shndx": 3,
+  "value": 18446744072638642448,
+  "size": 14,
+  "st_name": 5400
+ },
+ {
+  "i": 273,
+  "name": "tb_record_enable_cpu",
+  "info": 18,
+  "shndx": 3,
+  "value": 18446744072638646288,
+  "size": 31,
+  "st_name": 5418
+ },
+ {
+  "i": 274,
+  "name": "smith_query_mntns",
+  "info": 18,
+  "shndx": 3,
+  "value": 18446744072638734976,
+  "size": 89,
+  "st_name": 5439
+ },
+ {
+  "i": 275,
+  "name": "tb_size",
+  "info": 18,
+  "shndx": 3,
+  "value": 18446744072638647632,
+  "size": 50,
+  "st_name": 5457
+ },
+ {
+  "i": 276,
+  "name": "tt_rb_alloc_node",
+  "info": 18,
+  "shndx": 3,
+  "value": 18446744072638755984,
+  "size": 80,
+  "st_name": 5465
+ },
+ {
+  "i": 277,
+  "name": "smith_kallsyms_lookup_name",
+  "info": 18,
+  "shndx": 3,
+  "value": 18446744072638760080,
+  "size": 68,
+  "st_name": 5482
+ },
+ {
+  "i": 278,
+  "name": "tb_oldest_event_ts",
+  "info": 18,
+  "shndx": 3,
+  "value": 18446744072638646320,
+  "size": 106,
+  "st_name": 5509
+ },
+ {
+  "i": 279,
+  "name": "tb_change_overwrite",
+  "info": 18,
+  "shndx": 3,
+  "value": 18446744072638642464,
+  "size": 67,
+  "st_name": 5528
+ },
+ {
+  "i": 280,
+  "name": "tb_event_size",
+  "info": 18,
+  "shndx": 3,
+  "value": 18446744072638639728,
+  "size": 106,
+  "st_name": 5548
+ },
+ {
+  "i": 281,
+  "name": "tb_event_timestamp",
+  "info": 18,
+  "shndx": 3,
+  "value": 18446744072638639920,
+  "size": 177,
+  "st_name": 5562
+ }
+]

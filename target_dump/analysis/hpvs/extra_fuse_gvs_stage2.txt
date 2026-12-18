@@ -1,0 +1,6 @@
+
+void fcn.ffffffffc0259686(void)
+{
+    *(undefined *)0xffffffffc028a678 = 0;
+    return;
+}

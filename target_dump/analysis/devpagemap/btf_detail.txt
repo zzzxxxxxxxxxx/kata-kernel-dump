@@ -1,0 +1,157 @@
+
+FUNC pmem_lazy_release tid 20458 proto 16674
+--- type 16674 FUNC_PROTO  size/type=0 -> FUNC_PROTO:
+    params: [('data', 'void *', 71)] ret 0 void
+
+FUNC get_dev_pagemap tid 98905 proto 98904
+--- type 98904 FUNC_PROTO  size/type=494 -> FUNC_PROTO:
+    params: [('pfn', 'long unsigned int', 3), ('pgmap', 'struct dev_pagemap *', 494)] ret 494 struct dev_pagemap *
+
+FUNC dev_pagemap_percpu_release tid 98916 proto 24617
+--- type 24617 FUNC_PROTO  size/type=0 -> FUNC_PROTO:
+    params: [('ref', 'struct percpu_ref *', 1035)] ret 0 void
+
+FUNC dev_pagemap_lazy_sysfs_init tid 114387 proto 561
+--- type 561 FUNC_PROTO  size/type=19 -> FUNC_PROTO:
+    params: [] ret 19 int
+
+FUNC dev_pagemap_add_lazy_stats tid 114389 proto 114388
+--- type 114388 FUNC_PROTO  size/type=19 -> FUNC_PROTO:
+    params: [('lazy', 'struct dev_pagemap_lazy *', 20396), ('name', 'const char *', 7)] ret 19 int
+
+FUNC dev_pagemap_release_lazy tid 114391 proto 114390
+--- type 114390 FUNC_PROTO  size/type=0 -> FUNC_PROTO:
+    params: [('lazy', 'struct dev_pagemap_lazy *', 20396)] ret 0 void
+
+FUNC dev_pagemap_ensure_lazy tid 114393 proto 114392
+--- type 114392 FUNC_PROTO  size/type=19 -> FUNC_PROTO:
+    params: [('lazy', 'struct dev_pagemap_lazy *', 20396), ('start_pfn', 'long unsigned int', 3), ('nr_pages', 'long unsigned int', 3)] ret 19 int
+
+FUNC dev_pagemap_create_lazy tid 114395 proto 114394
+--- type 114394 FUNC_PROTO  size/type=20396 -> FUNC_PROTO:
+    params: [('pgmap', 'struct dev_pagemap *', 494), ('nid', 'int', 19), ('kaddr', 'void * *', 629)] ret 20396 struct dev_pagemap_lazy *
+
+FUNC dev_pagemap_lazy_percpu_release tid 114396 proto 24617
+--- type 24617 FUNC_PROTO  size/type=0 -> FUNC_PROTO:
+    params: [('ref', 'struct percpu_ref *', 1035)] ret 0 void
+
+FUNC dev_pagemap_lazy_sysfs_release tid 114397 proto 11549
+--- type 11549 FUNC_PROTO  size/type=0 -> FUNC_PROTO:
+    params: [('kobj', 'struct kobject *', 767)] ret 0 void
+
+FUNC dev_pagemap_lazy_stat_show tid 114398 proto 14450
+--- type 14450 FUNC_PROTO  size/type=553 -> FUNC_PROTO:
+    params: [('kobj', 'struct kobject *', 767), ('attr', 'struct kobj_attribute *', 14280), ('buf', 'char *', 45)] ret 553 ssize_t
+
+=== key structs/types ===
+--- type 494 PTR  size/type=653 -> struct dev_pagemap *
+--- type 628 PTR  size/type=3 -> long unsigned int *
+--- type 713 STRUCT xarray size/type=16 -> struct xarray
+    0x0 xa_lock: spinlock_t (tid 299)
+    0x4 xa_flags: gfp_t (tid 55)
+    0x8 xa_head: void * (tid 71)
+--- type 312 STRUCT mutex size/type=32 -> struct mutex
+    0x0 owner: atomic_long_t (tid 89)
+    0x8 wait_lock: raw_spinlock_t (tid 81)
+    0xc osq: struct optimistic_spin_queue (tid 311)
+    0x10 wait_list: struct list_head (tid 61)
+--- type 20396 PTR  size/type=114380 -> struct dev_pagemap_lazy *
+--- type 14278 STRUCT kobj_attribute size/type=32 -> struct kobj_attribute
+    0x0 attr: struct attribute (tid 765)
+    0x10 show: FUNC_PROTO: * (tid 14281)
+    0x18 store: FUNC_PROTO: * (tid 14283)
+--- type 114380 STRUCT dev_pagemap_lazy size/type=120 -> struct dev_pagemap_lazy
+    0x0 pgmap: struct dev_pagemap * (tid 494)
+    0x8 start_pfn: long unsigned int (tid 3)
+    0x10 end_pfn: long unsigned int (tid 3)
+    0x18 nr_subsections: long unsigned int (tid 3)
+    0x20 ready: long unsigned int * (tid 628)
+    0x28 active: struct xarray (tid 713)
+    0x38 lock: struct mutex (tid 312)
+    0x58 active_subsections: atomic_long_t (tid 89)
+    0x60 failures: atomic_long_t (tid 89)
+    0x68 sysfs: struct dev_pagemap_lazy_sysfs * (tid 114382)
+    0x70 dying: bool (tid 50)
+    0x74 nid: int (tid 19)
+--- type 114381 STRUCT dev_pagemap_lazy_sysfs size/type=72 -> struct dev_pagemap_lazy_sysfs
+    0x0 kobj: struct kobject (tid 768)
+    0x40 lazy: struct dev_pagemap_lazy * (tid 20396)
+--- type 114383 ENUM dev_pagemap_lazy_stat size/type=4 -> enum dev_pagemap_lazy_stat
+    vals [('DEV_PAGEMAP_LAZY_TOTAL_SUBSECTIONS', 0), ('DEV_PAGEMAP_LAZY_ACTIVE_SUBSECTIONS', 1), ('DEV_PAGEMAP_LAZY_ACTIVE_BYTES', 2), ('DEV_PAGEMAP_LAZY_FAILURES', 3)]
+--- type 114384 STRUCT dev_pagemap_lazy_attribute size/type=40 -> struct dev_pagemap_lazy_attribute
+    0x0 kattr: struct kobj_attribute (tid 14278)
+    0x20 stat: enum dev_pagemap_lazy_stat (tid 114383)
+--- type 653 STRUCT dev_pagemap size/type=152 -> struct dev_pagemap
+    0x0 altmap: struct vmem_altmap (tid 712)
+    0x30 ref: struct percpu_ref (tid 1036)
+    0x40 done: struct completion (tid 417)
+    0x60 type: enum memory_type (tid 1047)
+    0x64 flags: unsigned int (tid 10)
+    0x68 vmemmap_shift: long unsigned int (tid 3)
+    0x70 ops: const struct dev_pagemap_ops * (tid 1059)
+    0x78 owner: void * (tid 71)
+    0x80 nr_range: int (tid 19)
+    0x88 : union anon1058 (tid 1058)
+--- type 1048 STRUCT dev_pagemap_ops size/type=24 -> struct dev_pagemap_ops
+    0x0 page_free: FUNC_PROTO: * (tid 1051)
+    0x8 migrate_to_ram: FUNC_PROTO: * (tid 1053)
+    0x10 memory_failure: FUNC_PROTO: * (tid 1055)
+--- type 1036 STRUCT percpu_ref size/type=16 -> struct percpu_ref
+    0x0 percpu_count_ptr: long unsigned int (tid 3)
+    0x8 data: struct percpu_ref_data * (tid 1039)
+--- type 114382 PTR  size/type=114381 -> struct dev_pagemap_lazy_sysfs *
+
+=== all lazy-name types ===
+117 STRUCT pv_lazy_ops 24
+20458 FUNC pmem_lazy_release 16674
+20975 FUNC folio_mark_lazyfree 2848
+20981 FUNC lru_lazyfree_fn 20980
+22765 FUNC io_uring_cmd_do_in_task_lazy 22764
+38675 STRUCT trace_event_raw_purge_vmap_area_lazy 32
+38678 STRUCT trace_event_data_offsets_purge_vmap_area_lazy 0
+38687 TYPEDEF btf_trace_purge_vmap_area_lazy 38688
+38789 FUNC __purge_vmap_area_lazy 38788
+38825 FUNC __bpf_trace_purge_vmap_area_lazy 38824
+38829 FUNC perf_trace_purge_vmap_area_lazy 38824
+38832 FUNC trace_event_raw_event_purge_vmap_area_lazy 38824
+38835 FUNC trace_raw_output_purge_vmap_area_lazy 2652
+38840 FUNC __probestub_purge_vmap_area_lazy 38824
+38842 FUNC __traceiter_purge_vmap_area_lazy 38841
+40509 FUNC xen_leave_lazy_mmu 1
+40510 FUNC xen_flush_lazy_mmu 1
+40511 FUNC xen_enter_lazy_mmu 1
+58360 FUNC enter_lazy_tlb 58359
+64222 FUNC xen_get_lazy_mode 64221
+64225 VAR xen_lazy_mode 40458
+64226 VAR xen_lazy_nesting 10
+72286 VAR lazy_list 287
+76070 STRUCT ext4_lazy_init 56
+76154 STRUCT trace_event_raw_ext4_lazy_itable_init 16
+76244 STRUCT trace_event_data_offsets_ext4_lazy_itable_init 0
+76624 TYPEDEF btf_trace_ext4_lazy_itable_init 76625
+76894 FUNC ext4_lazyinit_thread 30865
+77020 FUNC __bpf_trace_ext4_lazy_itable_init 77019
+77179 FUNC perf_trace_ext4_lazy_itable_init 77019
+77269 FUNC trace_event_raw_event_ext4_lazy_itable_init 77019
+77359 FUNC trace_raw_output_ext4_lazy_itable_init 2652
+77473 FUNC __probestub_ext4_lazy_itable_init 77019
+77475 FUNC __traceiter_ext4_lazy_itable_init 77474
+86688 FUNC try_to_unlazy_next 86687
+86690 FUNC try_to_unlazy 86689
+91235 TYPEDEF btf_trace_writeback_lazytime 9181
+91237 TYPEDEF btf_trace_writeback_lazytime_iput 9181
+91460 FUNC __probestub_writeback_lazytime_iput 9292
+91461 FUNC __traceiter_writeback_lazytime_iput 9327
+91462 FUNC __probestub_writeback_lazytime 9292
+91463 FUNC __traceiter_writeback_lazytime 9327
+114380 STRUCT dev_pagemap_lazy 120
+114381 STRUCT dev_pagemap_lazy_sysfs 72
+114384 STRUCT dev_pagemap_lazy_attribute 40
+114387 FUNC dev_pagemap_lazy_sysfs_init 561
+114389 FUNC dev_pagemap_add_lazy_stats 114388
+114391 FUNC dev_pagemap_release_lazy 114390
+114393 FUNC dev_pagemap_ensure_lazy 114392
+114395 FUNC dev_pagemap_create_lazy 114394
+114396 FUNC dev_pagemap_lazy_percpu_release 24617
+114397 FUNC dev_pagemap_lazy_sysfs_release 11549
+114398 FUNC dev_pagemap_lazy_stat_show 14450

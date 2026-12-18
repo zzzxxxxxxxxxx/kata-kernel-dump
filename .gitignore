@@ -6,6 +6,9 @@
 /qemu/probe2
 /qemu/probe_open
 /qemu/probe_mod
+/qemu/pmem_test
+/qemu/pmem.img
+/qemu/fsroot/
 /testmod/*.o
 /testmod/*.ko
 /testmod/*.mod
@@ -16,3 +19,19 @@
 /poc/e61
 /poc/fastdump
 /poc/kdump
+__pycache__/
+*.pyc
+
+# 大型原始 dump / 中间产物（保留在工作区，不纳入 git）
+/target_dump/direct.bin
+/target_dump/direct.bin.zip
+/target_dump/fixed/
+/target_dump/new/
+/target_dump/btf/
+/target_dump/analysis/devpagemap/_work/*.bin
+/target_dump/analysis/devpagemap/_work/*.elf
+/target_dump/analysis/devpagemap/direct_lazy_work.bin
+/target_dump/analysis/devpagemap/lazy_synth.elf
+/target_dump/analysis/devpagemap/find_rip
+/target_dump/analysis/devpagemap/xrefscan
+/target_dump/analysis/devpagemap/_work/ripscan

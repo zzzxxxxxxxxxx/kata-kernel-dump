@@ -1,0 +1,696 @@
+                             si=02 sh= 3 v=ffffffffc0264d00 sz=98
+274 free_iova_rcaches                                  si=02 sh= 3 v=ffffffffc0264d00 sz=fa
+275 iova_zone_put.part.0                               si=02 sh= 3 v=ffffffffc0264e00 sz=92
+276 iova_magazine_free_pfns.part.0                     si=02 sh= 3 v=ffffffffc0264f00 sz=e0
+277 free_cpu_cached_iovas                              si=02 sh= 3 v=ffffffffc0265000 sz=a2
+278 __vduse_iotlb_add_range                            si=02 sh= 3 v=ffffffffc0266400 sz=170
+279 vduse_global_iovad_release                         si=02 sh= 0 v=ffffffffc0266630 sz=62
+280 ova                                                si=02 sh= 3 v=ffffffffc0266600 sz=59
+281 vduse_iova_domain_create                           si=02 sh= 3 v=ffffffffc0266700 sz=5b1
+282 vduse_iovaz_alloc_iova                             si=02 sh= 0 v=ffffffffc0266cc0 sz=71
+283 ova                                                si=02 sh= 3 v=ffffffffc0266d00 sz=52
+284 vduse_iovaz_free_iova                              si=02 sh= 3 v=ffffffffc0266d00 sz=42
+285 get_node_iovad_from_iova                           si=02 sh= 3 v=ffffffffc0266d00 sz=99
+286 vduse_free_iova_bounce                             si=02 sh= 3 v=ffffffffc0266e00 sz=80
+287 vduse_domain_mmap                                  si=02 sh= 3 v=ffffffffc0266f00 sz=59
+288 vduse_alloc_iova_bounce                            si=02 sh= 3 v=ffffffffc0266f00 sz=157
+289 vduse_domain_map_bounce_page                       si=02 sh= 0 v=ffffffffc02670d0 sz=21c
+290 vduse_domain_unmap_bounce_page                     si=02 sh= 3 v=ffffffffc0267200 sz=22b
+291 vduse_domain_bounce                                si=02 sh= 0 v=ffffffffc0267520 sz=380
+292 vduse_global_iovad_clean_node                      si=02 sh= 3 v=ffffffffc0267800 sz=139
+293 vduse_global_iovad_mmap_fault                      si=02 sh= 0 v=ffffffffc02679e0 sz=275
+294 vduse_domain_init_bounce_map.part.0                si=02 sh= 3 v=ffffffffc0267c00 sz=e5
+295 vduse_domain_mmap_fault                            si=02 sh= 3 v=ffffffffc0267d00 sz=31b
+296 vduse_domain_release                               si=02 sh= 0 v=ffffffffc0269260 sz=13c
+297 vduse_dev_poll                                     si=02 sh= 3 v=ffffffffc026a800 sz=75
+298 vduse_virtio_generation                            si=02 sh= 3 v=ffffffffc026a800 sz=9
+299 vduse_virtio_bus_name                              si=02 sh= 3 v=ffffffffc026a800 sz=1c
+300 vduse_virtio_unmap_sg                              si=02 sh= 3 v=ffffffffc026a800 sz=53
+301 vduse_virtio_unmap_page                            si=02 sh= 3 v=ffffffffc026a900 sz=12
+302 vduse_virtio_map_sg                                si=02 sh= 3 v=ffffffffc026a900 sz=12
+303 vduse_virtio_map_page                              si=02 sh= 3 v=ffffffffc026a900 sz=12
+304 vgvs_clean_attr_groups                             si=02 sh= 3 v=ffffffffc026a900 sz=c8
+305 vgvs_clean_vq_attrs                                si=02 sh= 3 v=ffffffffc026aa00 sz=d3
+306 perm_to_file_flags                                 si=02 sh= 3 v=ffffffffc026ab00 sz=53
+307 vduse_dev_dereg_umem                               si=02 sh= 3 v=ffffffffc026ab00 sz=165
+308 vduse_dev_open                                     si=02 sh= 0 v=ffffffffc026ad20 sz=a1
+309 vq_attrs                                           si=02 sh= 3 v=ffffffffc026ad00 sz=30e
+310 hpvs_compat_ptr_ioctl                              si=02 sh= 0 v=ffffffffc026b0e0 sz=b
+311 vq_attrs                                           si=02 sh= 3 v=ffffffffc026b000 sz=28
+312 vduse_vq_irq_inject                                si=02 sh= 3 v=ffffffffc026b100 sz=c0
+313 vduse_vq_irq_inject_work                           si=02 sh= 3 v=ffffffffc026b100 sz=f
+314 abort_conn_store                                   si=02 sh= 3 v=ffffffffc026b100 sz=30
+315 vduse_default_timeout_handler                      si=02 sh= 3 v=ffffffffc026b200 sz=185
+316 vduse_fs_timeout_handler                           si=02 sh= 0 v=ffffffffc026b3b0 sz=1fe
+317 vduse_blk_timeout_handler                          si=02 sh= 3 v=ffffffffc026b500 sz=367
+318 enable_dead_handler_show                           si=02 sh= 0 v=ffffffffc026b920 sz=5a
+319 dler                                               si=02 sh= 3 v=ffffffffc026b900 sz=22
+320 irq_use_wq_show                                    si=02 sh= 3 v=ffffffffc026b900 sz=25
+321 irq_affinity_show                                  si=02 sh= 3 v=ffffffffc026b900 sz=21
+322 dead_timeout_store                                 si=02 sh= 3 v=ffffffffc026ba00 sz=91
+323 vduse_virtio_config_cb                             si=02 sh= 3 v=ffffffffc026ba00 sz=11
+324 vduse_virtio_virtqueue_cb                          si=02 sh= 3 v=ffffffffc026ba00 sz=10
+325 vduse_print_msg                                    si=02 sh= 3 v=ffffffffc026ba00 sz=1f9
+326 vduse_release                                      si=02 sh= 0 v=ffffffffc026bce0 sz=31
+327 dler                                               si=02 sh= 3 v=ffffffffc026bd00 sz=c6
+328 vduse_devnode                                      si=02 sh= 3 v=ffffffffc026bd00 sz=3a
+329 hpvs_iova_domain_stage2                            si=02 sh= 3 v=ffffffffc026be00 sz=67
+330 vq_attr_store                                      si=02 sh= 3 v=ffffffffc026be00 sz=8e
+331 vq_attr_show                                       si=02 sh= 3 v=ffffffffc026bf00 sz=8b
+332 enable_dead_handler_store                          si=02 sh= 3 v=ffffffffc026bf00 sz=115
+333 vq_release                                         si=02 sh= 0 v=ffffffffc026c0e0 sz=a6
+334 _show                                              si=02 sh= 3 v=ffffffffc026c100 sz=77
+335 irq_affinity_store                                 si=02 sh= 3 v=ffffffffc026c200 sz=142
+336 vduse_open                                         si=02 sh= 0 v=ffffffffc026c360 sz=9e
+337 _show                                              si=02 sh= 3 v=ffffffffc026c400 sz=bd
+338 vduse_virtio_ioctl.constprop.0                     si=02 sh= 3 v=ffffffffc026c400 sz=5ed
+339 vduse_virtio_release_dev                           si=02 sh= 0 v=ffffffffc026ff20 sz=195
+340 vduse_ioctl                                        si=02 sh= 3 v=ffffffffc026ca00 sz=17e3
+341 vduse_dev_irq_inject                               si=02 sh= 0 v=ffffffffc026e3f0 sz=af
+342 _show                                              si=02 sh= 3 v=ffffffffc0270200 sz=8b8
+343 vduse_virtio_notify                                si=02 sh= 0 v=ffffffffc026e2a0 sz=84
+344 _show                                              si=02 sh= 3 v=ffffffffc026e300 sz=b7
+345 vduse_dev_release                                  si=02 sh= 3 v=ffffffffc026e400 sz=12b
+346 vduse_dev_write_iter                               si=02 sh= 0 v=ffffffffc026e5d0 sz=255
+347 vduse_dev_msg_sync                                 si=02 sh= 3 v=ffffffffc026e800 sz=33c
+348 vduse_virtio_finalize_features                     si=02 sh= 0 v=ffffffffc026eb70 sz=1ff
+349 vduse_virtio_get_features                          si=02 sh= 3 v=ffffffffc026ed00 sz=ec
+350 vduse_virtio_set_vq_ready                          si=02 sh= 3 v=ffffffffc026ee00 sz=ca
+351 vduse_virtio_del_vqs                               si=02 sh= 3 v=ffffffffc026ef00 sz=dc
+352 vduse_virtio_get_vq_ready                          si=02 sh= 3 v=ffffffffc026f000 sz=fa
+353 vduse_virtio_find_vqs                              si=02 sh= 3 v=ffffffffc026f100 sz=8cd
+354 vduse_virtio_get_status                            si=02 sh= 0 v=ffffffffc026f9e0 sz=ea
+355 k_store                                            si=02 sh= 3 v=ffffffffc026fa00 sz=1c4
+356 vduse_dev_get_config                               si=02 sh= 0 v=ffffffffc026fca0 sz=134
+357 vduse_virtio_get                                   si=02 sh= 3 v=ffffffffc026fd00 sz=133
+358 vduse_dev_update_iotlb.isra.0                      si=02 sh= 0 v=ffffffffc02700c0 sz=138
+359 vduse_virtio_alloc_coherent                        si=02 sh= 0 v=ffffffffc0270200 sz=89
+360 vduse_virtio_free_coherent                         si=02 sh= 0 v=ffffffffc0270290 sz=42
+361 et                                                 si=02 sh= 3 v=ffffffffc0270b00 sz=206
+362 vduse_virtio_reset                                 si=02 sh= 0 v=ffffffffc0270db0 sz=d
+363 et                                                 si=02 sh= 3 v=ffffffffc0270d00 sz=33f
+364 vduse_dev_ioctl                                    si=02 sh= 0 v=ffffffffc0271100 sz=f14
+365 vhost_iotlb_itree_augment_rotate                   si=00 sh= 3 v=ffffffffc0270000 sz=3f
+366 vhost_iotlb_itree_remove                           si=02 sh= 3 v=ffffffffc0273d00 sz=293
+367 vringh_bad                                         si=02 sh= 0 v=ffffffffc0274630 sz=9e
+368 remove                                             si=02 sh= 3 v=ffffffffc0274600 sz=180
+369 copy_to_iotlb                                      si=02 sh= 0 v=ffffffffc0274850 sz=a7
+370 remove                                             si=02 sh= 3 v=ffffffffc0274900 sz=23
+371 copy_from_iotlb                                    si=02 sh= 3 v=ffffffffc0274900 sz=ad
+372 vs_add_gsv                                         si=12 sh= 3 v=ffffffffc0240780 sz=33
+373 fuse_init                                          si=12 sh= 3 v=ffffffffc0259690 sz=97
+374 remove                                             si=12 sh= 3 v=ffffffffc0246040 sz=56
+375 hpvs_dma_map_sg_attrs                              si=12 sh= 3 v=ffffffffc0264c60 sz=2a
+376 remove                                             si=12 sh= 3 v=ffffffffc024f310 sz=268
+377 fsvq_dispatch_work                                 si=00 sh= 3 v=ffffffffc0260f20 sz=539
+378 vs_clean_gv                                        si=00 sh= 3 v=ffffffffc02407e0 sz=1f
+379 fuse_set_initialized                               si=12 sh= 3 v=ffffffffc0255a30 sz=11
+380 remove                                             si=12 sh= 3 v=ffffffffc0263c90 sz=180
+381 vringh_notify_enable_iotlb                         si=00 sh= 3 v=ffffffffc02754e0 sz=1dc
+382 fuse_len_args                                      si=00 sh= 3 v=ffffffffc0255e50 sz=25
+383 fuse_lock_owner_id                                 si=12 sh= 3 v=ffffffffc0249f90 sz=71
+384 able_iotlb                                         si=12 sh= 3 v=ffffffffc0266430 sz=86
+385 fuse_fsync_common                                  si=12 sh= 3 v=ffffffffc024a950 sz=bc
+386 able_iotlb                                         si=12 sh= 3 v=ffffffffc02744a0 sz=14
+387 pfs_degrade                                        si=12 sh= 3 v=ffffffffc0263900 sz=6f
+388 fuse_bg_token_init                                 si=12 sh= 3 v=ffffffffc024f6d0 sz=7b
+389 able_iotlb                                         si=12 sh= 3 v=ffffffffc0244390 sz=5d
+390 vduse_giovad_show                                  si=12 sh= 3 v=ffffffffc026a760 sz=c1
+391 able_iotlb                                         si=12 sh= 3 v=ffffffffc0272060 sz=2b8
+392 fuse_change_entry_timeout                          si=00 sh= 3 v=ffffffffc0244170 sz=7b
+393 fuse_send_forget                                   si=12 sh= 3 v=ffffffffc02503e0 sz=a4
+394 able_iotlb                                         si=12 sh= 3 v=ffffffffc02514f0 sz=42
+395 __SCT__tp_func_fuse_request_end_030507             si=12 sh=11 v=ffffffffc0275a14 sz=8
+396                                                    si=12 sh= 3 v=ffffffffc02655c0 sz=9d
+397 virtqueue_detach_unused_mapped_buf_split           si=12 sh= 3 v=ffffffffc0264ba0 sz=2a
+398                                                    si=12 sh= 3 v=ffffffffc0240a20 sz=61
+399 lock_virtio_fs_list                                si=12 sh= 3 v=ffffffffc025edc0 sz=16
+400                                                    si=12 sh= 3 v=ffffffffc0249bf0 sz=1d1
+401 virtqueue_get_avail_addr                           si=00 sh= 3 v=ffffffffc0264af0 sz=9
+402 hpvs_fs_degrade_check_readdir_path                 si=12 sh= 3 v=ffffffffc025a8f0 sz=61
+403                                                    si=12 sh= 3 v=ffffffffc0274350 sz=e
+404 hpvs_virtqueue_add_mapped_buf_split                si=12 sh= 3 v=ffffffffc0264b40 sz=30
+405 plit                                               si=12 sh= 3 v=ffffffffc023f6b0 sz=32
+406 fuse_gvs_init                                      si=12 sh= 3 v=ffffffffc0258c00 sz=855
+407 pfs_upgrade                                        si=00 sh= 3 v=ffffffffc02638f0 sz=9
+408 pfs_gvs_cleanup                                    si=12 sh= 3 v=ffffffffc0263400 sz=cc
+409 vs_add_gv                                          si=12 sh= 3 v=ffffffffc02407c0 sz=1b
+410 plit                                               si=12 sh= 3 v=ffffffffc0240800 sz=1b
+411 fuse_change_attributes_common                      si=12 sh= 3 v=ffffffffc0252420 sz=19f
+412 fuse_valid_type                                    si=00 sh= 3 v=ffffffffc0244340 sz=50
+413 fuse_set_acl                                       si=12 sh= 3 v=ffffffffc0240af0 sz=317
+414 vring_create_virtqueue                             si=12 sh= 3 v=ffffffffc0264a40 sz=2a
+415 fuse_ioctl_common                                  si=12 sh= 3 v=ffffffffc024f190 sz=8f
+416 plit                                               si=12 sh= 3 v=ffffffffc025c3a0 sz=a9
+417 __SCT__tp_func_vduse_dev_timeout_030507            si=12 sh=11 v=ffffffffc0275a2c sz=8
+418 plit                                               si=12 sh= 3 v=ffffffffc02523e0 sz=17
+419 cleanup_module                                     si=12 sh= 5 v=ffffffffc0275790 sz=23
+420 dule                                               si=12 sh= 3 v=ffffffffc0250300 sz=3c
+421 vringh_set_iotlb                                   si=12 sh= 3 v=ffffffffc0274ca0 sz=f
+422 pfs_init                                           si=12 sh= 3 v=ffffffffc0263740 sz=10e
+423 get_vsm_version                                    si=12 sh= 3 v=ffffffffc0240860 sz=d
+424 fsvq_new_chan                                      si=12 sh= 3 v=ffffffffc025d9c0 sz=38
+425 dule                                               si=12 sh= 3 v=ffffffffc025da00 sz=1b
+426 unlock_virtio_fs_list                              si=12 sh= 3 v=ffffffffc025ede0 sz=16
+427 fsvq_queue_dispatch_work_retry                     si=12 sh= 3 v=ffffffffc025ef20 sz=41
+428 dule                                               si=12 sh= 3 v=ffffffffc02523b0 sz=29
+429 vhost_iotlb_find_gap                               si=12 sh= 3 v=ffffffffc02745c0 sz=6b
+430 dule                                               si=12 sh= 3 v=ffffffffc0247140 sz=24
+431 fuse_listxattr                                     si=12 sh= 3 v=ffffffffc025ac30 sz=1aa
+432 fuse_release_common                                si=12 sh= 3 v=ffffffffc024a010 sz=99
+433 hpvs_is_upgrading                                  si=12 sh= 3 v=ffffffffc0240760 sz=16
+434 pgrading                                           si=12 sh= 3 v=ffffffffc0269720 sz=14b
+435 unlock_fuse_mutex                                  si=00 sh= 3 v=ffffffffc0258be0 sz=16
+436 fuse_req_type_of                                   si=12 sh= 3 v=ffffffffc0256db0 sz=5d
+437 pgrading                                           si=12 sh= 3 v=ffffffffc02753a0 sz=b
+438 vduse_domain_translate_map                         si=12 sh= 3 v=ffffffffc0268bd0 sz=239
+439 fsvq_drain                                         si=12 sh= 3 v=ffffffffc025ef90 sz=130
+440 vduse_upgrade                                      si=00 sh= 3 v=ffffffffc0273640 sz=258
+441 fuse_reverse_inval_entry                           si=00 sh= 3 v=ffffffffc0245e40 sz=1f7
+442 virtqueue_get_mapped_buf_split                     si=00 sh= 3 v=ffffffffc0264b70 sz=2a
+443 vringh_init_iotlb                                  si=12 sh= 3 v=ffffffffc0274ad0 sz=66
+444 pgrading                                           si=12 sh= 3 v=ffffffffc0269450 sz=2c8
+445 virtio_fs_send_notify                              si=00 sh= 3 v=ffffffffc0264950 sz=e1
+446 vhost_iotlb_del_range                              si=12 sh= 3 v=ffffffffc0274360 sz=d5
+447 fy                                                 si=12 sh= 3 v=ffffffffc0251600 sz=73
+448 fuse_revert_unload                                 si=12 sh= 3 v=ffffffffc025a820 sz=75
+449 virtio_has_dma_map_sg                              si=12 sh= 3 v=ffffffffc0264c30 sz=2a
+450 fy                                                 si=12 sh= 3 v=ffffffffc025f600 sz=151
+451 fuse_finish_open                                   si=12 sh= 3 v=ffffffffc0249dd0 sz=12c
+452 fuse_init_common                                   si=12 sh= 3 v=ffffffffc02470c0 sz=12
+453 dstruct_stage2                                     si=12 sh= 3 v=ffffffffc023f6f0 sz=94b
+454 fuse_invalidate_atime                              si=12 sh= 3 v=ffffffffc02442a0 sz=2a
+455 vduse_degrade_check_030132                         si=12 sh= 3 v=ffffffffc0273620 sz=1d
+456 fy                                                 si=12 sh= 3 v=ffffffffc02441f0 sz=71
+457 fuse_flush_times                                   si=12 sh= 3 v=ffffffffc0246420 sz=165
+458 vringh_kiov_advance                                si=12 sh= 3 v=ffffffffc02749e0 sz=78
+459 fuse_sync_writes                                   si=12 sh= 3 v=ffffffffc024d7c0 sz=4b
+460 nce                                                si=12 sh= 3 v=ffffffffc023f690 sz=d
+461 vduse_domain_remove_user_bounce_pages              si=12 sh= 3 v=ffffffffc0269030 sz=22a
+462 pfs_cleanup                                        si=12 sh= 3 v=ffffffffc0263850 sz=1e
+463 vduse_giovad_empty                                 si=12 sh= 3 v=ffffffffc0268230 sz=34
+464 nce                                                si=12 sh= 3 v=ffffffffc0264aa0 sz=2a
+465 sanitize_global_limit                              si=12 sh= 3 v=ffffffffc0258510 sz=3e
+466 nce                                                si=12 sh= 3 v=ffffffffc0263af0 sz=55
+467 fsvq_enqueue_req                                   si=12 sh= 3 v=ffffffffc025fd40 sz=11d3
+468 alloc_iova_fast                                    si=12 sh= 3 v=ffffffffc0265960 sz=7af
+469 fuse_conn_get                                      si=00 sh= 3 v=ffffffffc0250e30 sz=46
+470 fc_call_show_status                                si=12 sh= 3 v=ffffffffc0251340 sz=46
+471 nce                                                si=12 sh= 3 v=ffffffffc0249bd0 sz=1c
+472 dstruct_init                                       si=12 sh= 3 v=ffffffffc0240040 sz=27
+473 free_iova_to_cpu_fast                              si=12 sh= 3 v=ffffffffc02656d0 sz=166
+474 vduse_upgrade_end                                  si=00 sh= 3 v=ffffffffc02727e0 sz=e5
+475 fuse_backend_get_token                             si=12 sh= 3 v=ffffffffc024fd50 sz=2a1
+476 fuse_backend_unplug_bg                             si=12 sh= 3 v=ffffffffc024fcd0 sz=78
+477 iova_cache_stage2                                  si=12 sh= 3 v=ffffffffc02656c0 sz=7
+478 it                                                 si=12 sh= 3 v=ffffffffc02442d0 sz=66
+479 fuse_gvs_stage2                                    si=12 sh= 3 v=ffffffffc0259680 sz=e
+480 it                                                 si=12 sh= 3 v=ffffffffc026a200 sz=38
+481 __probestub_fuse_request_hang_030507               si=12 sh= 3 v=ffffffffc0254a60 sz=7
+482 fsvq_show_status                                   si=12 sh= 3 v=ffffffffc025e080 sz=148
+483 fc_call_end_req                                    si=12 sh= 3 v=ffffffffc0251410 sz=24
+484 __probestub_vduse_dev_timeout_030507               si=12 sh= 3 v=ffffffffc02555d0 sz=7
+485 robestub_vduse_dev_timeout_030507                  si=12 sh= 3 v=ffffffffc0274cb0 sz=5ed
+486 fuse_backend_reset_ops                             si=00 sh= 3 v=ffffffffc024fb70 sz=d3
+487 fuse_setxattr                                      si=12 sh= 3 v=ffffffffc025a980 sz=126
+488 fuse_backend_put_token                             si=12 sh= 3 v=ffffffffc0000000 sz=c6
+489 fuse_bg_token_drain                                si=12 sh= 3 v=ffffffffc024f920 sz=5a
+490 hpfs_degrade_check_030151                          si=12 sh= 3 v=ffffffffc0263870 sz=80
+491 robestub_vduse_dev_timeout_030507                  si=12 sh= 3 v=ffffffffc0258b50 sz=6a
+492 fuse_lock_inode                                    si=12 sh= 3 v=ffffffffc0252dd0 sz=2f
+493 robestub_vduse_dev_timeout_030507                  si=12 sh= 3 v=ffffffffc0274a60 sz=66
+494 fuse_file_alloc                                    si=12 sh= 3 v=ffffffffc0249af0 sz=d1
+495 robestub_vduse_dev_timeout_030507                  si=12 sh= 3 v=ffffffffc0269e60 sz=1ec
+496 virtio_fs_core_unfreeze                            si=12 sh= 3 v=ffffffffc0263e10 sz=1f2
+497 fuse_gvs_cleanup                                   si=00 sh= 3 v=ffffffffc0259460 sz=118
+498 vringh_recover_iotlb                               si=00 sh= 3 v=ffffffffc0274b40 sz=a9
+499 fuse_init_file_inode                               si=12 sh= 3 v=ffffffffc024f290 sz=7b
+500 virtio_fs_core_unfreeze                            si=12 sh= 3 v=ffffffffc025a6e0 sz=11f
+501 vduse_init                                         si=00 sh= 3 v=ffffffffc02728d0 sz=c8e
+502 queue_interrupt                                    si=00 sh= 3 v=ffffffffc0256490 sz=e5
+503 iova_cache_degrade                                 si=12 sh= 3 v=ffffffffc02656a0 sz=12
+504 virtio_fs_core_unfreeze                            si=12 sh= 3 v=ffffffffc0262de0 sz=61c
+505 fsvq_flush_done_work                               si=00 sh= 3 v=ffffffffc025ef70 sz=12
+506 fuse_dequeue_forget                                si=12 sh= 3 v=ffffffffc0255fa0 sz=8e
+507 virtio_fs_core_unfreeze                            si=12 sh= 3 v=ffffffffc0264ad0 sz=9
+508 fuse_request_alloc                                 si=12 sh= 3 v=ffffffffc0255990 sz=12
+509 virtio_fs_core_unfreeze                            si=12 sh= 3 v=ffffffffc02470e0 sz=52
+510 vringh_iov_push_iotlb                              si=12 sh= 3 v=ffffffffc02752a0 sz=fb
+511 ngh_iov_push_iotlb                                 si=12 sh= 3 v=ffffffffc0250b60 sz=96
+512 fc_call_send_interrupt                             si=12 sh= 3 v=ffffffffc0251490 sz=24
+513 ngh_iov_push_iotlb                                 si=12 sh= 3 v=ffffffffc0268320 sz=6b7
+514 fuse_dev_free                                      si=00 sh= 3 v=ffffffffc0251590 sz=6e
+515 fuse_range_needs_writeback                         si=12 sh= 3 v=ffffffffc024b540 sz=1e
+516 ngh_iov_push_iotlb                                 si=12 sh= 3 v=ffffffffc0258bc0 sz=16
+517 vduse_global_iovad_cleanup                         si=12 sh= 3 v=ffffffffc0268270 sz=75
+518 ngh_iov_push_iotlb                                 si=12 sh= 3 v=ffffffffc0255ea0 sz=85
+519 virtqueue_get_desc_addr                            si=12 sh= 3 v=ffffffffc0264ae0 sz=9
+520 ngh_iov_push_iotlb                                 si=12 sh= 3 v=ffffffffc0244270 sz=22
+521 fb_post_init                                       si=12 sh= 3 v=ffffffffc025c450 sz=2e
+522 ngh_iov_push_iotlb                                 si=12 sh= 3 v=ffffffffc0250540 sz=d
+523 fuse_dev_alloc_install                             si=12 sh= 3 v=ffffffffc0250ca0 sz=89
+524 d_req                                              si=12 sh= 3 v=ffffffffc0246590 sz=9eb
+525 alloc_iova_mem                                     si=00 sh= 3 v=ffffffffc0265580 sz=17
+526 vduse_domain_destroy                               si=12 sh= 3 v=ffffffffc026a240 sz=32
+527 d_req                                              si=12 sh= 3 v=ffffffffc02648f0 sz=59
+528 fuse_change_attributes                             si=12 sh= 3 v=ffffffffc0252a90 sz=e
+529 d_req                                              si=12 sh= 3 v=ffffffffc0250c00 sz=9a
+530 fuse_file_poll                                     si=12 sh= 3 v=ffffffffc0248630 sz=219
+531 fuse_get_inode_acl                                 si=00 sh= 3 v=ffffffffc0240a90 sz=53
+532 vhost_iotlb_itree_first                            si=12 sh= 3 v=ffffffffc02744f0 sz=50
+533 d_req                                              si=12 sh= 3 v=ffffffffc0265840 sz=15
+534 fuse_queue_forget                                  si=12 sh= 3 v=ffffffffc0255f30 sz=69
+535 d_req                                              si=12 sh= 3 v=ffffffffc025ade0 sz=f7
+536 vduse_degrade                                      si=12 sh= 3 v=ffffffffc02738a0 sz=19d
+537 fuse_lock_owner_id_fast                            si=12 sh= 3 v=ffffffffc024a820 sz=58
+538 fuse_put_request                                   si=12 sh= 3 v=ffffffffc0255a50 sz=c9
+539 rade                                               si=12 sh= 3 v=ffffffffc0264b20 sz=7
+540 virtio_dma_unmap                                   si=12 sh= 3 v=ffffffffc0264c00 sz=26
+541 fuse_readdir                                       si=12 sh= 3 v=ffffffffc0253fe0 sz=9d7
+542 hpvs_iova_domain_delete                            si=12 sh= 3 v=ffffffffc0266360 sz=63
+543 __fuse_release_nowrite                             si=12 sh= 3 v=ffffffffc024b730 sz=23
+544 rade                                               si=12 sh= 3 v=ffffffffc0251390 sz=39
+545 vduse_global_iovad_destroy                         si=12 sh= 3 v=ffffffffc02682f0 sz=28
+546 rade                                               si=12 sh= 3 v=ffffffffc0259640 sz=35
+547 fuse_cleanup                                       si=12 sh= 3 v=ffffffffc0259730 sz=12
+548 rade                                               si=12 sh= 3 v=ffffffffc02584f0 sz=1c
+549 flush_bg_queue                                     si=12 sh= 3 v=ffffffffc02562e0 sz=1ac
+550                                                    si=12 sh= 3 v=ffffffffc025ee90 sz=5a
+551 virtio_fs_put                                      si=12 sh= 3 v=ffffffffc0259580 sz=b2
+552 is_global_iovad_addr                               si=12 sh= 3 v=ffffffffc0272020 sz=11
+553 virtio_fs_put                                      si=12 sh=11 v=ffffffffc0275a1c sz=8
+554 virtiofs_revert_unload                             si=12 sh= 3 v=ffffffffc0263a70 sz=75
+555 virtio_fs_put                                      si=12 sh= 3 v=ffffffffc0274540 sz=75
+556 virtio_fs_setup_notify_reqs                        si=12 sh= 3 v=ffffffffc0264470 sz=2ec
+557 vhost_iotlb_map_free                               si=12 sh= 3 v=ffffffffc0273fe0 sz=5a
+558 fuse_read_args_fill                                si=12 sh= 3 v=ffffffffc024aa10 sz=4a
+559 virtio_fs_put                                      si=12 sh= 3 v=ffffffffc0257a00 sz=1f9
+560 fuse_simple_request                                si=12 sh= 3 v=ffffffffc0257240 sz=4b8
+561 hpvs_fs_degrade_check_030128                       si=12 sh= 3 v=ffffffffc025a8a0 sz=48
+562 fuse_notify_poll_wakeup                            si=12 sh= 3 v=ffffffffc024f220 sz=65
+563 e_check_030128                                     si=12 sh= 3 v=ffffffffc0251af0 sz=8b8
+564 fuse_backend_delete                                si=00 sh= 3 v=ffffffffc024fb30 sz=39
+565 virtqueue_get_vring                                si=12 sh= 3 v=ffffffffc0264b10 sz=9
+566 e_check_030128                                     si=12 sh= 3 v=ffffffffc02559f0 sz=3a
+567 fuse_write_inode                                   si=12 sh= 3 v=ffffffffc024e2a0 sz=b4
+568 e_check_030128                                     si=12 sh= 3 v=ffffffffc0252d00 sz=c7
+569 fsvq_callback                                      si=12 sh= 3 v=ffffffffc025fae0 sz=253
+570 iova_cache_cleanup                                 si=00 sh= 3 v=ffffffffc0265660 sz=1c
+571 fuse_opname_array_init                             si=12 sh= 3 v=ffffffffc0256a50 sz=300
+572 fuse_attach_chan                                   si=12 sh= 3 v=ffffffffc02501a0 sz=8a
+573 e_check_030128                                     si=12 sh= 3 v=ffffffffc0264c90 sz=34
+574 __traceiter_fuse_request_end_030507                si=12 sh= 3 v=ffffffffc02549c0 sz=3d
+575 _fuse_request_end_030507                           si=12 sh= 3 v=ffffffffc0255b20 sz=326
+576 vduse_domain_free_coherent                         si=00 sh= 3 v=ffffffffc026a050 sz=11e
+577 __traceiter_vduse_msg_timeout_030507               si=00 sh= 3 v=ffffffffc0254a70 sz=35
+578 fuse_prepare_unload                                si=12 sh= 3 v=ffffffffc025a800 sz=12
+579 fuse_send_init                                     si=12 sh= 3 v=ffffffffc0250e80 sz=147
+580 virtio_fs_quiesce_notify_freeze                    si=12 sh= 3 v=ffffffffc025f230 sz=103
+581 fuse_backend_set_bg_max                            si=00 sh= 3 v=ffffffffc00000d0 sz=ce
+582 virtiofs_ctl_remove_conn                           si=12 sh= 3 v=ffffffffc0242b80 sz=eb
+583 vduse_domain_create                                si=12 sh= 3 v=ffffffffc026a280 sz=4da
+584 virtio_fs_wait_completion_work                     si=12 sh= 3 v=ffffffffc025ee00 sz=86
+585 virtqueue_show_status                              si=12 sh= 3 v=ffffffffc0264b30 sz=7
+586 fb_show_status                                     si=12 sh= 3 v=ffffffffc025c1f0 sz=1af
+587 fuse_lookup_name                                   si=12 sh= 3 v=ffffffffc02457d0 sz=2e5
+588 iova_zone_degrade_030124                           si=00 sh= 3 v=ffffffffc0266110 sz=bb
+589 vduse_domain_set_map                               si=12 sh= 3 v=ffffffffc0268070 sz=1be
+590 fuse_backend_init                                  si=12 sh= 3 v=ffffffffc024f980 sz=1a5
+591 fuse_degrade                                       si=00 sh= 3 v=ffffffffc025a3d0 sz=306
+592 vduse_global_iovad_add_refcount                    si=00 sh= 3 v=ffffffffc026a170 sz=85
+593 iova_zone_restart_timer                            si=12 sh= 3 v=ffffffffc0265860 sz=49
+594 pletion_work                                       si=12 sh= 3 v=ffffffffc0256580 sz=91
+595 fuse_iget                                          si=12 sh= 3 v=ffffffffc0252aa0 sz=255
+596 virtio_fs_upgrade_start                            si=12 sh= 3 v=ffffffffc0263b50 sz=a3
+597 fuse_range_has_writeback                           si=12 sh= 3 v=ffffffffc024b530 sz=b
+598 range_has_writeback                                si=12 sh= 3 v=ffffffffc02514c0 sz=24
+599 pfs_gvs_degrade                                    si=12 sh= 3 v=ffffffffc02636e0 sz=20
+600 range_has_writeback                                si=12 sh= 3 v=ffffffffc02647c0 sz=122
+601 fuse_conn_init                                     si=00 sh= 3 v=ffffffffc0251680 sz=469
+602 pfs_gvs_upgrade                                    si=00 sh= 3 v=ffffffffc02634d0 sz=20c
+603 vduse_global_iovad_create                          si=00 sh= 3 v=ffffffffc02689e0 sz=1e6
+604 virtqueue_get_used_addr                            si=00 sh= 3 v=ffffffffc0264b00 sz=9
+605 fc_call_post_init                                  si=12 sh= 3 v=ffffffffc02513d0 sz=35
+606 vduse_recv_end                                     si=12 sh= 3 v=ffffffffc02726b0 sz=125
+607 vduse_domain_map_sg                                si=12 sh= 3 v=ffffffffc0269870 sz=5e1
+608 iova_cache_upgrade                                 si=00 sh= 3 v=ffffffffc0265680 sz=1a
+609 __traceiter_vduse_dev_timeout_030507               si=12 sh= 3 v=ffffffffc0254ac0 sz=35
+610 eout_030507                                        si=12 sh= 3 v=ffffffffc02744c0 sz=27
+611 fuse_do_ioctl                                      si=12 sh= 3 v=ffffffffc024e360 sz=d05
+612 iova_zone_init                                     si=12 sh= 3 v=ffffffffc02650d0 sz=4a3
+613 virtio_fs_cleanup_notify_reqs                      si=00 sh= 3 v=ffffffffc0264760 sz=60
+614 __traceiter_fuse_request_hang_030507               si=12 sh= 3 v=ffffffffc0254a10 sz=49
+615 eout_030507                                        si=12 sh= 3 v=ffffffffc0250340 sz=93
+616 fuse_release_nowrite                               si=12 sh= 3 v=ffffffffc024bfc0 sz=46
+617 eout_030507                                        si=12 sh= 3 v=ffffffffc025c1d0 sz=1e
+618 fuse_conn_put                                      si=12 sh= 3 v=ffffffffc0251540 sz=4d
+619 eout_030507                                        si=12 sh= 3 v=ffffffffc0255710 sz=13b
+620 vringh_recover_desc_iotlb                          si=00 sh= 3 v=ffffffffc0274bf0 sz=a4
+621 vhost_iotlb_add_range_ctx                          si=12 sh= 3 v=ffffffffc0274040 sz=305
+622 fuse_conn_delete                                   si=12 sh= 3 v=ffffffffc0251180 sz=160
+623 fuse_backend_drain_bg                              si=00 sh= 3 v=ffffffffc024fc50 sz=80
+624 fsvq_free_chan                                     si=12 sh= 3 v=ffffffffc025da20 sz=2a
+625 e_ctx                                              si=12 sh= 3 v=ffffffffc0255e80 sz=19
+626 fuse_wait_aborted                                  si=12 sh= 3 v=ffffffffc0250fd0 sz=1ae
+627 dstruct_upgrade                                    si=12 sh= 3 v=ffffffffc023f6a0 sz=b
+628 fuse_set_nowrite                                   si=12 sh= 3 v=ffffffffc024a880 sz=cc
+629 e_ctx                                              si=12 sh= 3 v=ffffffffc0272320 sz=390
+630 fuse_unlock_inode                                  si=00 sh= 3 v=ffffffffc0252e00 sz=18
+631 __SCT__tp_func_vduse_msg_timeout_030507            si=12 sh=11 v=ffffffffc0275a24 sz=8
+632 virtiofs_ctl_add_conn                              si=12 sh= 3 v=ffffffffc0242c70 sz=129
+633 vringh_complete_iotlb                              si=12 sh= 3 v=ffffffffc02753b0 sz=12f
+634 fuse_req_phase_change                              si=00 sh= 3 v=ffffffffc02555f0 sz=117
+635 virtio_dma_mapping_error                           si=00 sh= 3 v=ffffffffc0264bd0 sz=2a
+636 fuse_alloc_conn                                    si=12 sh= 3 v=ffffffffc0250d30 sz=f5
+637 phase_change                                       si=12 sh= 3 v=ffffffffc0251440 sz=24
+638 pfs_stage2                                         si=12 sh= 3 v=ffffffffc0263970 sz=da
+639 phase_change                                       si=12 sh= 3 v=ffffffffc0256a40 sz=b
+640 fuse_request_free                                  si=12 sh= 3 v=ffffffffc02559b0 sz=39
+641 phase_change                                       si=12 sh= 3 v=ffffffffc02655a0 sz=1d
+642 fuse_request_end                                   si=12 sh= 3 v=ffffffffc0256030 sz=2a9
+643 fuse_opname_of                                     si=12 sh= 3 v=ffffffffc0256d50 sz=55
+644 fuse_update_ctime                                  si=12 sh= 3 v=ffffffffc0245dc0 sz=24
+645 phase_change                                       si=12 sh= 3 v=ffffffffc0245df0 sz=47
+646 fuse_send_interrupt                                si=12 sh= 3 v=ffffffffc0250490 sz=af
+647 phase_change                                       si=12 sh= 3 v=ffffffffc024da30 sz=1c0
+648 fuse_flush_writepages                              si=00 sh= 3 v=ffffffffc024b560 sz=1c1
+649 fuse_fill_super_common                             si=00 sh= 3 v=ffffffffc0258550 sz=5f1
+650 fsvq_abort                                         si=00 sh= 3 v=ffffffffc025f760 sz=37a
+651 vs_get_gvs_pflag                                   si=00 sh= 3 v=ffffffffc0240820 sz=37
+652 fuse_bg_token_flush                                si=12 sh= 3 v=ffffffffc024f750 sz=1d0
+653 get_global_iovad                                   si=12 sh= 3 v=ffffffffc0272040 sz=15
+654 fuse_req_layouts_destroy                           si=12 sh= 3 v=ffffffffc0255850 sz=137
+655 fuse_simple_background                             si=12 sh= 3 v=ffffffffc0256620 sz=416
+656 virtio_fs_upgrade_end                              si=00 sh= 3 v=ffffffffc0263c00 sz=8d
+657 hpvs_iova_domain_alloc                             si=12 sh= 3 v=ffffffffc02661d0 sz=18f
+658 fuse_getxattr                                      si=00 sh= 3 v=ffffffffc025aab0 sz=144
+659 fuse_upgrade                                       si=00 sh= 3 v=ffffffffc0259750 sz=c73
+660 fuse_send_req_with_token                           si=00 sh= 3 v=ffffffffc0250550 sz=10
+661 virtio_fs_drain_vqs_freeze                         si=12 sh= 3 v=ffffffffc025f340 sz=2b2
+662 vhost_iotlb_alloc                                  si=12 sh= 3 v=ffffffffc0274440 sz=52
+663 pfs_gvs_stage2                                     si=12 sh= 3 v=ffffffffc0263700 sz=34
+664 vduse_stage2                                       si=12 sh= 3 v=ffffffffc0273a40 sz=2b7
+665 free_global_cached_iovas                           si=12 sh= 3 v=ffffffffc02658b0 sz=a1
+666 __probestub_vduse_msg_timeout_030507               si=12 sh= 3 v=ffffffffc0254ab0 sz=7
+667 _vqs_freeze                                        si=12 sh= 3 v=ffffffffc0263a50 sz=12
+668 vduse_cleanup                                      si=12 sh= 3 v=ffffffffc0273560 sz=b8
+669 _vqs_freeze                                        si=12 sh= 3 v=ffffffffc0257830 sz=1c7
+670 vringh_notify_disable_iotlb                        si=00 sh= 3 v=ffffffffc02756c0 sz=c1
+671 virtio_fs_drain_vqs_upgrade                        si=12 sh= 3 v=ffffffffc025f0c0 sz=161
+672 vring_del_virtqueue                                si=12 sh= 3 v=ffffffffc0264a70 sz=26
+673 fuse_write_update_size                             si=12 sh= 3 v=ffffffffc024aa60 sz=68
+674 rite_update_size                                   si=12 sh= 3 v=ffffffffc0251470 sz=20
+675 __probestub_fuse_request_end_030507                si=12 sh= 3 v=ffffffffc0254a00 sz=7
+676 fuse_sync_release                                  si=12 sh= 3 v=ffffffffc0249f00 sz=82
+677 vduse_domain_reset_bounce_map                      si=12 sh= 3 v=ffffffffc02693a0 sz=a2
+678 rite_update_size                                   si=12 sh= 3 v=ffffffffc0250230 sz=c6
+679 fsvq_queue_dispatch_work                           si=12 sh= 3 v=ffffffffc025eef0 sz=2a
+680 rite_update_size                                   si=12 sh= 3 v=ffffffffc02663d0 sz=5c
+681 vduse_domain_add_user_bounce_pages                 si=12 sh= 3 v=ffffffffc0268e10 sz=214
+682 fuse_direct_io                                     si=12 sh= 3 v=ffffffffc024c010 sz=b5b
+========== hpvs_proxy
+  0                                                    si=00 sh= 0 v=0 sz=0
+  1 set_upgrade_timeout_s                              si=02 sh= 0 v=ffffffffc0219000 sz=5c
+  2 set_freeze_timeout_s                               si=02 sh= 3 v=ffffffffc0219060 sz=64
+  3 trigger_upgrade                                    si=02 sh= 3 v=ffffffffc02190d0 sz=b
+  4 trigger_unload                                     si=02 sh= 3 v=ffffffffc0219150 sz=1a6
+  5 proxy_exit                                         si=02 sh= 5 v=ffffffffc0223fe0 sz=bd
+  6 get_vsp_status                                     si=02 sh= 3 v=ffffffffc0219820 sz=116
+  7 trigger_freeze                                     si=02 sh= 3 v=ffffffffc0219c50 sz=187
+  8 __vsp_wait_end                                     si=02 sh= 3 v=ffffffffc021a430 sz=a9
+  9 vs_virtdrv_restore                                 si=02 sh= 3 v=ffffffffc021aab0 sz=a1
+ 10 vs_virtdrv_freeze                                  si=02 sh= 3 v=ffffffffc021ab60 sz=a1
+ 11 vs_virtdrv_config_changed                          si=02 sh= 3 v=ffffffffc021ac10 sz=96
+ 12 vs_virtdrv_remove                                  si=02 sh= 3 v=ffffffffc021acb0 sz=96
+ 13 vs_virtdrv_scan                                    si=02 sh= 3 v=ffffffffc021ad50 sz=96
+ 14 vs_virtdrv_probe                                   si=02 sh= 3 v=ffffffffc021adf0 sz=a1
+ 15 vs_virtdrv_validate                                si=02 sh= 3 v=ffffffffc021aea0 sz=a1
+ 16 vs_v_enable_vq_after_reset                         si=02 sh= 3 v=ffffffffc021af50 sz=af
+ 17 vs_v_disable_vq_and_reset                          si=02 sh= 3 v=ffffffffc021b000 sz=ac
+ 18 validate                                           si=02 sh= 3 v=ffffffffc021b0b0 sz=c0
+ 19 vs_v_get_vq_affinity                               si=02 sh= 3 v=ffffffffc021b170 sz=b5
+ 20 vs_v_set_vq_affinity                               si=02 sh= 3 v=ffffffffc021b230 sz=b9
+ 21 vs_v_bus_name                                      si=02 sh= 0 v=ffffffffc021b2f0 sz=ad
+ 22 vs_v_finalize_features                             si=02 sh= 3 v=ffffffffc021b3a0 sz=a4
+ 23 vs_v_get_features                                  si=02 sh= 3 v=ffffffffc021b450 sz=a8
+ 24 vs_v_synchronize_cbs                               si=02 sh= 3 v=ffffffffc021b500 sz=99
+ 25 vs_v_del_vqs                                       si=02 sh= 3 v=ffffffffc021b5a0 sz=99
+ 26 vs_v_find_vqs                                      si=02 sh= 3 v=ffffffffc021b640 sz=e2
+ 27 vs_v_reset                                         si=02 sh= 3 v=ffffffffc021b730 sz=99
+ 28 vs_v_set_status                                    si=02 sh= 3 v=ffffffffc021b7d0 sz=a6
+ 29 vs_v_get_status                                    si=02 sh= 3 v=ffffffffc021b880 sz=a4
+ 30 vs_v_generation                                    si=00 sh= 3 v=ffffffffc021b930 sz=a4
+ 31 vs_v_set                                           si=02 sh= 3 v=ffffffffc021b9e0 sz=b8
+ 32 vs_v_get                                           si=02 sh= 3 v=ffffffffc021baa0 sz=b7
+ 33 vs_dma_get_merge_boundary                          si=02 sh= 3 v=ffffffffc021bb60 sz=ab
+ 34 vs_dma_max_mapping_size                            si=02 sh= 3 v=ffffffffc021bc10 sz=ab
+ 35 vs_dma_get_required_mask                           si=02 sh= 3 v=ffffffffc021bcc0 sz=ab
+ 36 vs_dma_dma_supported                               si=00 sh= 3 v=ffffffffc021bd70 sz=b4
+ 37 vs_dma_cache_sync                                  si=02 sh= 3 v=ffffffffc021be30 sz=bd
+ 38 vs_dma_sync_sg_for_device                          si=02 sh= 3 v=ffffffffc021bef0 sz=bd
+ 39 vs_dma_sync_sg_for_cpu                             si=02 sh= 3 v=ffffffffc021bfb0 sz=bd
+ 40 vs_dma_sync_single_for_device                      si=02 sh= 3 v=ffffffffc021c070 sz=bd
+ 41 vs_dma_sync_single_for_cpu                         si=02 sh= 3 v=ffffffffc021c130 sz=ba
+ 42 vs_dma_unmap_resource                              si=00 sh= 3 v=ffffffffc021c1f0 sz=c3
+ 43 vs_dma_map_resource                                si=02 sh= 3 v=ffffffffc021c2c0 sz=d2
+ 44 vs_dma_unmap_sg                                    si=02 sh= 3 v=ffffffffc021c3a0 sz=c1
+ 45 vs_dma_map_sg                                      si=02 sh= 3 v=ffffffffc021c470 sz=cd
+ 46 vs_dma_unmap_page                                  si=02 sh= 3 v=ffffffffc021c540 sz=c3
+ 47 vs_dma_map_page                                    si=02 sh= 3 v=ffffffffc021c610 sz=dc
+ 48 vs_dma_get_sgtable                                 si=00 sh= 3 v=ffffffffc021c6f0 sz=d7
+ 49 vs_dma_mmap                                        si=02 sh= 3 v=ffffffffc021c7d0 sz=d7
+ 50 vs_dma_free_noncontiguous                          si=02 sh= 3 v=ffffffffc021c8b0 sz=ba
+ 51 vs_dma_alloc_noncontiguous                         si=02 sh= 3 v=ffffffffc021c970 sz=d2
+ 52 vs_dma_free_pages                                  si=02 sh= 3 v=ffffffffc021ca50 sz=c3
+ 53 vs_dma_alloc_pages                                 si=02 sh= 3 v=ffffffffc021cb20 sz=d4
+ 54 vs_dma_free                                        si=00 sh= 3 v=ffffffffc021cc00 sz=c3
+ 55 vs_dma_alloc                                       si=02 sh= 3 v=ffffffffc021ccd0 sz=d4
+ 56 vs_kt_get_ownership                                si=02 sh= 3 v=ffffffffc021cdb0 sz=9e
+ 57 vs_kt_namespace                                    si=00 sh= 3 v=ffffffffc021ce50 sz=9b
+ 58 vs_kt_child_ns_type                                si=02 sh= 3 v=ffffffffc021cef0 sz=9b
+ 59 vs_kt_release                                      si=02 sh= 3 v=ffffffffc021cf90 sz=8c
+ 60 vs_da_store                                        si=02 sh= 3 v=ffffffffc021d020 sz=b7
+ 61 vs_da_show                                         si=02 sh= 3 v=ffffffffc021d0e0 sz=ad
+ 62 vs_fs_type_kill_sb                                 si=02 sh= 3 v=ffffffffc021d1b0 sz=8d
+ 63 vs_fs_type_mount                                   si=00 sh= 3 v=ffffffffc021d240 sz=b8
+ 64 vs_fs_type_init_fs_context                         si=02 sh= 3 v=ffffffffc021d300 sz=98
+ 65 vs_fsc_reconfigure                                 si=02 sh= 3 v=ffffffffc021d3a0 sz=96
+ 66 vs_fsc_get_tree                                    si=00 sh= 3 v=ffffffffc021d440 sz=96
+ 67 vs_fsc_parse_monolithic                            si=02 sh= 3 v=ffffffffc021d4e0 sz=a3
+ 68 vs_fsc_parse_param                                 si=02 sh= 3 v=ffffffffc021d590 sz=a3
+ 69 vs_fsc_dup                                         si=02 sh= 3 v=ffffffffc021d640 sz=a3
+ 70 vs_fsc_free                                        si=02 sh= 3 v=ffffffffc021d6f0 sz=8a
+ 71 vs_sb_shutdown                                     si=02 sh= 3 v=ffffffffc021d780 sz=96
+ 72 vs_sb_free_cached_objects                          si=00 sh= 3 v=ffffffffc021d820 sz=b2
+ 73 vs_sb_nr_cached_objects                            si=02 sh= 3 v=ffffffffc021d8e0 sz=b2
+ 74 vs_sb_show_stats                                   si=02 sh= 3 v=ffffffffc021d9a0 sz=b6
+ 75 vs_sb_show_path                                    si=02 sh= 3 v=ffffffffc021da60 sz=b6
+ 76 vs_sb_show_devname                                 si=02 sh= 3 v=ffffffffc021db20 sz=b6
+ 77 vs_sb_show_options                                 si=02 sh= 3 v=ffffffffc021dbe0 sz=b6
+ 78 vs_sb_umount_begin                                 si=00 sh= 3 v=ffffffffc021dca0 sz=93
+ 79 vs_sb_remount_fs                                   si=02 sh= 3 v=ffffffffc021dd40 sz=b5
+ 80 vs_sb_statfs                                       si=02 sh= 3 v=ffffffffc021de00 sz=b3
+ 81 vs_sb_unfreeze_fs                                  si=00 sh= 3 v=ffffffffc021dec0 sz=9e
+ 82 vs_sb_thaw_super                                   si=02 sh= 3 v=ffffffffc021df60 sz=a9
+ 83 vs_sb_freeze_fs                                    si=02 sh= 3 v=ffffffffc021e010 sz=9e
+ 84 vs_sb_freeze_super                                 si=02 sh= 3 v=ffffffffc021e0b0 sz=a9
+ 85 vs_sb_sync_fs                                      si=02 sh= 3 v=ffffffffc021e160 sz=a9
+ 86 vs_sb_put_super                                    si=02 sh= 3 v=ffffffffc021e210 sz=93
+ 87 vs_sb_evict_inode                                  si=00 sh= 3 v=ffffffffc021e2b0 sz=9b
+ 88 vs_sb_drop_inode                                   si=02 sh= 3 v=ffffffffc021e350 sz=a6
+ 89 vs_sb_write_inode                                  si=02 sh= 3 v=ffffffffc021e400 sz=b3
+ 90 vs_sb_dirty_inode                                  si=00 sh= 3 v=ffffffffc021e4c0 sz=a6
+ 91 vs_sb_free_inode                                   si=02 sh= 3 v=ffffffffc021e570 sz=9b
+ 92 vs_sb_destroy_inode                                si=02 sh= 3 v=ffffffffc021e610 sz=9b
+ 93 vs_sb_alloc_inode                                  si=02 sh= 3 v=ffffffffc021e6b0 sz=a6
+ 94 vs_i_get_offset_ctx                                si=02 sh= 3 v=ffffffffc021e760 sz=aa
+ 95 vs_i_fileattr_get                                  si=02 sh= 3 v=ffffffffc021e810 sz=b6
+ 96 vs_i_fileattr_set                                  si=00 sh= 3 v=ffffffffc021e8d0 sz=c0
+ 97 vs_i_set_acl                                       si=02 sh= 3 v=ffffffffc021e990 sz=ca
+ 98 vs_i_get_acl                                       si=02 sh= 3 v=ffffffffc021ea60 sz=c6
+ 99 vs_i_tmpfile                                       si=02 sh= 3 v=ffffffffc021eb30 sz=c1
+100 vs_i_atomic_open                                   si=02 sh= 3 v=ffffffffc021ec00 sz=cb
+101 vs_i_update_time                                   si=02 sh= 3 v=ffffffffc021ecd0 sz=ac
+102 vs_i_fiemap                                        si=02 sh= 3 v=ffffffffc021ed80 sz=c2
+103 vs_i_listxattr                                     si=02 sh= 3 v=ffffffffc021ee50 sz=c1
+104 vs_i_getattr                                       si=02 sh= 3 v=ffffffffc021ef20 sz=d9
+105 vs_i_setattr                                       si=02 sh= 3 v=ffffffffc021f000 sz=bd
+106 vs_i_rename                                        si=02 sh= 3 v=ffffffffc021f0c0 sz=d3
+107 vs_i_mknod                                         si=02 sh= 3 v=ffffffffc021f100 sz=c8
+108 vs_i_rmdir                                         si=02 sh= 3 v=ffffffffc021f270 sz=ab
+109 vs_i_mkdir                                         si=02 sh= 3 v=ffffffffc021f320 sz=be
+110 vs_i_symlink                                       si=02 sh= 3 v=ffffffffc021f300 sz=bf
+111 vs_i_unlink                                        si=02 sh= 3 v=ffffffffc021f4a0 sz=ab
+112 vs_i_link                                          si=02 sh= 3 v=ffffffffc021f550 sz=b5
+113 vs_i_create                                        si=02 sh= 3 v=ffffffffc021f600 sz=c8
+114 vs_i_readlink                                      si=02 sh= 3 v=ffffffffc021f6e0 sz=bd
+115 vs_i_get_inode_acl                                 si=02 sh= 3 v=ffffffffc021f7a0 sz=bb
+116 vs_i_permission                                    si=02 sh= 3 v=ffffffffc021f800 sz=be
+117 vs_i_get_link                                      si=02 sh= 3 v=ffffffffc021f920 sz=bd
+118 vs_i_lookup                                        si=02 sh= 3 v=ffffffffc021f9e0 sz=ba
+119 vs_x_set                                           si=02 sh= 3 v=ffffffffc021fa00 sz=d1
+120 vs_x_get                                           si=02 sh= 3 v=ffffffffc021fb80 sz=c5
+121 vs_d_real                                          si=02 sh= 3 v=ffffffffc021fc50 sz=b1
+122 vs_d_manage                                        si=02 sh= 3 v=ffffffffc021fd00 sz=b3
+123 vs_d_automount                                     si=02 sh= 3 v=ffffffffc021fdd0 sz=af
+124 vs_d_dname                                         si=02 sh= 3 v=ffffffffc021fe80 sz=bb
+125 vs_d_iput                                          si=02 sh= 3 v=ffffffffc021ff00 sz=a0
+126 vs_d_prune                                         si=02 sh= 3 v=ffffffffc021ffe0 sz=93
+127 vs_d_release                                       si=02 sh= 3 v=ffffffffc0220080 sz=93
+128 vs_d_init                                          si=02 sh= 0 v=ffffffffc0220120 sz=9e
+129 vs_d_delete                                        si=02 sh= 3 v=ffffffffc02201c0 sz=9e
+130 vs_d_compare                                       si=02 sh= 3 v=ffffffffc0220260 sz=bd
+131 vs_d_hash                                          si=02 sh= 3 v=ffffffffc0220320 sz=ab
+132 vs_d_weak_revalidate                               si=02 sh= 3 v=ffffffffc02203d0 sz=a9
+133 vs_d_revalidate                                    si=02 sh= 3 v=ffffffffc0220480 sz=b0
+134 vs_f_uring_cmd_iopoll                              si=02 sh= 0 v=ffffffffc0220530 sz=c4
+135 vs_f_uring_cmd                                     si=02 sh= 3 v=ffffffffc0220600 sz=b8
+136 vs_f_fadvise                                       si=02 sh= 3 v=ffffffffc02206c0 sz=c8
+137 vs_f_remap_file_range                              si=02 sh= 0 v=ffffffffc0220790 sz=e0
+138 vs_f_copy_file_range                               si=02 sh= 3 v=ffffffffc0220870 sz=e0
+139 vs_f_show_fdinfo                                   si=02 sh= 3 v=ffffffffc0220950 sz=a9
+140 vs_f_fallocate                                     si=02 sh= 3 v=ffffffffc0220a00 sz=ca
+141 vs_f_setlease                                      si=02 sh= 3 v=ffffffffc0220ad0 sz=c6
+142 vs_f_splice_eof                                    si=02 sh= 3 v=ffffffffc0220ba0 sz=9c
+143 vs_f_splice_read                                   si=02 sh= 3 v=ffffffffc0220c40 sz=d6
+144 vs_f_splice_write                                  si=02 sh= 3 v=ffffffffc0220d20 sz=d6
+145 vs_f_flock                                         si=02 sh= 3 v=ffffffffc0220e00 sz=bc
+146 s_f_copy_file_range                                si=02 sh= 3 v=ffffffffc0220ec0 sz=d5
+147 vs_f_lock                                          si=02 sh= 3 v=ffffffffc0220fa0 sz=bc
+148 vs_f_fasync                                        si=02 sh= 3 v=ffffffffc0221060 sz=bc
+149 vs_f_fsync                                         si=02 sh= 3 v=ffffffffc0221120 sz=c8
+150 vs_f_release                                       si=02 sh= 3 v=ffffffffc02211f0 sz=b1
+151 vs_f_flush                                         si=02 sh= 3 v=ffffffffc0221200 sz=b1
+152 vs_f_open                                          si=02 sh= 3 v=ffffffffc0221370 sz=b1
+153 vs_f_mmap                                          si=02 sh= 3 v=ffffffffc0221430 sz=b1
+154 vs_f_compat_ioctl                                  si=02 sh= 3 v=ffffffffc0221400 sz=bd
+155 vs_f_unlocked_ioctl                                si=02 sh= 3 v=ffffffffc02215b0 sz=bd
+156 vs_f_poll                                          si=02 sh= 3 v=ffffffffc0221670 sz=b1
+157 vs_f_iterate_shared                                si=02 sh= 3 v=ffffffffc0221700 sz=b1
+158 vs_f_iopoll                                        si=02 sh= 3 v=ffffffffc02217f0 sz=c1
+159 vs_f_write_iter                                    si=02 sh= 3 v=ffffffffc02218c0 sz=bb
+160 vs_f_read_iter                                     si=02 sh= 3 v=ffffffffc0221900 sz=bb
+161 vs_f_write                                         si=02 sh= 3 v=ffffffffc0221a40 sz=c9
+162 vs_f_read                                          si=02 sh= 3 v=ffffffffc0221b10 sz=c9
+163 vs_f_llseek                                        si=02 sh= 3 v=ffffffffc0221b00 sz=bf
+164 vs_a_swap_rw                                       si=02 sh= 3 v=ffffffffc0221ca0 sz=c2
+165 vs_a_swap_deactivate                               si=02 sh= 3 v=ffffffffc0221d70 sz=a4
+166 vs_a_swap_activate                                 si=02 sh= 3 v=ffffffffc0221e00 sz=c6
+167 vs_a_error_remove_page                             si=02 sh= 3 v=ffffffffc0221ef0 sz=ae
+168 vs_a_is_dirty_writeback                            si=02 sh= 3 v=ffffffffc0221fa0 sz=b2
+169 vs_a_is_partially_uptodate                         si=02 sh= 3 v=ffffffffc0222000 sz=c2
+170 vs_a_launder_folio                                 si=02 sh= 3 v=ffffffffc0222130 sz=a6
+171 vs_a_migrate_folio                                 si=02 sh= 3 v=ffffffffc02221e0 sz=bf
+172 vs_a_direct_IO                                     si=02 sh= 3 v=ffffffffc0222200 sz=c3
+173 vs_a_free_folio                                    si=02 sh= 3 v=ffffffffc0222370 sz=9b
+174 vs_a_release_folio                                 si=02 sh= 3 v=ffffffffc0222410 sz=b6
+175 vs_a_invalidate_folio                              si=02 sh= 3 v=ffffffffc0222400 sz=b2
+176 vs_a_bmap                                          si=02 sh= 3 v=ffffffffc0222590 sz=af
+177 vs_a_write_end                                     si=02 sh= 3 v=ffffffffc0222640 sz=dc
+178 vs_a_write_begin                                   si=02 sh= 3 v=ffffffffc0222700 sz=d1
+179 vs_a_readahead                                     si=02 sh= 3 v=ffffffffc0222800 sz=9b
+180 vs_a_dirty_folio                                   si=02 sh= 3 v=ffffffffc02228a0 sz=b0
+181 vs_a_writepages                                    si=02 sh= 3 v=ffffffffc0222950 sz=ab
+182 vs_a_read_folio                                    si=02 sh= 3 v=ffffffffc0222a00 sz=b9
+183 vs_a_writepage                                     si=02 sh= 3 v=ffffffffc0222ac0 sz=b2
+184 vs_e_commit_blocks                                 si=02 sh= 3 v=ffffffffc0222b80 sz=c1
+185 vs_e_map_blocks                                    si=02 sh= 3 v=ffffffffc0222c50 sz=d4
+186 vs_e_get_uuid                                      si=02 sh= 3 v=ffffffffc0222d30 sz=b9
+187 vs_e_commit_metadata                               si=02 sh= 3 v=ffffffffc0222df0 sz=a0
+188 vs_e_get_parent                                    si=02 sh= 3 v=ffffffffc0222e90 sz=a9
+189 vs_e_get_name                                      si=02 sh= 3 v=ffffffffc0222f40 sz=b7
+190 vs_e_fh_to_parent                                  si=02 sh= 0 v=ffffffffc0223000 sz=be
+191 vs_e_fh_to_dentry                                  si=02 sh= 3 v=ffffffffc02230c0 sz=be
+192 vs_e_encode_fh                                     si=02 sh= 3 v=ffffffffc0223180 sz=c0
+193 vs_vm_find_special_page                            si=02 sh= 0 v=ffffffffc0223240 sz=b1
+194 vs_vm_get_policy                                   si=02 sh= 3 v=ffffffffc0223300 sz=b1
+195 vs_vm_set_policy                                   si=02 sh= 3 v=ffffffffc02233c0 sz=ab
+196 vs_vm_name                                         si=02 sh= 0 v=ffffffffc0223470 sz=a7
+197 vs_vm_access                                       si=02 sh= 3 v=ffffffffc0223520 sz=c9
+198 vs_vm_pfn_mkwrite                                  si=02 sh= 3 v=ffffffffc02235f0 sz=a4
+199 vs_vm_page_mkwrite                                 si=02 sh= 3 v=ffffffffc02236a0 sz=a4
+200 vs_vm_pagesize                                     si=02 sh= 3 v=ffffffffc0223750 sz=a2
+201 vs_vm_map_pages                                    si=02 sh= 3 v=ffffffffc0223800 sz=bb
+202 vs_vm_huge_fault                                   si=02 sh= 3 v=ffffffffc02238c0 sz=af
+203 vs_vm_fault                                        si=02 sh= 3 v=ffffffffc0223970 sz=a4
+204 vs_vm_mprotect                                     si=02 sh= 3 v=ffffffffc0223a20 sz=bf
+205 vs_vm_mremap                                       si=00 sh= 3 v=ffffffffc0223ae0 sz=9e
+206 vs_vm_may_split                                    si=02 sh= 3 v=ffffffffc0223b80 sz=ab
+207 vs_vm_close                                        si=02 sh= 3 v=ffffffffc0223c30 sz=93
+208 vs_vm_open                                         si=02 sh= 3 v=ffffffffc0223cd0 sz=92
+209 vs_sf_store                                        si=02 sh= 3 v=ffffffffc0223d70 sz=c5
+210 vs_sf_show                                         si=02 sh= 3 v=ffffffffc0223e40 sz=ba
+211 vs_nu_f_open                                       si=00 sh= 3 v=ffffffffc0223f00 sz=d6
+212 vsp_fail_end_wq_wait_timeout                       si=12 sh= 3 v=ffffffffc0219f80 sz=b3
+213 hpvs_BUG_ON                                        si=12 sh= 3 v=ffffffffc0219500 sz=e
+214 vsp_new_vsm_get                                    si=12 sh= 3 v=ffffffffc0219610 sz=e
+215 inc_access_count                                   si=12 sh= 3 v=ffffffffc021a710 sz=22
+216 hpvs_kzalloc                                       si=12 sh= 3 v=ffffffffc02194e0 sz=10
+217 vsp_stop_recv_inc                                  si=12 sh= 3 v=ffffffffc0219650 sz=e
+218 vsp_fn_count_store                                 si=12 sh= 3 v=ffffffffc02199d0 sz=39
+219 vsp_none_count_dec_and_test                        si=12 sh= 3 v=ffffffffc0219960 sz=22
+220 hpvs_snprintf                                      si=12 sh= 3 v=ffffffffc0219400 sz=64
+221 vsp_is_upgrading_get                               si=12 sh= 3 v=ffffffffc021a0e0 sz=e
+222 no_xattr_list                                      si=12 sh= 3 v=ffffffffc021d190 sz=9
+223 vsp_stop_recv_read                                 si=12 sh= 3 v=ffffffffc0219640 sz=d
+224 _store                                             si=12 sh= 3 v=ffffffffc0219660 sz=55
+225 vsp_stop_send_read                                 si=12 sh= 3 v=ffffffffc0219620 sz=d
+226 cleanup_module                                     si=12 sh= 5 v=ffffffffc0223fe0 sz=bd
+227 vsp_recv_count_dec_and_test                        si=12 sh= 3 v=ffffffffc0219790 sz=22
+228 hpvs_kfree                                         si=12 sh= 3 v=ffffffffc02194f0 sz=b
+229 vsp_none_end_wq_wait                               si=12 sh= 3 v=ffffffffc0219a30 sz=80
+230 vsp_is_unloading                                   si=12 sh= 3 v=ffffffffc021a410 sz=12
+231 vsp_recv_end_wq_wake_up_all                        si=00 sh= 3 v=ffffffffc0219ee0 sz=1b
+232 upgrade_module                                     si=12 sh= 3 v=ffffffffc021a4e0 sz=222
+233 vsp_none_end_wq_wake_up_all                        si=12 sh= 3 v=ffffffffc0219a10 sz=1b
+234 vsp_fail_end_wq_wait                               si=00 sh= 3 v=ffffffffc0219f00 sz=80
+235 vsp_recv_count_read                                si=12 sh= 3 v=ffffffffc0219710 sz=55
+236 vsp_stop_send_inc                                  si=12 sh= 3 v=ffffffffc0219630 sz=e
+237 vsp_wait_stop_send                                 si=12 sh= 3 v=ffffffffc021a210 sz=9e
+238 vsp_resume_recv                                    si=12 sh= 3 v=ffffffffc021a380 sz=22
+239 hpvs_debug_check                                   si=12 sh= 3 v=ffffffffc0219520 sz=7
+240 vsp_is_upgrading_set                               si=12 sh= 3 v=ffffffffc021a0f0 sz=e
+241 p_all                                              si=12 sh= 3 v=ffffffffc0219b70 sz=d8
+242 vsp_send_count_dec_and_test                        si=12 sh= 3 v=ffffffffc02196e0 sz=22
+243 upgrade_is_broken                                  si=12 sh= 3 v=ffffffffc02190e0 sz=6e
+244 vsp_call_upgrade_stage                             si=12 sh= 3 v=ffffffffc021a130 sz=4c
+245 dec_access_count                                   si=12 sh= 3 v=ffffffffc021a740 sz=7f
+246 vsp_resume_send                                    si=12 sh= 3 v=ffffffffc021a350 sz=22
+247 hpvs_info                                          si=12 sh= 3 v=ffffffffc0219480 sz=15
+248 vsp_call_upgrade_module                            si=00 sh= 3 v=ffffffffc021a180 sz=21
+249 vsp_clean_no_unload                                si=12 sh= 3 v=ffffffffc021a400 sz=e
+250 vsp_fn_count_load                                  si=12 sh= 3 v=ffffffffc02199b0 sz=15
+251 dec_fail_count                                     si=12 sh= 3 v=ffffffffc021a3b0 sz=25
+252 vsp_send_end_wq_wake_up_all                        si=12 sh= 3 v=ffffffffc0219de0 sz=1b
+253 vsp_remain_ktime_get                               si=12 sh= 3 v=ffffffffc0219580 sz=29
+254 vsp_wait_stop_recv                                 si=12 sh= 3 v=ffffffffc021a2b0 sz=9e
+255 vsm_end_access                                     si=12 sh= 3 v=ffffffffc021aa00 sz=ae
+256 hpvs_current_pid                                   si=12 sh= 3 v=ffffffffc0219560 sz=16
+257 hpvs_WARN                                          si=12 sh= 3 v=ffffffffc0219510 sz=e
+258 register_vs_module                                 si=12 sh= 3 v=ffffffffc0219300 sz=f3
+259 vsp_upgraded_wq_wake_up_all                        si=12 sh= 3 v=ffffffffc021a0c0 sz=1b
+260 vsp_recv_end_wq_wait_int_timeout                   si=12 sh= 3 v=ffffffffc0219e00 sz=d8
+261 vsp_set_no_unload                                  si=12 sh= 3 v=ffffffffc021a3e0 sz=14
+262 vsp_none_count_read                                si=12 sh= 3 v=ffffffffc02197c0 sz=55
+263 vsp_start_time_set                                 si=12 sh= 3 v=ffffffffc021a100 sz=13
+264 hpvs_warn                                          si=12 sh= 3 v=ffffffffc02194a0 sz=15
+265 vsp_send_count_inc                                 si=12 sh= 3 v=ffffffffc02196c0 sz=1f
+266 vsp_fail_count_inc                                 si=12 sh= 3 v=ffffffffc0219990 sz=e
+267 vsp_recv_count_inc                                 si=12 sh= 3 v=ffffffffc0219770 sz=1f
+268 vsp_replace_curr_module                            si=12 sh= 3 v=ffffffffc021a1e0 sz=2f
+269 vsp_none_count_inc                                 si=12 sh= 3 v=ffffffffc0219940 sz=1f
+270 vsm_begin_access                                   si=12 sh= 3 v=ffffffffc021a7c0 sz=237
+271 unlock_vsp                                         si=12 sh= 3 v=ffffffffc02195e0 sz=12
+272 hpvs_err                                           si=12 sh= 3 v=ffffffffc02194c0 sz=15
+273 vsp_call_degrade_module                            si=12 sh= 3 v=ffffffffc021a1b0 sz=2a
+274 fuse_inode_init_once                               si=00 sh= 3 v=ffffffffc021d1a0 sz=b
+275 vsp_none_end_wq_wait_timeout                       si=12 sh= 3 v=ffffffffc0219ab0 sz=b4
+276 vsp_fail_count_dec                                 si=12 sh= 3 v=ffffffffc02199a0 sz=e
+277 hpvs_msecs_to_jiffies                              si=12 sh= 3 v=ffffffffc0219530 sz=b
+278 hpvs_in_atomic                                     si=00 sh= 3 v=ffffffffc0219540 sz=16
+279 vsp_curr_get                                       si=12 sh= 3 v=ffffffffc0219600 sz=e
+280 hpvs_smp_mb                                        si=12 sh= 3 v=ffffffffc0219470 sz=d
+281 vsp_upgrade_err_set                                si=12 sh= 3 v=ffffffffc021a120 sz=d
+282 lock_vsp                                           si=12 sh= 3 v=ffffffffc02195c0 sz=12
+283 vsp_upgraded_wq_wait                               si=12 sh= 3 v=ffffffffc021a040 sz=80
+284 vsp_upgrade_timeout_s_get                          si=12 sh= 3 v=ffffffffc02195b0 sz=e

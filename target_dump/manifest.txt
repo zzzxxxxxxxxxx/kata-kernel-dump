@@ -1,0 +1,43 @@
+# kata kernel full dump manifest
+generated: 2026-12-18 05:51:31 
+
+## direct
+file      : /home/user/Doubao/chats/38461027110091010/kata-dump-out/direct.bin
+start     : 0xffff800001000000
+end       : 0xffff800004400000  (exclusive)
+size      : 54525952 bytes (0x3400000)
+sha256    : 6cbdf830fccff299bcb1773d9e55c79e353373e905caeabf014f98bdb3f4dedd
+blocks    : 52/52 present
+fault     : none
+missing   : none
+holes(miss>0 per block):
+  0xffff800001d00000  block 0xd00000  miss=234
+  0xffff800001e00000  block 0xe00000  miss=256 (整块不可读)
+  0xffff800001f00000  block 0xf00000  miss=256 (整块不可读)
+  0xffff800002000000  block 0x1000000  miss=35
+  0xffff800002100000  block 0x1100000  miss=10
+  0xffff800002a00000  block 0x1a00000  miss=16
+  0xffff800002e00000  block 0x1e00000  miss=4
+  0xffff800003200000  block 0x2200000  miss=133
+  0xffff800003300000  block 0x2300000  miss=257 (整块不可读)
+  0xffff800003400000  block 0x2400000  miss=257 (整块不可读)
+  0xffff800003c00000  block 0x2c00000  miss=2
+  0xffff800003d00000  block 0x2d00000  miss=42
+
+## text
+file      : /home/user/Doubao/chats/38461027110091010/kata-dump-out/text_partial.bin
+start     : 0xffff87ff81000000
+end       : 0xffff87ff83c00000  (exclusive)
+size      : 46137344 bytes (0x2c00000)
+sha256    : 460462a2c4470019ae9d1253f709beb5a12bc632104cbe5a2b9430629316721e
+blocks    : 34/44 present
+fault     : 0xffff87ff82900000 rc=-9, 0xffff87ff83100000 rc=-9, 0xffff87ff83200000 rc=-9, 0xffff87ff83300000 rc=-9, 0xffff87ff83400000 rc=-9, 0xffff87ff83500000 rc=-9
+missing   : 0xffff87ff82900000, 0xffff87ff83100000, 0xffff87ff83200000, 0xffff87ff83300000, 0xffff87ff83400000, 0xffff87ff83500000, 0xffff87ff83800000, 0xffff87ff83900000, 0xffff87ff83a00000, 0xffff87ff83b00000
+holes(miss>0 per block):
+  0xffff87ff81d00000  block 0xd00000  miss=234
+  0xffff87ff81e00000  block 0xe00000  miss=256 (整块不可读)
+  0xffff87ff81f00000  block 0xf00000  miss=256 (整块不可读)
+  0xffff87ff82000000  block 0x1000000  miss=35
+  0xffff87ff82100000  block 0x1100000  miss=10
+  0xffff87ff82a00000  block 0x1a00000  miss=16
+  0xffff87ff82e00000  block 0x1e00000  miss=4

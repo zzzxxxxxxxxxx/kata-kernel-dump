@@ -1,0 +1,52 @@
+== PMEM TEST tag=baseline ==
+meminfo_pre: MemTotal:         992720 kB
+meminfo_pre: MemFree:          937712 kB
+meminfo_pre: MemAvailable:     928428 kB
+meminfo_pre: Buffers:               0 kB
+meminfo_pre: Cached:             1836 kB
+meminfo_pre: SReclaimable:        904 kB
+vmstat_pre: nr_free_pages 234365
+vmstat_pre: nr_inactive_anon 340
+vmstat_pre: nr_active_file 0
+iomem: 00001000-0009fbff : System RAM
+iomem: 00100000-3ffdffff : System RAM
+pre: lazy total_subsections open failed errno=2
+pre: lazy active_subsections open failed errno=2
+pre: lazy active_bytes open failed errno=2
+pre: lazy failures open failed errno=2
+mount /dev/pmem0 rc=0 errno=0 (ok)
+meminfo_mounted: MemTotal:         992720 kB
+meminfo_mounted: MemFree:          937460 kB
+meminfo_mounted: MemAvailable:     928176 kB
+meminfo_mounted: Buffers:              12 kB
+meminfo_mounted: Cached:             1824 kB
+meminfo_mounted: SReclaimable:        904 kB
+mounted: lazy total_subsections open failed errno=2
+mounted: lazy active_subsections open failed errno=2
+mounted: lazy active_bytes open failed errno=2
+mounted: lazy failures open failed errno=2
+open /mnt/data.bin fd=3 errno=0
+read data.bin total=67108864 lastn=0 errno=2
+mmap read sum=87
+after_read: lazy total_subsections open failed errno=2
+after_read: lazy active_subsections open failed errno=2
+after_read: lazy active_bytes open failed errno=2
+after_read: lazy failures open failed errno=2
+meminfo_after_read: MemTotal:         992720 kB
+meminfo_after_read: MemFree:          935952 kB
+meminfo_after_read: MemAvailable:     926740 kB
+meminfo_after_read: Buffers:              16 kB
+meminfo_after_read: Cached:             1820 kB
+meminfo_after_read: SReclaimable:       1044 kB
+write 1M ret=1048576 errno=2
+readback ret=1048576 first=5a errno=2
+after_write: lazy total_subsections open failed errno=2
+after_write: lazy active_subsections open failed errno=2
+after_write: lazy active_bytes open failed errno=2
+after_write: lazy failures open failed errno=2
+meminfo_after_write: MemTotal:         992720 kB
+meminfo_after_write: MemFree:          935952 kB
+meminfo_after_write: MemAvailable:     926808 kB
+meminfo_after_write: Buffers:              84 kB
+meminfo_after_write: Cached:             1956 kB
+meminfo_after_write: SReclaimable:       1044 kB

@@ -1,0 +1,64 @@
+index,file_offset_hex,va_hex,old_hex,new_hex,confidence,reason
+1,0x35fcc5,0xffff87ff8135fcc5,00,90,high,NOP+90
+2,0x35fcd5,0xffff87ff8135fcd5,00,90,high,dev_pagemap_percpu_release NOP+90 第6字节被零化
+3,0x35fd40,0xffff87ff8135fd40,00,0f,high,NOP 0f1f440000 首字节被零化
+4,0x35fff0,0xffff87ff8135fff0,00,0f,high,NOP 首字节被零化
+5,0x360605,0xffff87ff81360605,00,90,high,NOP+90 后的 90 被零化 (function 0x360600)
+6,0x360665,0xffff87ff81360665,00,90,high,NOP+90 (function 0x360660)
+7,0x360721,0xffff87ff81360721,00,72,high,jb 0x360730 (phys < range.start -> put_dev_pagemap) 的操作码首字节被零化
+8,0x36072a,0xffff87ff8136072a,00,0f,high,jae 0x360811 (phys <= range.end -> 检查 lazy flags) 的 0F 前缀被零化
+9,0x3607a1,0xffff87ff813607a1,00,48,high,"mov rcx,[rip+mem_section] 的 REX.W 前缀被零化 (48 8b 0d ...)"
+10,0x3607c5,0xffff87ff813607c5,00,83,high,"and eax,0x7f (section index) 的操作码被零化 (83 e0 7f)"
+11,0x3607e3,0xffff87ff813607e3,00,a8,high,"test al,8 (mem_section flags bit3 SECTION_IS_EARLY) 的操作码被零化 (a8 08)"
+12,0x36080c,0xffff87ff8136080c,00,e9,high,jmp 0x36076f (lazy lookup valid -> percpu_ref_tryget_live 快路径) 的操作码被零化
+13,0x360915,0xffff87ff81360915,00,90,high,NOP+90 (function 0x360910)
+14,0x360935,0xffff87ff81360935,00,90,high,NOP+90 (function 0x360930)
+15,0x360943,0xffff87ff81360943,00,31,high,"xor ecx,ecx: 31 c9 被零化为 00 c9 (xa_store_range 的 NULL 参数)"
+16,0x3609d5,0xffff87ff813609d5,00,90,high,NOP+90 (function 0x3609d0)
+17,0x3609f3,0xffff87ff813609f3,00,49,high,"lea rdx,[r9+0x88]: 49 8d 91 ... 首字节被零化"
+18,0x360ae5,0xffff87ff81360ae5,00,90,high,NOP+90 (function 0x360ae0)
+19,0x360af0,0xffff87ff81360af0,00,0f,high,NOP 首字节 (free_zone_device_page)
+20,0x360b1b,0xffff87ff81360b1b,00,66,high,66 90 (2字节 nop/static branch) 首字节被零化为 00 90
+21,0x360b74,0xffff87ff81360b74,00,5b,high,pop rbx: 5b c3 被零化为 00 c3
+22,0x360ba4,0xffff87ff81360ba4,00,75,high,jnz rel8 0x92 -> 0x360b38: 75 92 被零化为 00 92
+23,0x360c25,0xffff87ff81360c25,00,90,high,NOP+90 (percpu release 回调)
+24,0x360ccf,0xffff87ff81360ccf,00,48,high,"cmp qword [rip+disp],0: 48 83 3d ... 被零化"
+25,0x360cdd,0xffff87ff81360cdd,00,41,high,push r12: 41 54 被零化
+26,0x360cff,0xffff87ff81360cff,48,00,medium-high,"mov edx,0x48 (kzalloc size 0x48): ba 48 00 48 00 -> ba 48 00 00 00；0x48 是 2 字节前字节被复制"
+27,0x360da2,0xffff87ff81360da2,00,4c,high,"mov r12,[rdi+0x88] (4c 8b a7 88 00 00 00)"
+28,0x360df3,0xffff87ff81360df3,00,48,high,"add rsp,0x40 (48 83 c4 40)"
+29,0x360e1c,0xffff87ff81360e1c,00,e8,high,call 0xffff87ff812dbff0 (kmalloc_trace); e8 cf b1 f7 ff
+30,0x360e2d,0xffff87ff81360e2d,00,49,high,"shr r13,9 (49 c1 ed 09) nr_subsections"
+31,0x360e96,0xffff87ff81360e96,00,48,high,"movabs rdi,0x8000000000000163 (PAGE_KERNEL); or/and cc_mkdec 调用前首字节零化"
+32,0x360f29,0xffff87ff81360f29,00,f7,high,"test edi,0x1fffff (2MB 对齐检查, f7 c7 ff ff 1f 00) 首字节零化"
+33,0x360f38,0xffff87ff81360f38,00,48,high,"lea rsi,[rax+1] 首字节零化"
+34,0x360f8c,0xffff87ff81360f8c,00,48,high,"mov [rsp+8],rax 保存 range.start 首字节零化"
+35,0x361033,0xffff87ff81361033,00,48,high,"mov rax,[rbx+0x90] 读取 range.end 首字节零化"
+36,0x361053,0xffff87ff81361053,00,e8,high,call 0xffff87ff8107cbe0 (track_pfn_remap) e8 首字节零化
+37,0x361069,0xffff87ff81361069,00,ba,high,"mov edx,1 (mhp_range_allowed need_mapping 标志) ba 首字节零化"
+38,0x36107a,0xffff87ff8136107a,00,48,high,"lea rsi,[rax+1] 首字节零化"
+39,0x3610b9,0xffff87ff813610b9,00,48,high,"test rcx,rcx (48 85 c9) 首字节零化"
+40,0x3610c2,0xffff87ff813610c2,00,48,high,"mov rax,rbp (48 89 e8) 首字节零化"
+41,0x3610e9,0xffff87ff813610e9,00,f6,high,"test byte [rax],8 (early_section 位检查) 首字节零化"
+42,0x36110d,0xffff87ff8136110d,00,31,high,"xor edi,edi (untrack_pfn 第一参数 vma=NULL) 首字节零化"
+43,0x3611e2,0xffff87ff813611e2,00,48,high,"mov rbx,rax (保存 vmemmap struct page 起始地址) REX 前缀零化"
+44,0x3611f5,0xffff87ff813611f5,00,90,high,NOP+90 (ensure_lazy)
+45,0x361208,0xffff87ff81361208,00,41,high,push r15 (41 57) 首字节零化
+46,0x36122f,0xffff87ff8136122f,00,48,high,"cmp qword [rdi+0x10],rdx (48 39 57 10) 首字节零化"
+47,0x36125f,0xffff87ff8136125f,00,48,high,"mov [rsp+0x18],rcx (48 89 4c 24 18) 保存 current"
+48,0x361288,0xffff87ff81361288,00,44,high,"mov ecx,r15d (44 89 f9) 子节位号"
+49,0x361297,0xffff87ff81361297,00,4d,high,"lea r12,[r14+0x38] (&lazy->lock) 首字节零化"
+50,0x3613c8,0xffff87ff813613c8,00,89,high,"mov [rsp+0x10],eax 保存 add_pages 返回错误码"
+51,0x361469,0xffff87ff81361469,00,49,high,"mov r15,rax (49 89 c7) 首字节被零化; 循环尾 jmp 0x36126a"
+52,0x3614a1,0xffff87ff813614a1,00,31,high,"xor ecx,ecx: 31 c9 被零化为 00 c9 (altmap=NULL)"
+53,0x361500,0xffff87ff81361500,00,49,high,"mov rdx,[r14] (lazy->pgmap): 49 8b 16 首字节被零化，与 0x3618a4 同模式"
+54,0x361517,0xffff87ff81361517,00,48,high,"mov rdi,[rsp+0x10] (48 8b 7c 24 10) 的 REX 前缀被零化"
+55,0x361521,0xffff87ff81361521,00,e8,high,call 0xffff87ff81335ac0 (fill_subsection_map bit set): e8 9a 45 fd ff 首字节被零化
+56,0x3615e7,0xffff87ff813615e7,00,e8,high,call 0xffff87ff81d08ff0 (remove_pfn_range_from_zone): e8 04 7a 9a 00 首字节被零化
+57,0x3616ae,0xffff87ff813616ae,00,49,high,"lea rbp,[r14+0x38] (&lazy->lock) 首字节零化"
+58,0x3617bd,0xffff87ff813617bd,00,e8,high,call 0xffff87ff81d08ff0 (remove_pfn_range_from_zone) e8 首字节零化
+59,0x36180f,0xffff87ff8136180f,00,48,high,"mov rdi,[rbp+0x88] (pgmap->range.start) 首字节零化"
+60,0x36182e,0xffff87ff8136182e,00,48,high,"mov rsi,[rbp+0x88] (pgmap->range.start) 首字节零化"
+61,0x36183c,0xffff87ff8136183c,00,48,high,"lea rdx,[rax+1] (range.end+1) 首字节零化"
+62,0x874735,0xffff87ff81874735,00,90,high,pmem_attach_disk 16B 对齐入口 NOP 后 90 被零化 (0f 1f 44 00 00 00 55 -> 0f 1f 44 00 00 90 55)
+63,0x874a2f,0xffff87ff81874a2f,00,48,high,"pmem_attach_disk 读取 dax_ops 的 lea rsi 的 REX.W 前缀 0x48 被零化，目标为 dax_operations@0xffff87ff8231f340；修复后可确认 alloc_dax(pmem,&pmem_dax_ops)"

@@ -1,0 +1,164 @@
+[
+  {
+    "module": "fmmap",
+    "segment": "rodata",
+    "va": "0xffffffffc0206048",
+    "old": "0x0",
+    "new": "0x4c",
+    "confidence": "high",
+    "reason": "ELF note3 GNU property name should be \"Linux\\0\"; restoring leading L"
+  },
+  {
+    "module": "fmmap",
+    "segment": "rodata",
+    "va": "0xffffffffc0206054",
+    "old": "0x0",
+    "new": "0xac",
+    "confidence": "high",
+    "reason": "__ksymtab GPL symbol value_offset low byte; restores target fmmap_reg_ops@c0201000"
+  },
+  {
+    "module": "fmmap",
+    "segment": "rodata",
+    "va": "0xffffffffc020605c",
+    "old": "0x0",
+    "new": "0x22",
+    "confidence": "high",
+    "reason": "__ksymtab namespace_offset low byte; restores offset 0xb22 -> c0206b7e empty namespace"
+  },
+  {
+    "module": "fmmap",
+    "segment": "rodata",
+    "va": "0xffffffffc0206b70",
+    "old": "0x0",
+    "new": "0x66",
+    "confidence": "high",
+    "reason": "fmmap_reg_ops export name string leading f zeroed"
+  },
+  {
+    "module": "fmmap",
+    "segment": "rodata",
+    "va": "0xffffffffc02061b0",
+    "old": "0x0",
+    "new": "0x1",
+    "confidence": "high",
+    "reason": "KERN_SOH prefix byte for FMMAP ERR format string"
+  },
+  {
+    "module": "fmmap",
+    "segment": "rodata",
+    "va": "0xffffffffc0206258",
+    "old": "0x0",
+    "new": "0x1",
+    "confidence": "high",
+    "reason": "KERN_SOH prefix byte for FMMAP ERR format string"
+  },
+  {
+    "module": "fmmap",
+    "segment": "rodata",
+    "va": "0xffffffffc0206338",
+    "old": "0x0",
+    "new": "0x1",
+    "confidence": "high",
+    "reason": "KERN_SOH prefix byte for FMMAP ERR format string"
+  },
+  {
+    "module": "fmmap",
+    "segment": "rodata",
+    "va": "0xffffffffc0206440",
+    "old": "0x0",
+    "new": "0x1",
+    "confidence": "high",
+    "reason": "KERN_SOH prefix byte for FMMAP ERR format string"
+  },
+  {
+    "module": "fmmap",
+    "segment": "rodata",
+    "va": "0xffffffffc02063e0",
+    "old": "0x0",
+    "new": "0x66",
+    "confidence": "high",
+    "reason": "bug_table file_disp target c02063e0; restore leading f of fmmap_main.c path"
+  },
+  {
+    "module": "fmmap",
+    "segment": "data",
+    "va": "0xffffffffc0204270",
+    "old": "0x0",
+    "new": "0x70",
+    "confidence": "high",
+    "reason": "global tg list_head next pointer self-reference c0204200->c0204270; prev already c0204270"
+  },
+  {
+    "module": "fmmap",
+    "segment": "data",
+    "va": "0xffffffffc0204948",
+    "old": "0x0",
+    "new": "0x10",
+    "confidence": "high",
+    "reason": "core symtab entry16 st_value low byte; fmmap_unmap_node c0202500->c0202510 (matches __mcount_loc and function alignment)"
+  },
+  {
+    "module": "virtio_fmmap",
+    "segment": "text",
+    "va": "0xffffffffc020f081",
+    "old": "0x0",
+    "new": "0x53",
+    "confidence": "high",
+    "reason": "missing push rbx in probe prologue; epilogue pop rbx/pop rbp confirms"
+  },
+  {
+    "module": "virtio_fmmap",
+    "segment": "text",
+    "va": "0xffffffffc020f2c9",
+    "old": "0x0",
+    "new": "0x41",
+    "confidence": "high",
+    "reason": "missing REX.B prefix; restores mov r8d,0xcc0 fifth arg to virtqueue_add_inbuf, matches loop at f333"
+  },
+  {
+    "module": "virtio_fmmap",
+    "segment": "text",
+    "va": "0xffffffffc020f3ea",
+    "old": "0x0",
+    "new": "0x48",
+    "confidence": "high",
+    "reason": "missing REX.W prefix; restores mov rsi,rbx before virtqueue_get_buf in drain loop"
+  },
+  {
+    "module": "virtio_fmmap",
+    "segment": "data",
+    "va": "0xffffffffc0211148",
+    "old": "0x0",
+    "new": "0x8",
+    "confidence": "high",
+    "reason": "module list next pointer c0204300->c0204308 (fmmap module+8); fmmap prev points c0211148"
+  },
+  {
+    "module": "virtio_fmmap",
+    "segment": "data",
+    "va": "0xffffffffc0211639",
+    "old": "0x0",
+    "new": "0xf0",
+    "confidence": "high",
+    "reason": "symtab entry1 st_value low byte; virtio_fmmap_remove c0200000->c020f000"
+  },
+  {
+    "module": "virtio_fmmap",
+    "segment": "data",
+    "va": "0xffffffffc02116f1",
+    "old": "0x0",
+    "new": "0x76",
+    "confidence": "high",
+    "reason": "strtab entry1 first char zeroed; restores name virtio_fmmap_remove"
+  },
+  {
+    "module": "virtio_fmmap",
+    "segment": "data",
+    "va": "0xffffffffc0211010",
+    "old": "0x0",
+    "new": "0x2a",
+    "confidence": "high",
+    "reason": "virtio_find_vqs names[0] pointer c0213100->c021312a, pointing to rodata string virtio-fmmap"
+  }
+]

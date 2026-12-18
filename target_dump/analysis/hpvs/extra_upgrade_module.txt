@@ -1,0 +1,97 @@
+
+int32_t fcn.ffffffffc021a4e6(void)
+{
+    code *pcVar1;
+    int32_t iVar2;
+    int64_t iVar3;
+    int64_t in_GS_OFFSET;
+    undefined auStack_58 [64];
+    int64_t var_18h;
+    
+    var_18h = *(int64_t *)(in_GS_OFFSET + 0x20b70);
+    sym.lock_vsp();
+    iVar3 = sym.vsp_curr_get();
+    if (iVar3 != 0) {
+        iVar3 = sym.vsp_new_vsm_get();
+        if (iVar3 != 0) {
+            iVar2 = sym.vsp_call_upgrade_stage(0);
+            if (iVar2 == 0) {
+                sym.vsp_upgrade_err_set(0);
+                sym.vsp_start_time_set();
+                sym.vsp_is_upgrading_set(1);
+                sym.hpvs_smp_mb();
+                iVar2 = sym.vsp_call_upgrade_stage(1);
+                if (iVar2 == 0) {
+                    sym.vsp_stop_send_inc();
+                    iVar2 = sym.vsp_call_upgrade_stage(2);
+                    if (iVar2 == 0) {
+                        iVar2 = sym.__vsp_wait_end(1);
+                        sym.hpvs_snprintf(auStack_58, 0x40, 0xffffffffc022cfdb, iVar2);
+                        sym.hpvs_info(auStack_58);
+                        if (iVar2 == 0) {
+                            iVar2 = sym.vsp_call_upgrade_stage(3);
+                            if (iVar2 == 0) {
+                                sym.vsp_stop_recv_inc();
+                                iVar2 = sym.vsp_call_upgrade_stage(4);
+                                if (iVar2 == 0) {
+                                    iVar2 = sym.__vsp_wait_end(2);
+                                    sym.hpvs_snprintf(auStack_58, 0x40, 0xffffffffc022cff9, iVar2);
+                                    sym.hpvs_info(auStack_58);
+                                    if (iVar2 == 0) {
+                                        iVar2 = sym.vsp_call_upgrade_stage(5);
+                                        if (iVar2 == 0) {
+                                            iVar2 = sym.vsp_call_upgrade_module();
+                                            if (iVar2 == 0) {
+                                                sym.vsp_call_degrade_module();
+                                                sym.vsp_replace_curr_module();
+                                                sym.vsp_resume_recv();
+                                                sym.vsp_call_upgrade_stage(6);
+                                                sym.vsp_resume_send();
+                                                sym.vsp_call_upgrade_stage(7);
+                                                sym.vsp_none_end_wq_wait();
+                                                sym.vsp_fail_end_wq_wait();
+                                                sym.vsp_call_upgrade_stage(8);
+                                                goto code_r0xffffffffc021a554;
+                                            }
+                                        }
+                                    }
+                                }
+                                sym.vsp_resume_recv();
+                                sym.vsp_call_upgrade_stage(6);
+                            }
+                        }
+                    }
+                    sym.vsp_resume_send();
+                    sym.vsp_call_upgrade_stage(7);
+                    if (iVar2 != -0x3e) {
+                        iVar3 = sym.vsp_remain_ktime_get();
+                        if (0 < iVar3) {
+                            sym.vsp_none_end_wq_wait_timeout(iVar3);
+                        }
+                        iVar3 = sym.vsp_remain_ktime_get();
+                        if (0 < iVar3) {
+                            sym.vsp_fail_end_wq_wait_timeout(iVar3);
+                        }
+                    }
+                    sym.vsp_call_upgrade_stage(8);
+                }
+code_r0xffffffffc021a554:
+                sym.vsp_is_upgrading_set(0);
+                sym.vsp_upgraded_wq_wake_up_all();
+                sym.vsp_upgrade_err_set(0);
+            }
+            sym.unlock_vsp();
+            goto code_r0xffffffffc021a56c;
+        }
+    }
+    sym.unlock_vsp();
+    iVar2 = -0x16;
+    sym.hpvs_info(0xffffffffc022cfc2);
+code_r0xffffffffc021a56c:
+    if (var_18h == *(int64_t *)(in_GS_OFFSET + 0x20b70)) {
+        return iVar2;
+    }
+    // WARNING: Does not return
+    pcVar1 = (code *)invalidInstructionException();
+    (*pcVar1)();
+}

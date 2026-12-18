@@ -13,9 +13,10 @@ mkdir -p hostshare
 (cd root && find . -print0 | cpio --null -o -H newc 2>/dev/null | gzip -1 > ../initrd.cpio.gz)
 KERNEL=../build/linux-6.6.95/arch/x86/boot/bzImage
 timeout "$TMO" qemu-system-x86_64 \
-  -enable-kvm -cpu host -smp 2 -m 1024 \
+  -enable-kvm -cpu host -smp 2 -m "${QEMUMEM:-1024}" \
   -kernel "$KERNEL" -initrd initrd.cpio.gz \
   -append "console=ttyS0 nokaslr panic=-1 oops=panic ${KEXTRA:-mitigations=off cgroup.memory=nokmem}" \
   -virtfs local,path="$PWD/hostshare",mount_tag=host0,security_model=none \
+  ${QEMU_EXTRA:-} \
   -nographic -no-reboot -monitor none 2>&1
 echo "QEMU_RC=$?"

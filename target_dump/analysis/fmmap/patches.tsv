@@ -1,0 +1,19 @@
+module	segment	va	old	new	confidence	reason
+fmmap	rodata	0xffffffffc0206048	0x00	0x4c	high	ELF note3 GNU property name should be "Linux\0"; restoring leading L
+fmmap	rodata	0xffffffffc0206054	0x00	0xac	high	__ksymtab GPL symbol value_offset low byte; restores target fmmap_reg_ops@c0201000
+fmmap	rodata	0xffffffffc020605c	0x00	0x22	high	__ksymtab namespace_offset low byte; restores offset 0xb22 -> c0206b7e empty namespace
+fmmap	rodata	0xffffffffc0206b70	0x00	0x66	high	fmmap_reg_ops export name string leading f zeroed
+fmmap	rodata	0xffffffffc02061b0	0x00	0x01	high	KERN_SOH prefix byte for FMMAP ERR format string
+fmmap	rodata	0xffffffffc0206258	0x00	0x01	high	KERN_SOH prefix byte for FMMAP ERR format string
+fmmap	rodata	0xffffffffc0206338	0x00	0x01	high	KERN_SOH prefix byte for FMMAP ERR format string
+fmmap	rodata	0xffffffffc0206440	0x00	0x01	high	KERN_SOH prefix byte for FMMAP ERR format string
+fmmap	rodata	0xffffffffc02063e0	0x00	0x66	high	bug_table file_disp target c02063e0; restore leading f of fmmap_main.c path
+fmmap	data	0xffffffffc0204270	0x00	0x70	high	global tg list_head next pointer self-reference c0204200->c0204270; prev already c0204270
+fmmap	data	0xffffffffc0204948	0x00	0x10	high	core symtab entry16 st_value low byte; fmmap_unmap_node c0202500->c0202510 (matches __mcount_loc and function alignment)
+virtio_fmmap	text	0xffffffffc020f081	0x00	0x53	high	missing push rbx in probe prologue; epilogue pop rbx/pop rbp confirms
+virtio_fmmap	text	0xffffffffc020f2c9	0x00	0x41	high	missing REX.B prefix; restores mov r8d,0xcc0 fifth arg to virtqueue_add_inbuf, matches loop at f333
+virtio_fmmap	text	0xffffffffc020f3ea	0x00	0x48	high	missing REX.W prefix; restores mov rsi,rbx before virtqueue_get_buf in drain loop
+virtio_fmmap	data	0xffffffffc0211148	0x00	0x08	high	module list next pointer c0204300->c0204308 (fmmap module+8); fmmap prev points c0211148
+virtio_fmmap	data	0xffffffffc0211639	0x00	0xf0	high	symtab entry1 st_value low byte; virtio_fmmap_remove c0200000->c020f000
+virtio_fmmap	data	0xffffffffc02116f1	0x00	0x76	high	strtab entry1 first char zeroed; restores name virtio_fmmap_remove
+virtio_fmmap	data	0xffffffffc0211010	0x00	0x2a	high	virtio_find_vqs names[0] pointer c0213100->c021312a, pointing to rodata string virtio-fmmap

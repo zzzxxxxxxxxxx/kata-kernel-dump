@@ -1,0 +1,1146 @@
+[
+ {
+  "va": "0xffffffffc0219d92",
+  "old": "0x0",
+  "new": "0x75",
+  "reason": "jne back to test eax loop after lock cmpxchg",
+  "confidence": "high",
+  "where": "trigger_freeze"
+ },
+ {
+  "va": "0xffffffffc021cab6",
+  "old": "0x0",
+  "new": "0x48",
+  "reason": "REX.W mov rdx,[rdx+0xc8] followed by test rdx,rdx",
+  "confidence": "high",
+  "where": "vs_dma_free_pages"
+ },
+ {
+  "va": "0xffffffffc021cc6d",
+  "old": "0x0",
+  "new": "0x48",
+  "reason": "test rdx,rdx after mov rdx,[rdx+0xc8] (REX.W zeroed)",
+  "confidence": "high",
+  "where": "vs_dma_free"
+ },
+ {
+  "va": "0xffffffffc021cd46",
+  "old": "0x0",
+  "new": "0x48",
+  "reason": "test rdx,rdx after mov rdx,[rax+0xc8] (REX.W zeroed)",
+  "confidence": "high",
+  "where": "vs_dma_alloc"
+ },
+ {
+  "va": "0xffffffffc0223fe8",
+  "old": "0x0",
+  "new": "0x53",
+  "reason": "push rbx prologue before lea rbx,[rip+..]",
+  "confidence": "high",
+  "where": "proxy_exit"
+ },
+ {
+  "va": "0xffffffffc021b68b",
+  "old": "0x0",
+  "new": "0x44",
+  "reason": "REX.R mov r13d,[rax+0xa8] (begin_access ctx id)",
+  "confidence": "high",
+  "where": "vs_v_find_vqs"
+ },
+ {
+  "va": "0xffffffffc021c230",
+  "old": "0x0",
+  "new": "0x44",
+  "reason": "REX.R mov r14d,[rdx+0xf8] (begin_access ctx id / restore)",
+  "confidence": "high",
+  "where": "vs_dma_unmap_resource"
+ },
+ {
+  "va": "0xffffffffc021c580",
+  "old": "0x0",
+  "new": "0x44",
+  "reason": "REX.R mov r14d,[rdx+0xdc]",
+  "confidence": "high",
+  "where": "vs_dma_unmap_page"
+ },
+ {
+  "va": "0xffffffffc021c735",
+  "old": "0x0",
+  "new": "0x44",
+  "reason": "REX.R mov r14d,[rax+0xe8]",
+  "confidence": "high",
+  "where": "vs_dma_get_sgtable"
+ },
+ {
+  "va": "0xffffffffc021c9b1",
+  "old": "0x0",
+  "new": "0x44",
+  "reason": "REX.R mov r14d,[rax+0x128]",
+  "confidence": "high",
+  "where": "vs_dma_alloc_noncontiguous"
+ },
+ {
+  "va": "0xffffffffc021c9de",
+  "old": "0x0",
+  "new": "0x48",
+  "reason": "REX.W mov rdx,[rax+0xc8] then test rdx",
+  "confidence": "high",
+  "where": "vs_dma_alloc_noncontiguous"
+ },
+ {
+  "va": "0xffffffffc0219164",
+  "old": "0x0",
+  "new": "0x53",
+  "reason": "push rbx (prologue/epilogue pairing)",
+  "confidence": "high",
+  "where": "trigger_unload"
+ },
+ {
+  "va": "0xffffffffc0219199",
+  "old": "0x0",
+  "new": "0x85",
+  "reason": "test eax,eax before jg after atomic read",
+  "confidence": "high",
+  "where": "trigger_unload"
+ },
+ {
+  "va": "0xffffffffc02191d1",
+  "old": "0x0",
+  "new": "0x4c",
+  "reason": "REX.WR prefix for mov r13,[rip+...]",
+  "confidence": "high",
+  "where": "trigger_unload"
+ },
+ {
+  "va": "0xffffffffc02191ef",
+  "old": "0x0",
+  "new": "0x83",
+  "reason": "sub esi,1 (retry loop)",
+  "confidence": "high",
+  "where": "trigger_unload"
+ },
+ {
+  "va": "0xffffffffc021924e",
+  "old": "0x0",
+  "new": "0x48",
+  "reason": "mov rdi,rbp before module_put",
+  "confidence": "high",
+  "where": "trigger_unload"
+ },
+ {
+  "va": "0xffffffffc0219957",
+  "old": "0x0",
+  "new": "0x48",
+  "reason": "add rax,[rdx+rdi*8] index qword array",
+  "confidence": "high",
+  "where": "vsp_none_count_inc"
+ },
+ {
+  "va": "0xffffffffc0219d1e",
+  "old": "0x0",
+  "new": "0x89",
+  "reason": "mov ecx,ebx variadic arg to snprintf",
+  "confidence": "high",
+  "where": "trigger_freeze"
+ },
+ {
+  "va": "0xffffffffc021a3ed",
+  "old": "0x0",
+  "new": "0xf0",
+  "reason": "lock prefix of lock add [rsp-4],0 smp_mb barrier",
+  "confidence": "high",
+  "where": "vsp_set_no_unload"
+ },
+ {
+  "va": "0xffffffffc021a35d",
+  "old": "0x0",
+  "new": "0x85",
+  "reason": "test ecx,ecx after lock dec (tentative)",
+  "confidence": "medium",
+  "where": "vsp_resume_send"
+ },
+ {
+  "va": "0xffffffffc021a7ff",
+  "old": "0x0",
+  "new": "0x89",
+  "reason": "mov edi,ebp logging arg",
+  "confidence": "high",
+  "where": "vsm_begin_access"
+ },
+ {
+  "va": "0xffffffffc021af7a",
+  "old": "0x0",
+  "new": "0x48",
+  "reason": "REX.W mov rax,[rax+0x2f0] vtable/device ptr",
+  "confidence": "high",
+  "where": "vs_v_enable_vq_after_reset"
+ },
+ {
+  "va": "0xffffffffc021b059",
+  "old": "0x0",
+  "new": "0x48",
+  "reason": "REX.W mov rax,[rax+0x88]",
+  "confidence": "high",
+  "where": "vs_v_disable_vq_and_reset"
+ },
+ {
+  "va": "0xffffffffc021b25f",
+  "old": "0x0",
+  "new": "0x48",
+  "reason": "REX.W mov rax,[rax+0x2f0]",
+  "confidence": "high",
+  "where": "vs_v_set_vq_affinity"
+ },
+ {
+  "va": "0xffffffffc021b31f",
+  "old": "0x0",
+  "new": "0x44",
+  "reason": "REX.R mov r12d,[rax+0xb8]",
+  "confidence": "high",
+  "where": "vs_v_bus_name"
+ },
+ {
+  "va": "0xffffffffc021c912",
+  "old": "0x0",
+  "new": "0x48",
+  "reason": "REX.W mov rax,[rax+0xc8] then test rax",
+  "confidence": "high",
+  "where": "vs_dma_free_noncontiguous"
+ },
+ {
+  "va": "0xffffffffc021ca90",
+  "old": "0x0",
+  "new": "0x44",
+  "reason": "REX.R mov r14d,[rdx+0x124] ctx id",
+  "confidence": "high",
+  "where": "vs_dma_free_pages"
+ },
+ {
+  "va": "0xffffffffc021d1da",
+  "old": "0x0",
+  "new": "0x8b",
+  "reason": "mov ebp,[rax+0x58]",
+  "confidence": "high",
+  "where": "vs_fs_type_kill_sb"
+ },
+ {
+  "va": "0xffffffffc021d3c9",
+  "old": "0x0",
+  "new": "0x8b",
+  "reason": "mov ebp,[rax+0x4c]",
+  "confidence": "high",
+  "where": "vs_fsc_reconfigure"
+ },
+ {
+  "va": "0xffffffffc021d50e",
+  "old": "0x0",
+  "new": "0x44",
+  "reason": "REX.R mov r12d,[rax+0x44]",
+  "confidence": "high",
+  "where": "vs_fsc_parse_monolithic"
+ },
+ {
+  "va": "0xffffffffc021d66e",
+  "old": "0x0",
+  "new": "0x44",
+  "reason": "REX.R mov r12d,[rax+0x3c]",
+  "confidence": "high",
+  "where": "vs_fsc_dup"
+ },
+ {
+  "va": "0xffffffffc021d9cf",
+  "old": "0x0",
+  "new": "0x48",
+  "reason": "REX.W mov rax,[rax+0x30] then r12d=[rax+0x10c]",
+  "confidence": "high",
+  "where": "vs_sb_show_stats"
+ },
+ {
+  "va": "0xffffffffc021db4f",
+  "old": "0x0",
+  "new": "0x48",
+  "reason": "REX.W mov rax,[rax+0x30]",
+  "confidence": "high",
+  "where": "vs_sb_show_devname"
+ },
+ {
+  "va": "0xffffffffc021ef5e",
+  "old": "0x0",
+  "new": "0x48",
+  "reason": "REX.W mov rax,[rax+0x30] first of two-level deref",
+  "confidence": "high",
+  "where": "vs_i_getattr"
+ },
+ {
+  "va": "0xffffffffc021f64c",
+  "old": "0x0",
+  "new": "0x44",
+  "reason": "REX.R mov r14d,[rdx+0x11c] ctx id",
+  "confidence": "high",
+  "where": "vs_i_create"
+ },
+ {
+  "va": "0xffffffffc021f8a6",
+  "old": "0x0",
+  "new": "0x48",
+  "reason": "REX.W lea rsi,[rsp+4]",
+  "confidence": "high",
+  "where": "vs_i_permission"
+ },
+ {
+  "va": "0xffffffffc021fa16",
+  "old": "0x0",
+  "new": "0x44",
+  "reason": "REX.R mov r14d,[rax+0x108] ctx id",
+  "confidence": "high",
+  "where": "vs_i_lookup"
+ },
+ {
+  "va": "0xffffffffc021fd3e",
+  "old": "0x0",
+  "new": "0x48",
+  "reason": "REX.W mov rax,[rax+0x60] then r12d=[rax+0xb4]",
+  "confidence": "high",
+  "where": "vs_d_manage"
+ },
+ {
+  "va": "0xffffffffc02204cd",
+  "old": "0x0",
+  "new": "0xf",
+  "reason": "cmovne ebx,eax",
+  "confidence": "high",
+  "where": "vs_d_revalidate"
+ },
+ {
+  "va": "0xffffffffc0220b0b",
+  "old": "0x0",
+  "new": "0x44",
+  "reason": "REX.R mov r14d,[rax+0x16c] ctx id",
+  "confidence": "high",
+  "where": "vs_f_setlease"
+ },
+ {
+  "va": "0xffffffffc0220d61",
+  "old": "0x0",
+  "new": "0x44",
+  "reason": "REX.R mov r14d,[rax+0x164] ctx id",
+  "confidence": "high",
+  "where": "vs_f_splice_write"
+ },
+ {
+  "va": "0xffffffffc0220e36",
+  "old": "0x0",
+  "new": "0x44",
+  "reason": "REX.R mov r13d,[rax+0x160] ctx id",
+  "confidence": "high",
+  "where": "vs_f_flock"
+ },
+ {
+  "va": "0xffffffffc0220fd6",
+  "old": "0x0",
+  "new": "0x44",
+  "reason": "REX.R mov r13d,[rax+0x154] ctx id",
+  "confidence": "high",
+  "where": "vs_f_lock"
+ },
+ {
+  "va": "0xffffffffc0221222",
+  "old": "0x0",
+  "new": "0x44",
+  "reason": "REX.R mov r12d,[rax+0x148] ctx id",
+  "confidence": "high",
+  "where": "vs_f_release"
+ },
+ {
+  "va": "0xffffffffc02216a2",
+  "old": "0x0",
+  "new": "0x44",
+  "reason": "REX.R mov r12d,[rax+0x130] ctx id",
+  "confidence": "high",
+  "where": "vs_f_poll"
+ },
+ {
+  "va": "0xffffffffc0221a7c",
+  "old": "0x0",
+  "new": "0x44",
+  "reason": "REX.R mov r14d,[rax+0x118] ctx id",
+  "confidence": "high",
+  "where": "vs_f_write"
+ },
+ {
+  "va": "0xffffffffc0221cd5",
+  "old": "0x0",
+  "new": "0x48",
+  "reason": "REX.W mov rax,[rax+0x68]",
+  "confidence": "high",
+  "where": "vs_a_swap_rw"
+ },
+ {
+  "va": "0xffffffffc0221e57",
+  "old": "0x0",
+  "new": "0x48",
+  "reason": "REX.W mov rax,[rax+0x68]",
+  "confidence": "high",
+  "where": "vs_a_swap_activate"
+ },
+ {
+  "va": "0xffffffffc0221f1f",
+  "old": "0x0",
+  "new": "0x44",
+  "reason": "REX.R mov r12d,[rax+0xf0] ctx id",
+  "confidence": "high",
+  "where": "vs_a_error_remove_page"
+ },
+ {
+  "va": "0xffffffffc0222096",
+  "old": "0x0",
+  "new": "0x48",
+  "reason": "REX.W mov rax,[rax+0x68]",
+  "confidence": "high",
+  "where": "vs_a_is_partially_uptodate"
+ },
+ {
+  "va": "0xffffffffc022215a",
+  "old": "0x0",
+  "new": "0x48",
+  "reason": "REX.W mov rax,[rax+0x68]",
+  "confidence": "high",
+  "where": "vs_a_launder_folio"
+ },
+ {
+  "va": "0xffffffffc022282a",
+  "old": "0x0",
+  "new": "0x48",
+  "reason": "REX.W mov rax,[rax+0x68]",
+  "confidence": "high",
+  "where": "vs_a_readahead"
+ },
+ {
+  "va": "0xffffffffc0222a32",
+  "old": "0x0",
+  "new": "0x48",
+  "reason": "REX.W mov rax,[rax+0x68]",
+  "confidence": "high",
+  "where": "vs_a_read_folio"
+ },
+ {
+  "va": "0xffffffffc0222ebc",
+  "old": "0x0",
+  "new": "0x48",
+  "reason": "REX.W mov rax,[rax+0x48]",
+  "confidence": "high",
+  "where": "vs_e_get_parent"
+ },
+ {
+  "va": "0xffffffffc02230fa",
+  "old": "0x0",
+  "new": "0x44",
+  "reason": "REX.R mov r14d,[rax+0x5c]",
+  "confidence": "high",
+  "where": "vs_e_fh_to_dentry"
+ },
+ {
+  "va": "0xffffffffc02231b9",
+  "old": "0x0",
+  "new": "0x48",
+  "reason": "REX.W mov rax,[rax+0x48]",
+  "confidence": "high",
+  "where": "vs_e_encode_fh"
+ },
+ {
+  "va": "0xffffffffc02233ef",
+  "old": "0x0",
+  "new": "0x44",
+  "reason": "REX.R mov r12d,[rax+0xb8] ctx id",
+  "confidence": "high",
+  "where": "vs_vm_set_policy"
+ },
+ {
+  "va": "0xffffffffc0223833",
+  "old": "0x0",
+  "new": "0x48",
+  "reason": "REX.W mov rax,[rax+0x78]",
+  "confidence": "high",
+  "where": "vs_vm_map_pages"
+ },
+ {
+  "va": "0xffffffffc0223999",
+  "old": "0x0",
+  "new": "0x48",
+  "reason": "REX.W mov rax,[rax+0x78] (note listing said 3991 prev, map)",
+  "confidence": "high",
+  "where": "vs_vm_fault"
+ },
+ {
+  "va": "0xffffffffc02190fe",
+  "old": "0x0",
+  "new": "0x85",
+  "reason": "test eax,eax (85 zeroed)",
+  "confidence": "high",
+  "where": "upgrade_is_broken"
+ },
+ {
+  "va": "0xffffffffc0219575",
+  "old": "0x0",
+  "new": "0xc3",
+  "reason": "trailing zeroed ret opcode (c3) after function body",
+  "confidence": "high",
+  "where": "hpvs_current_pid"
+ },
+ {
+  "va": "0xffffffffc02195bd",
+  "old": "0x0",
+  "new": "0xc3",
+  "reason": "trailing zeroed ret opcode (c3) after function body",
+  "confidence": "high",
+  "where": "vsp_upgrade_timeout_s_get"
+ },
+ {
+  "va": "0xffffffffc02195cd",
+  "old": "0x0",
+  "new": "0xe8",
+  "reason": "call rel32 target 0xffffffff81d0ec10 (e8 opcode zeroed)",
+  "confidence": "high",
+  "where": "lock_vsp"
+ },
+ {
+  "va": "0xffffffffc02197ee",
+  "old": "0x0",
+  "new": "0x85",
+  "reason": "test eax,eax (85 zeroed)",
+  "confidence": "high",
+  "where": "vsp_none_count_read"
+ },
+ {
+  "va": "0xffffffffc0219867",
+  "old": "0x0",
+  "new": "0x48",
+  "reason": "REX.W 48 zeroed before test rax,rax",
+  "confidence": "high",
+  "where": "get_vsp_status"
+ },
+ {
+  "va": "0xffffffffc02198b9",
+  "old": "0x0",
+  "new": "0x8b",
+  "reason": "mov ecx,[rip+disp] (8b opcode zeroed)",
+  "confidence": "high",
+  "where": "get_vsp_status"
+ },
+ {
+  "va": "0xffffffffc021999d",
+  "old": "0x0",
+  "new": "0xc3",
+  "reason": "trailing zeroed ret opcode (c3) after function body",
+  "confidence": "high",
+  "where": "vsp_fail_count_inc"
+ },
+ {
+  "va": "0xffffffffc0219a21",
+  "old": "0x0",
+  "new": "0xbe",
+  "reason": "mov esi,3 (be opcode zeroed) for __wake_up(wq,TASK_NORMAL,0,NULL)",
+  "confidence": "high",
+  "where": "vsp_none_end_wq_wake_up_all"
+ },
+ {
+  "va": "0xffffffffc0219b27",
+  "old": "0x0",
+  "new": "0x48",
+  "reason": "REX.W mov rsi,rbp/rbx",
+  "confidence": "high",
+  "where": "vsp_none_end_wq_wait_timeout"
+ },
+ {
+  "va": "0xffffffffc0219df1",
+  "old": "0x0",
+  "new": "0xbe",
+  "reason": "mov esi,3 (be opcode zeroed) for __wake_up(wq,TASK_NORMAL,0,NULL)",
+  "confidence": "high",
+  "where": "vsp_send_end_wq_wake_up_all"
+ },
+ {
+  "va": "0xffffffffc0219ef1",
+  "old": "0x0",
+  "new": "0xbe",
+  "reason": "mov esi,3 (be opcode zeroed) for __wake_up(wq,TASK_NORMAL,0,NULL)",
+  "confidence": "high",
+  "where": "vsp_recv_end_wq_wake_up_all"
+ },
+ {
+  "va": "0xffffffffc0219f59",
+  "old": "0x0",
+  "new": "0x48",
+  "reason": "REX.W mov rsi,rbp/rbx",
+  "confidence": "high",
+  "where": "vsp_fail_end_wq_wait"
+ },
+ {
+  "va": "0xffffffffc021a006",
+  "old": "0x0",
+  "new": "0x85",
+  "reason": "test eax,eax (85 zeroed)",
+  "confidence": "high",
+  "where": "vsp_fail_end_wq_wait_timeout"
+ },
+ {
+  "va": "0xffffffffc021a0d1",
+  "old": "0x0",
+  "new": "0xbe",
+  "reason": "mov esi,3 (be opcode zeroed) for __wake_up(wq,TASK_NORMAL,0,NULL)",
+  "confidence": "high",
+  "where": "vsp_upgraded_wq_wake_up_all"
+ },
+ {
+  "va": "0xffffffffc021a233",
+  "old": "0x0",
+  "new": "0x85",
+  "reason": "test eax,eax (85 zeroed)",
+  "confidence": "high",
+  "where": "vsp_wait_stop_send"
+ },
+ {
+  "va": "0xffffffffc021a274",
+  "old": "0x0",
+  "new": "0xe8",
+  "reason": "call rel32 target 0xffffffff81d0c1e0 (e8 opcode zeroed)",
+  "confidence": "high",
+  "where": "vsp_wait_stop_send"
+ },
+ {
+  "va": "0xffffffffc021a2d3",
+  "old": "0x0",
+  "new": "0x85",
+  "reason": "test eax,eax (85 zeroed)",
+  "confidence": "high",
+  "where": "vsp_wait_stop_recv"
+ },
+ {
+  "va": "0xffffffffc021a314",
+  "old": "0x0",
+  "new": "0xe8",
+  "reason": "call rel32 target 0xffffffff81d0c1e0 (e8 opcode zeroed)",
+  "confidence": "high",
+  "where": "vsp_wait_stop_recv"
+ },
+ {
+  "va": "0xffffffffc021a39d",
+  "old": "0x0",
+  "new": "0xe8",
+  "reason": "trailing zeroed call rel32 target 0xffffffff8113a830",
+  "confidence": "high",
+  "where": "vsp_resume_recv"
+ },
+ {
+  "va": "0xffffffffc021a3d0",
+  "old": "0x0",
+  "new": "0xe8",
+  "reason": "call rel32 target 0xffffffff8113a830 (e8 opcode zeroed)",
+  "confidence": "high",
+  "where": "dec_fail_count"
+ },
+ {
+  "va": "0xffffffffc021a50e",
+  "old": "0x0",
+  "new": "0xe8",
+  "reason": "call rel32 target 0xffffffffc0219610 (e8 opcode zeroed)",
+  "confidence": "high",
+  "where": "upgrade_module"
+ },
+ {
+  "va": "0xffffffffc021a86f",
+  "old": "0x0",
+  "new": "0xe8",
+  "reason": "call rel32 target 0xffffffffb296ab6f (e8 opcode zeroed)",
+  "confidence": "high",
+  "where": "vsm_begin_access"
+ },
+ {
+  "va": "0xffffffffc021ac3a",
+  "old": "0x0",
+  "new": "0x8b",
+  "reason": "mov ebp,[rax+disp32] (8b opcode zeroed)",
+  "confidence": "high",
+  "where": "vs_virtdrv_config_changed"
+ },
+ {
+  "va": "0xffffffffc021ad7a",
+  "old": "0x0",
+  "new": "0x8b",
+  "reason": "mov ebp,[rax+disp32] (8b opcode zeroed)",
+  "confidence": "high",
+  "where": "vs_virtdrv_scan"
+ },
+ {
+  "va": "0xffffffffc021aeca",
+  "old": "0x0",
+  "new": "0x8b",
+  "reason": "mov ebp,[rax+disp32] (8b opcode zeroed)",
+  "confidence": "high",
+  "where": "vs_virtdrv_validate"
+ },
+ {
+  "va": "0xffffffffc021b0e0",
+  "old": "0x0",
+  "new": "0xc7",
+  "reason": "mov dword [rsp+off],0 (c7 opcode zeroed)",
+  "confidence": "high",
+  "where": "validate"
+ },
+ {
+  "va": "0xffffffffc021b1d7",
+  "old": "0x0",
+  "new": "0x48",
+  "reason": "REX.W 48 zeroed before test rax,rax",
+  "confidence": "high",
+  "where": "vs_v_get_vq_affinity"
+ },
+ {
+  "va": "0xffffffffc021b317",
+  "old": "0x0",
+  "new": "0xc7",
+  "reason": "mov dword [rsp+off],0 (c7 opcode zeroed)",
+  "confidence": "high",
+  "where": "vs_v_bus_name"
+ },
+ {
+  "va": "0xffffffffc021b3c5",
+  "old": "0x0",
+  "new": "0xc7",
+  "reason": "mov dword [rsp+off],0 (c7 opcode zeroed)",
+  "confidence": "high",
+  "where": "vs_v_finalize_features"
+ },
+ {
+  "va": "0xffffffffc021b4a8",
+  "old": "0x0",
+  "new": "0x48",
+  "reason": "REX.W 48 zeroed before test rax,rax",
+  "confidence": "high",
+  "where": "vs_v_get_features"
+ },
+ {
+  "va": "0xffffffffc021b558",
+  "old": "0x0",
+  "new": "0x48",
+  "reason": "REX.W 48 zeroed before test rax,rax",
+  "confidence": "high",
+  "where": "vs_v_synchronize_cbs"
+ },
+ {
+  "va": "0xffffffffc021b683",
+  "old": "0x0",
+  "new": "0xc7",
+  "reason": "mov dword [rsp+off],0 (c7 opcode zeroed)",
+  "confidence": "high",
+  "where": "vs_v_find_vqs"
+ },
+ {
+  "va": "0xffffffffc021b75d",
+  "old": "0x0",
+  "new": "0x8b",
+  "reason": "mov ebp,[rax+disp32] (8b opcode zeroed)",
+  "confidence": "high",
+  "where": "vs_v_reset"
+ },
+ {
+  "va": "0xffffffffc021b8d8",
+  "old": "0x0",
+  "new": "0x48",
+  "reason": "REX.W 48 zeroed before test rax,rax",
+  "confidence": "high",
+  "where": "vs_v_get_status"
+ },
+ {
+  "va": "0xffffffffc021b988",
+  "old": "0x0",
+  "new": "0x48",
+  "reason": "REX.W 48 zeroed before test rax,rax",
+  "confidence": "high",
+  "where": "vs_v_generation"
+ },
+ {
+  "va": "0xffffffffc021ba48",
+  "old": "0x0",
+  "new": "0x48",
+  "reason": "REX.W 48 zeroed before test rax,rax",
+  "confidence": "high",
+  "where": "vs_v_set"
+ },
+ {
+  "va": "0xffffffffc021bb08",
+  "old": "0x0",
+  "new": "0x48",
+  "reason": "REX.W 48 zeroed before test rax,rax",
+  "confidence": "high",
+  "where": "vs_v_get"
+ },
+ {
+  "va": "0xffffffffc021bbb8",
+  "old": "0x0",
+  "new": "0x48",
+  "reason": "REX.W 48 zeroed before test rax,rax",
+  "confidence": "high",
+  "where": "vs_dma_get_merge_boundary"
+ },
+ {
+  "va": "0xffffffffc021bc68",
+  "old": "0x0",
+  "new": "0x48",
+  "reason": "REX.W 48 zeroed before test rax,rax",
+  "confidence": "high",
+  "where": "vs_dma_max_mapping_size"
+ },
+ {
+  "va": "0xffffffffc021bd18",
+  "old": "0x0",
+  "new": "0x48",
+  "reason": "REX.W 48 zeroed before test rax,rax",
+  "confidence": "high",
+  "where": "vs_dma_get_required_mask"
+ },
+ {
+  "va": "0xffffffffc021bdcf",
+  "old": "0x0",
+  "new": "0x48",
+  "reason": "REX.W 48 zeroed before test rax,rax",
+  "confidence": "high",
+  "where": "vs_dma_dma_supported"
+ },
+ {
+  "va": "0xffffffffc021bf24",
+  "old": "0x0",
+  "new": "0xc7",
+  "reason": "mov dword [rsp+off],0 (c7 opcode zeroed)",
+  "confidence": "high",
+  "where": "vs_dma_sync_sg_for_device"
+ },
+ {
+  "va": "0xffffffffc021bf59",
+  "old": "0x0",
+  "new": "0x48",
+  "reason": "REX.W 48 zeroed before test rax,rax",
+  "confidence": "high",
+  "where": "vs_dma_sync_sg_for_device"
+ },
+ {
+  "va": "0xffffffffc021bfe4",
+  "old": "0x0",
+  "new": "0xc7",
+  "reason": "mov dword [rsp+off],0 (c7 opcode zeroed)",
+  "confidence": "high",
+  "where": "vs_dma_sync_sg_for_cpu"
+ },
+ {
+  "va": "0xffffffffc021c019",
+  "old": "0x0",
+  "new": "0x48",
+  "reason": "REX.W 48 zeroed before test rax,rax",
+  "confidence": "high",
+  "where": "vs_dma_sync_sg_for_cpu"
+ },
+ {
+  "va": "0xffffffffc021c0a4",
+  "old": "0x0",
+  "new": "0xc7",
+  "reason": "mov dword [rsp+off],0 (c7 opcode zeroed)",
+  "confidence": "high",
+  "where": "vs_dma_sync_single_for_device"
+ },
+ {
+  "va": "0xffffffffc021c0b3",
+  "old": "0x0",
+  "new": "0x65",
+  "reason": "GS segment prefix 65 zeroed before mov rXd, gs:[rip+..]",
+  "confidence": "high",
+  "where": "vs_dma_sync_single_for_device"
+ },
+ {
+  "va": "0xffffffffc021c164",
+  "old": "0x0",
+  "new": "0xc7",
+  "reason": "mov dword [rsp+off],0 (c7 opcode zeroed)",
+  "confidence": "high",
+  "where": "vs_dma_sync_single_for_cpu"
+ },
+ {
+  "va": "0xffffffffc021c228",
+  "old": "0x0",
+  "new": "0xc7",
+  "reason": "mov dword [rsp+off],0 (c7 opcode zeroed)",
+  "confidence": "high",
+  "where": "vs_dma_unmap_resource"
+ },
+ {
+  "va": "0xffffffffc021c307",
+  "old": "0x0",
+  "new": "0x65",
+  "reason": "GS segment prefix 65 zeroed before mov rXd, gs:[rip+..]",
+  "confidence": "high",
+  "where": "vs_dma_map_resource"
+ },
+ {
+  "va": "0xffffffffc021c3e6",
+  "old": "0x0",
+  "new": "0x65",
+  "reason": "GS segment prefix 65 zeroed before mov rXd, gs:[rip+..]",
+  "confidence": "high",
+  "where": "vs_dma_unmap_sg"
+ },
+ {
+  "va": "0xffffffffc021c4a8",
+  "old": "0x0",
+  "new": "0xc7",
+  "reason": "mov dword [rsp+off],0 (c7 opcode zeroed)",
+  "confidence": "high",
+  "where": "vs_dma_map_sg"
+ },
+ {
+  "va": "0xffffffffc021c578",
+  "old": "0x0",
+  "new": "0xc7",
+  "reason": "mov dword [rsp+off],0 (c7 opcode zeroed)",
+  "confidence": "high",
+  "where": "vs_dma_unmap_page"
+ },
+ {
+  "va": "0xffffffffc021c65c",
+  "old": "0x0",
+  "new": "0x65",
+  "reason": "GS segment prefix 65 zeroed before mov rXd, gs:[rip+..]",
+  "confidence": "high",
+  "where": "vs_dma_map_page"
+ },
+ {
+  "va": "0xffffffffc021c72d",
+  "old": "0x0",
+  "new": "0xc7",
+  "reason": "mov dword [rsp+off],0 (c7 opcode zeroed)",
+  "confidence": "high",
+  "where": "vs_dma_get_sgtable"
+ },
+ {
+  "va": "0xffffffffc021c81c",
+  "old": "0x0",
+  "new": "0x65",
+  "reason": "GS segment prefix 65 zeroed before mov rXd, gs:[rip+..]",
+  "confidence": "high",
+  "where": "vs_dma_mmap"
+ },
+ {
+  "va": "0xffffffffc021c9a9",
+  "old": "0x0",
+  "new": "0xc7",
+  "reason": "mov dword [rsp+off],0 (c7 opcode zeroed)",
+  "confidence": "high",
+  "where": "vs_dma_alloc_noncontiguous"
+ },
+ {
+  "va": "0xffffffffc021cde6",
+  "old": "0x0",
+  "new": "0x65",
+  "reason": "GS segment prefix 65 zeroed before mov rXd, gs:[rip+..]",
+  "confidence": "high",
+  "where": "vs_kt_get_ownership"
+ },
+ {
+  "va": "0xffffffffc021ce7e",
+  "old": "0x0",
+  "new": "0x65",
+  "reason": "GS segment prefix 65 zeroed before mov rXd, gs:[rip+..]",
+  "confidence": "high",
+  "where": "vs_kt_namespace"
+ },
+ {
+  "va": "0xffffffffc021d05b",
+  "old": "0x0",
+  "new": "0x65",
+  "reason": "GS segment prefix 65 zeroed before mov rXd, gs:[rip+..]",
+  "confidence": "high",
+  "where": "vs_da_store"
+ },
+ {
+  "va": "0xffffffffc021d7aa",
+  "old": "0x0",
+  "new": "0x8b",
+  "reason": "mov ebp,[rax+disp32] (8b opcode zeroed)",
+  "confidence": "high",
+  "where": "vs_sb_shutdown"
+ },
+ {
+  "va": "0xffffffffc021dc1a",
+  "old": "0x0",
+  "new": "0x65",
+  "reason": "GS segment prefix 65 zeroed before mov rXd, gs:[rip+..]",
+  "confidence": "high",
+  "where": "vs_sb_show_options"
+ },
+ {
+  "va": "0xffffffffc021dd7b",
+  "old": "0x0",
+  "new": "0x65",
+  "reason": "GS segment prefix 65 zeroed before mov rXd, gs:[rip+..]",
+  "confidence": "high",
+  "where": "vs_sb_remount_fs"
+ },
+ {
+  "va": "0xffffffffc021e040",
+  "old": "0x0",
+  "new": "0x65",
+  "reason": "GS segment prefix 65 zeroed before mov rXd, gs:[rip+..]",
+  "confidence": "high",
+  "where": "vs_sb_freeze_fs"
+ },
+ {
+  "va": "0xffffffffc021e195",
+  "old": "0x0",
+  "new": "0x65",
+  "reason": "GS segment prefix 65 zeroed before mov rXd, gs:[rip+..]",
+  "confidence": "high",
+  "where": "vs_sb_sync_fs"
+ },
+ {
+  "va": "0xffffffffc021e240",
+  "old": "0x0",
+  "new": "0x65",
+  "reason": "GS segment prefix 65 zeroed before mov rXd, gs:[rip+..]",
+  "confidence": "high",
+  "where": "vs_sb_put_super"
+ },
+ {
+  "va": "0xffffffffc021e6e3",
+  "old": "0x0",
+  "new": "0x65",
+  "reason": "GS segment prefix 65 zeroed before mov rXd, gs:[rip+..]",
+  "confidence": "high",
+  "where": "vs_sb_alloc_inode"
+ },
+ {
+  "va": "0xffffffffc021eacf",
+  "old": "0x0",
+  "new": "0x48",
+  "reason": "REX.W 48 zeroed before test rax,rax",
+  "confidence": "high",
+  "where": "vs_i_get_acl"
+ },
+ {
+  "va": "0xffffffffc021fbc4",
+  "old": "0x0",
+  "new": "0x65",
+  "reason": "GS segment prefix 65 zeroed before mov rXd, gs:[rip+..]",
+  "confidence": "high",
+  "where": "vs_x_get"
+ },
+ {
+  "va": "0xffffffffc0220405",
+  "old": "0x0",
+  "new": "0x65",
+  "reason": "GS segment prefix 65 zeroed before mov rXd, gs:[rip+..]",
+  "confidence": "high",
+  "where": "vs_d_weak_revalidate"
+ },
+ {
+  "va": "0xffffffffc0220729",
+  "old": "0x0",
+  "new": "0x48",
+  "reason": "REX.W 48 zeroed before test rax,rax",
+  "confidence": "high",
+  "where": "vs_f_fadvise"
+ },
+ {
+  "va": "0xffffffffc02209af",
+  "old": "0x0",
+  "new": "0x48",
+  "reason": "REX.W 48 zeroed before test rax,rax",
+  "confidence": "high",
+  "where": "vs_f_show_fdinfo"
+ },
+ {
+  "va": "0xffffffffc0220b03",
+  "old": "0x0",
+  "new": "0xc7",
+  "reason": "mov dword [rsp+off],0 (c7 opcode zeroed)",
+  "confidence": "high",
+  "where": "vs_f_setlease"
+ },
+ {
+  "va": "0xffffffffc0220bcd",
+  "old": "0x0",
+  "new": "0x8b",
+  "reason": "mov ebp,[rax+disp32] (8b opcode zeroed)",
+  "confidence": "high",
+  "where": "vs_f_splice_eof"
+ },
+ {
+  "va": "0xffffffffc0221613",
+  "old": "0x0",
+  "new": "0x48",
+  "reason": "REX.W 48 zeroed before test rax,rax",
+  "confidence": "high",
+  "where": "vs_f_unlocked_ioctl"
+ },
+ {
+  "va": "0xffffffffc02219e5",
+  "old": "0x0",
+  "new": "0x48",
+  "reason": "REX.W 48 zeroed before test rax,rax",
+  "confidence": "high",
+  "where": "vs_f_read_iter"
+ },
+ {
+  "va": "0xffffffffc0221f49",
+  "old": "0x0",
+  "new": "0x48",
+  "reason": "REX.W 48 zeroed before test rax,rax",
+  "confidence": "high",
+  "where": "vs_a_error_remove_page"
+ },
+ {
+  "va": "0xffffffffc022244b",
+  "old": "0x0",
+  "new": "0x65",
+  "reason": "GS segment prefix 65 zeroed before mov rXd, gs:[rip+..]",
+  "confidence": "high",
+  "where": "vs_a_release_folio"
+ },
+ {
+  "va": "0xffffffffc0222afa",
+  "old": "0x0",
+  "new": "0x65",
+  "reason": "GS segment prefix 65 zeroed before mov rXd, gs:[rip+..]",
+  "confidence": "high",
+  "where": "vs_a_writepage"
+ },
+ {
+  "va": "0xffffffffc0223623",
+  "old": "0x0",
+  "new": "0x65",
+  "reason": "GS segment prefix 65 zeroed before mov rXd, gs:[rip+..]",
+  "confidence": "high",
+  "where": "vs_vm_pfn_mkwrite"
+ },
+ {
+  "va": "0xffffffffc0223f75",
+  "old": "0x0",
+  "new": "0x48",
+  "reason": "REX.W 48 zeroed before test rax,rax",
+  "confidence": "high",
+  "where": "vs_nu_f_open"
+ },
+ {
+  "va": "0xffffffffc0224022",
+  "old": "0x0",
+  "new": "0x48",
+  "reason": "REX.W mov rsi,rbp/rbx",
+  "confidence": "high",
+  "where": "cleanup_module"
+ },
+ {
+  "va": "0xffffffffc0224071",
+  "old": "0x0",
+  "new": "0xe8",
+  "reason": "call rel32 target 0xffffffff812d8020 (e8 opcode zeroed)",
+  "confidence": "high",
+  "where": "cleanup_module"
+ }
+]

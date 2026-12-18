@@ -1,0 +1,755 @@
+
+===== virtio_fmmap_remove (0xffffffffc020f000) =====
+┌ fcn.ffffffffc020f006(int64_t arg1);
+│       ╎   ; arg int64_t arg1 @ rdi
+│       ╎   0xffffffffc020f006      push  rbx
+│       ╎   0xffffffffc020f007      mov   rax, qword [rdi+0x2f0]       ; arg1
+│       ╎   0xffffffffc020f00e      mov   rbx, rdi                     ; arg1
+│       ╎   0xffffffffc020f011      mov   rax, qword [rax+0x28]
+│       ╎   0xffffffffc020f015      call  rax
+│       ╎   0xffffffffc020f017      nop   dword [rax], eax
+│       ╎   0xffffffffc020f01a      mov   rax, qword [rbx+0x2f0]
+│       ╎   0xffffffffc020f021      mov   rdi, rbx
+│       ╎   0xffffffffc020f024      mov   rax, qword [rax+0x38]
+│       ╎   0xffffffffc020f028      call  rax
+│       ╎   0xffffffffc020f02a      nop   dword [rax], eax
+│       ╎   0xffffffffc020f02d      mov   rdi, qword [0xffffffffc0211600]
+│       ╎   0xffffffffc020f034      pop   rbx
+└       └─< 0xffffffffc020f035      jmp   0xffffffff812dc810
+
+===== fmmap_notify (0xffffffffc020f040) =====
+┌ fcn.ffffffffc020f046();
+│       ╎   0xffffffffc020f046      xor   ecx, ecx
+│       ╎   0xffffffffc020f048      mov   edx, 0x01
+│       ╎   0xffffffffc020f04d      mov   esi, 0x01
+│       ╎   0xffffffffc020f052      mov   dword [0xffffffffc021160c], 0x01
+│       ╎   0xffffffffc020f05c      lea   rdi, qword [0xffffffffc0211120]
+└       └─< 0xffffffffc020f063      jmp   0xffffffff8113a830
+
+===== virtio_fmmap_probe (0xffffffffc020f070) =====
+┌ fcn.ffffffffc020f076(int64_t arg1, int64_t arg_8h);
+│           ; arg int64_t arg1 @ rdi
+│           ; var int64_t var_d8h @ stack - 0xd8
+│           ; var int64_t var_cch @ stack - 0xcc
+│           ; var int64_t var_c8h @ stack - 0xc8
+│           ; var int64_t var_c0h @ stack - 0xc0
+│           ; var int64_t var_b8h @ stack - 0xb8
+│           ; var int64_t var_b4h @ stack - 0xb4
+│           ; var int64_t var_b0h @ stack - 0xb0
+│           ; var int64_t var_a8h @ stack - 0xa8
+│           ; var int64_t var_a1h @ stack - 0xa1
+│           ; var int64_t var_a0h @ stack - 0xa0
+│           ; var int64_t var_98h @ stack - 0x98
+│           ; var int64_t var_8ch @ stack - 0x8c
+│           ; var int64_t var_88h @ stack - 0x88
+│           ; var int64_t var_60h @ stack - 0x60
+│           ; var int64_t var_20h @ stack - 0x20
+│           ; var int64_t var_18h @ stack - 0x18
+│           ; arg int64_t arg_8h @ stack + 0x8
+│           0xffffffffc020f076      push  rbp
+│           0xffffffffc020f077      mov   edx, 0x1a                    ; 26
+│           0xffffffffc020f07c      mov   esi, 0xdc0                   ; 3520
+│           0xffffffffc020f081      push  rbx
+│           0xffffffffc020f082      mov   rbx, rdi                     ; arg1
+│           0xffffffffc020f085      sub   rsp, 0x18
+│           0xffffffffc020f089      mov   rdi, qword [0xffffffff8234fbc8]
+│           0xffffffffc020f090      mov   rax, qword gs:[0x00020b70]   ; [0x20b70:8]=-1
+│           0xffffffffc020f098      mov   qword [var_18h], rax
+│           0xffffffffc020f09d      lea   rax, qword sym.fmmap_notify
+│           0xffffffffc020f0a4      mov   qword [var_20h], rax
+│           0xffffffffc020f0a9      call  0xffffffff812dbff0
+│           0xffffffffc020f0ae      xor   r9d, r9d
+│           0xffffffffc020f0b1      mov   esi, 0x01
+│           0xffffffffc020f0b6      mov   rdi, rbx
+│           0xffffffffc020f0b9      mov   qword [0xffffffffc0211600], rax
+│           0xffffffffc020f0c0      mov   rdx, rsp
+│           0xffffffffc020f0c3      mov   rax, qword [rbx+0x2f0]
+│           0xffffffffc020f0ca      lea   rcx, qword [var_20h]
+│           0xffffffffc020f0cf      lea   r8, qword [0xffffffffc0211010]
+│           0xffffffffc020f0d6      push  0x00
+│           0xffffffffc020f0d8      mov   rax, qword [rax+0x30]
+│           0xffffffffc020f0dc      call  rax
+│           0xffffffffc020f0de      nop   dword [rax], eax
+│           0xffffffffc020f0e1      pop   rdx
+│           0xffffffffc020f0e2      mov   ebp, eax
+│           0xffffffffc020f0e4      test  eax, eax
+│       ┌─< 0xffffffffc020f0e6      jnz   0xffffffffc020f153
+│       │   0xffffffffc020f0e8      mov   rax, qword [rsp]
+│       │   0xffffffffc020f0ec      lea   rdi, qword [0xffffffffc0211110]
+│       │   0xffffffffc020f0f3      mov   qword [0xffffffffc0211610], rax
+│       │   0xffffffffc020f0fa      call  0xffffffffc0201000
+│       │   0xffffffffc020f0ff      lea   rdi, qword [0xffffffffc02130f4]
+│       │   0xffffffffc020f106      call  0xffffffff811545a0
+│       │   0xffffffffc020f10b      mov   rax, qword [rbx+0x2f0]
+│       │   0xffffffffc020f112      mov   rdi, rbx
+│       │   0xffffffffc020f115      mov   rax, qword [rax+0x18]
+│       │   0xffffffffc020f119      call  rax
+│       │   0xffffffffc020f11b      nop   dword [rax], eax
+│       │   0xffffffffc020f11e      test  al, 0x04                     ; 4
+│      ┌──< 0xffffffffc020f120      jnz   0xffffffffc020f161
+│     ┌───> 0xffffffffc020f122      or    eax, 0x04
+│     ╎││   0xffffffffc020f125      mov   rdi, rbx
+│     ╎││   0xffffffffc020f128      movzx esi, al
+│     ╎││   0xffffffffc020f12b      mov   rax, qword [rbx+0x2f0]
+│     ╎││   0xffffffffc020f132      mov   rax, qword [rax+0x20]
+│     ╎││   0xffffffffc020f136      call  rax
+│     ╎││   0xffffffffc020f138      nop   dword [rax], eax
+│     ╎││   ; CODE XREF from fcn.ffffffffc020f076 @ 0xffffffffc020f15f
+│    ┌────> 0xffffffffc020f13b      mov   rax, qword [var_18h]
+│    ╎╎││   0xffffffffc020f140      sub   rax, qword gs:[0x00020b70]   ; [0x20b70:8]=-1
+│   ┌─────< 0xffffffffc020f148      jnz   0xffffffffc020f165
+│   │╎╎││   0xffffffffc020f14a      add   rsp, 0x18
+│   │╎╎││   0xffffffffc020f14e      mov   eax, ebp
+│   │╎╎││   0xffffffffc020f150      pop   rbx
+│   │╎╎││   0xffffffffc020f151      pop   rbp
+│   │╎╎││   0xffffffffc020f152      ret
+│   │╎╎│└─> 0xffffffffc020f153      lea   rdi, qword [0xffffffffc02130d0]
+│   │╎╎│    0xffffffffc020f15a      call  0xffffffff811545a0
+│   │└────< 0xffffffffc020f15f      jmp   0xffffffffc020f13b
+│   │ ╎└──> 0xffffffffc020f161      ud2
+..
+│   └─────> 0xffffffffc020f165      call  0xffffffff81d051b0
+│           0xffffffffc020f16a      nop   word [rax+rax*1], ax
+│           ; CALL XREF from fcn.ffffffffc020f076 @ 0xffffffffc020f58f
+│           ;-- fmmap_vq_send_action:
+│           0xffffffffc020f170      nop   dword [rax+rax*1], eax
+│           0xffffffffc020f175      nop
+│           0xffffffffc020f176      push  r15
+│           0xffffffffc020f178      push  r14
+│           0xffffffffc020f17a      push  r13
+│           0xffffffffc020f17c      push  r12
+│           0xffffffffc020f17e      push  rbp
+│           0xffffffffc020f17f      mov   rbp, rsi
+│           0xffffffffc020f182      push  rbx
+│           0xffffffffc020f183      add   rsp, 0xffffffffffffff80
+│           0xffffffffc020f187      mov   qword [rsp], rdi
+│           0xffffffffc020f18b      mov   rdi, qword [0xffffffffc0211610]
+│           0xffffffffc020f192      mov   rax, qword gs:[0x00020b70]   ; [0x20b70:8]=-1
+│           0xffffffffc020f19a      mov   qword [var_60h], rax
+│           0xffffffffc020f19f      xor   eax, eax
+│           0xffffffffc020f1a1      call  0xffffffff817ca4c0
+│           0xffffffffc020f1a6      mov   rcx, qword [rsp]
+│           0xffffffffc020f1aa      mov   dword [var_cch], eax
+│           0xffffffffc020f1ae      mov   rdx, qword [rcx+0x12]
+│           0xffffffffc020f1b2      mov   qword [var_c8h], rcx
+│           0xffffffffc020f1b7      lea   r13, qword [rdx+0x1ff]
+│           0xffffffffc020f1be      shr   r13, 0x09
+│           0xffffffffc020f1c2      mov   dword [rsp], r13d
+│           0xffffffffc020f1c6      test  r13d, r13d
+│       ┌─< 0xffffffffc020f1c9      jnz   0xffffffffc020f4d3
+│       │   0xffffffffc020f1cf      mov   edi, eax
+│       │   0xffffffffc020f1d1      mov   esi, 0xcc0                   ; 3264
+│       │   0xffffffffc020f1d6      xor   r15d, r15d
+│       │   0xffffffffc020f1d9      shl   rdi, 0x05
+│       │   0xffffffffc020f1dd      call  0xffffffff812dc640
+│       │   0xffffffffc020f1e2      mov   rcx, qword [var_c8h]
+│       │   0xffffffffc020f1e7      mov   qword [var_a0h], rax
+│       │   ; CODE XREF from fcn.ffffffffc020f076 @ 0xffffffffc020f533
+│     ┌┌──> 0xffffffffc020f1ec      xor   eax, eax
+│     ╎╎│   0xffffffffc020f1ee      xor   edx, edx
+│     ╎╎│   0xffffffffc020f1f0      cmp   qword [rcx+0x12], 0x00
+│    ┌────< 0xffffffffc020f1f5      jz    0xffffffffc020f23b
+│   ┌─────> 0xffffffffc020f1f7      shl   rdx, 0x04
+│   ╎│╎╎│   0xffffffffc020f1fb      lea   esi, qword [rax+0x1ff]
+│   ╎│╎╎│   0xffffffffc020f201      test  eax, eax
+│   ╎│╎╎│   0xffffffffc020f203      mov   edi, eax
+│   ╎│╎╎│   0xffffffffc020f205      cmovns esi, eax
+│   ╎│╎╎│   0xffffffffc020f208      sar   edi, 0x1f
+│   ╎│╎╎│   0xffffffffc020f20b      mov   r8, qword [rbp+rdx*1]
+│   ╎│╎╎│   0xffffffffc020f210      shr   edi, 0x17
+│   ╎│╎╎│   0xffffffffc020f213      lea   edx, qword [rax+rdi*1]
+│   ╎│╎╎│   0xffffffffc020f216      sar   esi, 0x09
+│   ╎│╎╎│   0xffffffffc020f219      add   eax, 0x01
+│   ╎│╎╎│   0xffffffffc020f21c      movsxd rsi, esi
+│   ╎│╎╎│   0xffffffffc020f21f      and   edx, 0x1ff                   ; 511
+│   ╎│╎╎│   0xffffffffc020f225      mov   rsi, qword [r15+rsi*8]
+│   ╎│╎╎│   0xffffffffc020f229      sub   edx, edi
+│   ╎│╎╎│   0xffffffffc020f22b      movsxd rdx, edx
+│   ╎│╎╎│   0xffffffffc020f22e      mov   qword [rsi+rdx*8], r8
+│   ╎│╎╎│   0xffffffffc020f232      movsxd rdx, eax
+│   ╎│╎╎│   0xffffffffc020f235      cmp   rdx, qword [rcx+0x12]
+│   └─────< 0xffffffffc020f239      jb    0xffffffffc020f1f7
+│    └────> 0xffffffffc020f23b      mov   edx, dword [var_cch]
+│     ╎╎│   0xffffffffc020f23f      lea   esi, qword [rdx-0x01]
+│     ╎╎│   0xffffffffc020f242      lea   eax, qword [rdx+r13*1-0x02]
+│     ╎╎│   0xffffffffc020f247      xor   edx, edx
+│     ╎╎│   0xffffffffc020f249      div   esi
+│     ╎╎│   0xffffffffc020f24b      mov   esi, eax
+│     ╎╎│   0xffffffffc020f24d      test  eax, eax
+│    ┌────< 0xffffffffc020f24f      jnz   0xffffffffc020f4c2
+│    │╎╎│   0xffffffffc020f255      mov   esi, 0x01
+│   ┌─────> 0xffffffffc020f25a      lea   rax, qword [var_8ch]
+│   ╎│╎╎│   0xffffffffc020f25f      mov   qword [var_98h], r13
+│   ╎│╎╎│   0xffffffffc020f264      cmp   dword [var_cch], 0x01
+│   ╎│╎╎│   0xffffffffc020f269      lea   rbp, qword [0xffffffffc0211120]
+│   ╎│╎╎│   0xffffffffc020f270      mov   dword [var_b8h], 0x00
+│   ╎│╎╎│   0xffffffffc020f278      mov   r14, qword [var_a0h]
+│   ╎│╎╎│   0xffffffffc020f27d      mov   qword [var_c0h], rax
+│   ╎│╎╎│   0xffffffffc020f282      mov   qword [var_c8h], r15
+│   ╎│╎╎│   0xffffffffc020f287      mov   dword [var_a8h], esi
+│   ╎│╎╎│   0xffffffffc020f28b      mov   qword [var_b0h], rcx
+│   ╎│╎╎│   0xffffffffc020f290      setnbe byte [var_a1h]
+│   ╎│╎╎│   0xffffffffc020f295      xor   r12d, r12d
+│  ┌──────> 0xffffffffc020f298      mov   esi, dword [var_b8h]
+│  ╎╎│╎╎│   0xffffffffc020f29c      mov   rbx, qword [var_b0h]
+│  ╎╎│╎╎│   0xffffffffc020f2a1      mov   edx, 0x1a                    ; 26
+│  ╎╎│╎╎│   0xffffffffc020f2a6      mov   rdi, r14
+│  ╎╎│╎╎│   0xffffffffc020f2a9      test  esi, esi
+│  ╎╎│╎╎│   0xffffffffc020f2ab      mov   rsi, rbx
+│  ╎╎│╎╎│   0xffffffffc020f2ae      setz  byte [rbx+0x01]
+│  ╎╎│╎╎│   0xffffffffc020f2b2      call  0xffffffff8170b920
+│  ╎╎│╎╎│   0xffffffffc020f2b7      mov   rcx, rbx
+│  ╎╎│╎╎│   0xffffffffc020f2ba      mov   edx, 0x01
+│  ╎╎│╎╎│   0xffffffffc020f2bf      mov   rsi, r14
+│  ╎╎│╎╎│   0xffffffffc020f2c2      mov   rdi, qword [0xffffffffc0211610]
+│  ╎╎│╎╎│   0xffffffffc020f2c9      mov   r8d, 0xcc0                   ; 3264
+│  ╎╎│╎╎│   0xffffffffc020f2cf      call  0xffffffff817cd5b0
+│  ╎╎│╎╎│   0xffffffffc020f2d4      cmp   dword [rsp], r12d
+│ ┌───────< 0xffffffffc020f2d8      jle   0xffffffffc020f483
+│ │╎╎│╎╎│   0xffffffffc020f2de      cmp   byte [var_a1h], 0x00
+│ ────────< 0xffffffffc020f2e3      jz    0xffffffffc020f483
+│ │╎╎│╎╎│   0xffffffffc020f2e9      mov   r13d, 0x01
+│ ────────< 0xffffffffc020f2ef      jmp   0xffffffffc020f2f7
+│ ────────> 0xffffffffc020f2f1      cmp   dword [rsp], r12d
+│ ────────< 0xffffffffc020f2f5      jle   0xffffffffc020f34e
+│ │╎╎│╎╎│   ; CODE XREF from fcn.ffffffffc020f076 @ 0xffffffffc020f2ef
+│ ────────> 0xffffffffc020f2f7      mov   rcx, qword [var_c8h]
+│ │╎╎│╎╎│   0xffffffffc020f2fc      movsxd rax, r12d
+│ │╎╎│╎╎│   0xffffffffc020f2ff      movsxd rbx, r13d
+│ │╎╎│╎╎│   0xffffffffc020f302      mov   edx, 0x1000
+│ │╎╎│╎╎│   0xffffffffc020f307      shl   rbx, 0x05
+│ │╎╎│╎╎│   0xffffffffc020f30b      add   r12d, 0x01
+│ │╎╎│╎╎│   0xffffffffc020f30f      lea   r15, qword [rcx+rax*8]
+│ │╎╎│╎╎│   0xffffffffc020f313      add   rbx, r14
+│ │╎╎│╎╎│   0xffffffffc020f316      mov   rsi, qword [r15]
+│ │╎╎│╎╎│   0xffffffffc020f319      mov   rdi, rbx
+│ │╎╎│╎╎│   0xffffffffc020f31c      call  0xffffffff8170b920
+│ │╎╎│╎╎│   0xffffffffc020f321      mov   rcx, qword [r15]
+│ │╎╎│╎╎│   0xffffffffc020f324      mov   edx, 0x01
+│ │╎╎│╎╎│   0xffffffffc020f329      mov   rsi, rbx
+│ │╎╎│╎╎│   0xffffffffc020f32c      mov   rdi, qword [0xffffffffc0211610]
+│ │╎╎│╎╎│   0xffffffffc020f333      mov   r8d, 0xcc0                   ; 3264
+│ │╎╎│╎╎│   0xffffffffc020f339      call  0xffffffff817cd5b0
+│ │╎╎│╎╎│   0xffffffffc020f33e      mov   ecx, dword [var_cch]
+│ │╎╎│╎╎│   0xffffffffc020f342      mov   eax, r13d
+│ │╎╎│╎╎│   0xffffffffc020f345      add   r13d, 0x01
+│ │╎╎│╎╎│   0xffffffffc020f349      cmp   r13d, ecx
+│ ────────< 0xffffffffc020f34c      jb    0xffffffffc020f2f1
+│ ────────> 0xffffffffc020f34e      mov   rdi, qword [0xffffffffc0211610]
+│ │╎╎│╎╎│   0xffffffffc020f355      mov   r13d, eax
+│ │╎╎│╎╎│   0xffffffffc020f358      call  0xffffffff817cb970
+│ │╎╎│╎╎│   0xffffffffc020f35d      mov   ecx, dword [0xffffffffc021160c]
+│ │╎╎│╎╎│   0xffffffffc020f363      test  ecx, ecx
+│ ────────< 0xffffffffc020f365      jnz   0xffffffffc020f3b1
+│ ────────> 0xffffffffc020f367      lea   rbx, qword [var_88h]
+│ ────────> 0xffffffffc020f36c      xor   esi, esi
+│ │╎╎│╎╎│   0xffffffffc020f36e      mov   rdi, rbx
+│ │╎╎│╎╎│   0xffffffffc020f371      call  0xffffffff81137bb0
+│ ────────< 0xffffffffc020f376      jmp   0xffffffffc020f382
+│ ────────> 0xffffffffc020f378      test  rax, rax
+│ ────────< 0xffffffffc020f37b      jnz   0xffffffffc020f36c
+│ │╎╎│╎╎│   0xffffffffc020f37d      call  0xffffffff81d0c1e0
+│ │╎╎│╎╎│   ; CODE XREF from fcn.ffffffffc020f076 @ 0xffffffffc020f376
+│ ────────> 0xffffffffc020f382      mov   edx, 0x01
+│ │╎╎│╎╎│   0xffffffffc020f387      mov   rsi, rbx
+│ │╎╎│╎╎│   0xffffffffc020f38a      mov   rdi, rbp
+│ │╎╎│╎╎│   0xffffffffc020f38d      call  0xffffffff8113a170
+│ │╎╎│╎╎│   0xffffffffc020f392      mov   edx, dword [0xffffffffc021160c]
+│ │╎╎│╎╎│   0xffffffffc020f398      test  edx, edx
+│ ────────< 0xffffffffc020f39a      jz    0xffffffffc020f378
+│ │╎╎│╎╎│   0xffffffffc020f39c      mov   rsi, rbx
+│ │╎╎│╎╎│   0xffffffffc020f39f      mov   rdi, rbp
+│ │╎╎│╎╎│   0xffffffffc020f3a2      call  0xffffffff81139850
+│ │╎╎│╎╎│   0xffffffffc020f3a7      mov   eax, dword [0xffffffffc021160c]
+│ │╎╎│╎╎│   0xffffffffc020f3ad      test  eax, eax
+│ ────────< 0xffffffffc020f3af      jz    0xffffffffc020f36c
+│ ────────> 0xffffffffc020f3b1      mov   rsi, qword [var_c0h]
+│ │╎╎│╎╎│   0xffffffffc020f3b6      mov   rdi, qword [0xffffffffc0211610]
+│ │╎╎│╎╎│   0xffffffffc020f3bd      mov   dword [0xffffffffc021160c], 0x00
+│ │╎╎│╎╎│   0xffffffffc020f3c7      call  0xffffffff817cada0
+│ │╎╎│╎╎│   0xffffffffc020f3cc      mov   r15, rax
+│ │╎╎│╎╎│   0xffffffffc020f3cf      test  r13d, r13d
+│ ────────< 0xffffffffc020f3d2      jle   0xffffffffc020f400
+│ │╎╎│╎╎│   0xffffffffc020f3d4      xor   ebx, ebx
+│ │╎╎│╎╎│   0xffffffffc020f3d6      mov   dword [var_b4h], r12d
+│ │╎╎│╎╎│   0xffffffffc020f3db      mov   r12d, ebx
+│ │╎╎│╎╎│   0xffffffffc020f3de      mov   rbx, qword [var_c0h]
+│ ────────> 0xffffffffc020f3e3      mov   rdi, qword [0xffffffffc0211610]
+│ │╎╎│╎╎│   0xffffffffc020f3ea      mov   rsi, rbx
+│ │╎╎│╎╎│   0xffffffffc020f3ed      add   r12d, 0x01
+│ │╎╎│╎╎│   0xffffffffc020f3f1      call  0xffffffff817cada0
+│ │╎╎│╎╎│   0xffffffffc020f3f6      cmp   r13d, r12d
+│ ────────< 0xffffffffc020f3f9      jnz   0xffffffffc020f3e3
+│ │╎╎│╎╎│   0xffffffffc020f3fb      mov   r12d, dword [var_b4h]
+│ │╎╎│╎╎│   ; CODE XREF from fcn.ffffffffc020f076 @ 0xffffffffc020f4bd
+│ ────────> 0xffffffffc020f400      add   dword [var_b8h], 0x01
+│ │╎╎│╎╎│   0xffffffffc020f405      mov   ecx, dword [var_a8h]
+│ │╎╎│╎╎│   0xffffffffc020f409      mov   eax, dword [var_b8h]
+│ │╎╎│╎╎│   0xffffffffc020f40d      cmp   eax, ecx
+│ │└──────< 0xffffffffc020f40f      jl    0xffffffffc020f298
+│ │ ╎│╎╎│   0xffffffffc020f415      mov   r14, r15
+│ │ ╎│╎╎│   0xffffffffc020f418      mov   r13, qword [var_98h]
+│ │ ╎│╎╎│   0xffffffffc020f41d      mov   r15, qword [var_c8h]
+│ │ ╎│╎╎│   ; CODE XREF from fcn.ffffffffc020f076 @ 0xffffffffc020f4ce
+│ │┌──────> 0xffffffffc020f422      test  r13d, r13d
+│ ────────< 0xffffffffc020f425      jle   0xffffffffc020f447
+│ │╎╎│╎╎│   0xffffffffc020f427      lea   eax, qword [r13-0x01]
+│ │╎╎│╎╎│   0xffffffffc020f42b      mov   rbp, r15
+│ │╎╎│╎╎│   0xffffffffc020f42e      lea   r12, qword [r15+rax*8+0x08]
+│ ────────> 0xffffffffc020f433      mov   rdi, qword [rbp]
+│ │╎╎│╎╎│   0xffffffffc020f437      xor   esi, esi
+│ │╎╎│╎╎│   0xffffffffc020f439      add   rbp, 0x08
+│ │╎╎│╎╎│   0xffffffffc020f43d      call  0xffffffff813132f0
+│ │╎╎│╎╎│   0xffffffffc020f442      cmp   r12, rbp
+│ ────────< 0xffffffffc020f445      jnz   0xffffffffc020f433
+│ ────────> 0xffffffffc020f447      test  r15, r15
+│ ────────< 0xffffffffc020f44a      jz    0xffffffffc020f454
+│ │╎╎│╎╎│   0xffffffffc020f44c      mov   rdi, r15
+│ │╎╎│╎╎│   0xffffffffc020f44f      call  0xffffffff812cf8c0
+│ ────────> 0xffffffffc020f454      mov   rdi, qword [var_a0h]
+│ │╎╎│╎╎│   0xffffffffc020f459      call  0xffffffff812dc810
+│ │╎╎│╎╎│   0xffffffffc020f45e      mov   rax, qword [var_60h]
+│ │╎╎│╎╎│   0xffffffffc020f463      sub   rax, qword gs:[0x00020b70]   ; [0x20b70:8]=-1
+│ ────────< 0xffffffffc020f46b      jnz   0xffffffffc020f538
+│ │╎╎│╎╎│   0xffffffffc020f471      sub   rsp, 0xffffffffffffff80
+│ │╎╎│╎╎│   0xffffffffc020f475      mov   rax, r14
+│ │╎╎│╎╎│   0xffffffffc020f478      pop   rbx
+│ │╎╎│╎╎│   0xffffffffc020f479      pop   rbp
+│ │╎╎│╎╎│   0xffffffffc020f47a      pop   r12
+│ │╎╎│╎╎│   0xffffffffc020f47c      pop   r13
+│ │╎╎│╎╎│   0xffffffffc020f47e      pop   r14
+│ │╎╎│╎╎│   0xffffffffc020f480      pop   r15
+│ │╎╎│╎╎│   0xffffffffc020f482      ret
+│ └───────> 0xffffffffc020f483      mov   rdi, qword [0xffffffffc0211610]
+│  ╎╎│╎╎│   0xffffffffc020f48a      call  0xffffffff817cb970
+│  ╎╎│╎╎│   0xffffffffc020f48f      mov   r13d, dword [0xffffffffc021160c]
+│  ╎╎│╎╎│   0xffffffffc020f496      test  r13d, r13d
+│ ────────< 0xffffffffc020f499      jz    0xffffffffc020f367
+│  ╎╎│╎╎│   0xffffffffc020f49f      mov   rsi, qword [var_c0h]
+│  ╎╎│╎╎│   0xffffffffc020f4a4      mov   rdi, qword [0xffffffffc0211610]
+│  ╎╎│╎╎│   0xffffffffc020f4ab      mov   dword [0xffffffffc021160c], 0x00
+│  ╎╎│╎╎│   0xffffffffc020f4b5      call  0xffffffff817cada0
+│  ╎╎│╎╎│   0xffffffffc020f4ba      mov   r15, rax
+│ ────────< 0xffffffffc020f4bd      jmp   0xffffffffc020f400
+│  ╎╎└────> 0xffffffffc020f4c2      mov   r14d, 0x00
+│  ╎└─────< 0xffffffffc020f4c8      jnle  0xffffffffc020f25a
+│  └──────< 0xffffffffc020f4ce      jmp   0xffffffffc020f422
+│     ╎╎└─> 0xffffffffc020f4d3      movsxd rdi, r13d
+│     ╎╎    0xffffffffc020f4d6      shl   rdi, 0x03
+│     ╎╎    0xffffffffc020f4da      call  0xffffffff8130ebf0
+│     ╎╎    0xffffffffc020f4df      mov   edi, dword [var_cch]
+│     ╎╎    0xffffffffc020f4e3      mov   esi, 0xcc0                   ; 3264
+│     ╎╎    0xffffffffc020f4e8      mov   r15, rax
+│     ╎╎    0xffffffffc020f4eb      shl   rdi, 0x05
+│     ╎╎    0xffffffffc020f4ef      call  0xffffffff812dc640
+│     ╎╎    0xffffffffc020f4f4      test  r13d, r13d
+│     ╎╎    0xffffffffc020f4f7      mov   rcx, qword [var_c8h]
+│     ╎╎    0xffffffffc020f4fc      mov   qword [var_a0h], rax
+│     └───< 0xffffffffc020f501      jle   0xffffffffc020f1ec
+│      ╎    0xffffffffc020f507      lea   eax, qword [r13-0x01]
+│      ╎    0xffffffffc020f50b      mov   r12, r15
+│      ╎    0xffffffffc020f50e      mov   r14, rcx
+│      ╎    0xffffffffc020f511      lea   rbx, qword [r15+rax*8+0x08]
+│      ╎┌─> 0xffffffffc020f516      xor   esi, esi
+│      ╎╎   0xffffffffc020f518      mov   edi, 0xdc0                   ; 3520
+│      ╎╎   0xffffffffc020f51d      add   r12, 0x08
+│      ╎╎   0xffffffffc020f521      call  0xffffffff8130f770
+│      ╎╎   0xffffffffc020f526      mov   qword [r12-0x08], rax
+│      ╎╎   0xffffffffc020f52b      cmp   rbx, r12
+│      ╎└─< 0xffffffffc020f52e      jnz   0xffffffffc020f516
+│      ╎    0xffffffffc020f530      mov   rcx, r14
+│      └──< 0xffffffffc020f533      jmp   0xffffffffc020f1ec
+│ ────────> 0xffffffffc020f538      call  0xffffffff81d051b0
+│           0xffffffffc020f53d      nop   dword [rax], eax
+│           ;-- virtio_fmmap_reg:
+│           0xffffffffc020f540      nop   dword [rax+rax*1], eax
+│           0xffffffffc020f545      nop
+│           0xffffffffc020f546      push  rbp
+│           0xffffffffc020f547      lea   rbp, qword [0xffffffffc0211608]
+│           0xffffffffc020f54e      push  rbx
+│           0xffffffffc020f54f      mov   rbx, rdi
+│           0xffffffffc020f552      mov   rdi, rbp
+│           0xffffffffc020f555      call  0xffffffff81d12960
+│           0xffffffffc020f55a      mov   rdi, qword [0xffffffffc0211600]
+│           0xffffffffc020f561      lea   rsi, qword [rbx+0x88]
+│           0xffffffffc020f568      mov   qword [rdi+0x11], 0x00
+│           0xffffffffc020f570      mov   byte [rdi+0x19], 0x00
+│           0xffffffffc020f574      mov   qword [rdi+0x01], 0x00
+│           0xffffffffc020f57c      mov   qword [rdi+0x09], 0x00
+│           0xffffffffc020f584      mov   byte [rdi], 0x01
+│           0xffffffffc020f587      mov   rax, qword [rbx+0x70]
+│           0xffffffffc020f58b      mov   qword [rdi+0x12], rax
+│           0xffffffffc020f58f      call  sym.fmmap_vq_send_action
+│           0xffffffffc020f594      mov   rdx, qword [rax+0x0a]
+│           0xffffffffc020f598      test  rdx, rdx
+│       ┌─< 0xffffffffc020f59b      jnz   0xffffffffc020f5a1
+│       │   0xffffffffc020f59d      mov   rdx, qword [rax+0x02]
+│       └─> 0xffffffffc020f5a1      mov   rdi, rbp
+│           0xffffffffc020f5a4      call  0xffffffff81d12a00
+│           0xffffffffc020f5a9      nop
+│           0xffffffffc020f5aa      mov   rax, rdx
+│           0xffffffffc020f5ad      pop   rbx
+│           0xffffffffc020f5ae      pop   rbp
+└           0xffffffffc020f5af      ret
+
+===== fmmap_vq_send_action (0xffffffffc020f170) =====
+┌ fcn.ffffffffc020f176(int64_t arg1, int64_t arg2);
+│           ; arg int64_t arg1 @ rdi
+│           ; arg int64_t arg2 @ rsi
+│           ; var int64_t var_b0h @ stack - 0xb0
+│           ; var int64_t var_a4h @ stack - 0xa4
+│           ; var int64_t var_a0h @ stack - 0xa0
+│           ; var int64_t var_98h @ stack - 0x98
+│           ; var int64_t var_90h @ stack - 0x90
+│           ; var int64_t var_8ch @ stack - 0x8c
+│           ; var int64_t var_88h @ stack - 0x88
+│           ; var int64_t var_80h @ stack - 0x80
+│           ; var int64_t var_79h @ stack - 0x79
+│           ; var int64_t var_78h @ stack - 0x78
+│           ; var int64_t var_70h @ stack - 0x70
+│           ; var int64_t var_64h @ stack - 0x64
+│           ; var int64_t var_60h @ stack - 0x60
+│           ; var int64_t var_38h @ stack - 0x38
+│           0xffffffffc020f176      push  r15
+│           0xffffffffc020f178      push  r14
+│           0xffffffffc020f17a      push  r13
+│           0xffffffffc020f17c      push  r12
+│           0xffffffffc020f17e      push  rbp
+│           0xffffffffc020f17f      mov   rbp, rsi                     ; arg2
+│           0xffffffffc020f182      push  rbx
+│           0xffffffffc020f183      add   rsp, 0xffffffffffffff80
+│           0xffffffffc020f187      mov   qword [rsp], rdi             ; arg1
+│           0xffffffffc020f18b      mov   rdi, qword [0xffffffffc0211610]
+│           0xffffffffc020f192      mov   rax, qword gs:[0x00020b70]   ; [0x20b70:8]=-1
+│           0xffffffffc020f19a      mov   qword [var_38h], rax
+│           0xffffffffc020f19f      xor   eax, eax
+│           0xffffffffc020f1a1      call  0xffffffff817ca4c0
+│           0xffffffffc020f1a6      mov   rcx, qword [rsp]
+│           0xffffffffc020f1aa      mov   dword [var_a4h], eax
+│           0xffffffffc020f1ae      mov   rdx, qword [rcx+0x12]
+│           0xffffffffc020f1b2      mov   qword [var_a0h], rcx
+│           0xffffffffc020f1b7      lea   r13, qword [rdx+0x1ff]
+│           0xffffffffc020f1be      shr   r13, 0x09
+│           0xffffffffc020f1c2      mov   dword [rsp], r13d
+│           0xffffffffc020f1c6      test  r13d, r13d
+│       ┌─< 0xffffffffc020f1c9      jnz   0xffffffffc020f4d3
+│       │   0xffffffffc020f1cf      mov   edi, eax
+│       │   0xffffffffc020f1d1      mov   esi, 0xcc0                   ; 3264
+│       │   0xffffffffc020f1d6      xor   r15d, r15d
+│       │   0xffffffffc020f1d9      shl   rdi, 0x05
+│       │   0xffffffffc020f1dd      call  0xffffffff812dc640
+│       │   0xffffffffc020f1e2      mov   rcx, qword [var_a0h]
+│       │   0xffffffffc020f1e7      mov   qword [var_78h], rax
+│       │   ; CODE XREF from fcn.ffffffffc020f176 @ 0xffffffffc020f533
+│     ┌┌──> 0xffffffffc020f1ec      xor   eax, eax
+│     ╎╎│   0xffffffffc020f1ee      xor   edx, edx
+│     ╎╎│   0xffffffffc020f1f0      cmp   qword [rcx+0x12], 0x00
+│    ┌────< 0xffffffffc020f1f5      jz    0xffffffffc020f23b
+│   ┌─────> 0xffffffffc020f1f7      shl   rdx, 0x04
+│   ╎│╎╎│   0xffffffffc020f1fb      lea   esi, qword [rax+0x1ff]
+│   ╎│╎╎│   0xffffffffc020f201      test  eax, eax
+│   ╎│╎╎│   0xffffffffc020f203      mov   edi, eax
+│   ╎│╎╎│   0xffffffffc020f205      cmovns esi, eax
+│   ╎│╎╎│   0xffffffffc020f208      sar   edi, 0x1f
+│   ╎│╎╎│   0xffffffffc020f20b      mov   r8, qword [rbp+rdx*1]
+│   ╎│╎╎│   0xffffffffc020f210      shr   edi, 0x17
+│   ╎│╎╎│   0xffffffffc020f213      lea   edx, qword [rax+rdi*1]
+│   ╎│╎╎│   0xffffffffc020f216      sar   esi, 0x09
+│   ╎│╎╎│   0xffffffffc020f219      add   eax, 0x01
+│   ╎│╎╎│   0xffffffffc020f21c      movsxd rsi, esi
+│   ╎│╎╎│   0xffffffffc020f21f      and   edx, 0x1ff                   ; 511
+│   ╎│╎╎│   0xffffffffc020f225      mov   rsi, qword [r15+rsi*8]
+│   ╎│╎╎│   0xffffffffc020f229      sub   edx, edi
+│   ╎│╎╎│   0xffffffffc020f22b      movsxd rdx, edx
+│   ╎│╎╎│   0xffffffffc020f22e      mov   qword [rsi+rdx*8], r8
+│   ╎│╎╎│   0xffffffffc020f232      movsxd rdx, eax
+│   ╎│╎╎│   0xffffffffc020f235      cmp   rdx, qword [rcx+0x12]
+│   └─────< 0xffffffffc020f239      jb    0xffffffffc020f1f7
+│    └────> 0xffffffffc020f23b      mov   edx, dword [var_a4h]
+│     ╎╎│   0xffffffffc020f23f      lea   esi, qword [rdx-0x01]
+│     ╎╎│   0xffffffffc020f242      lea   eax, qword [rdx+r13*1-0x02]
+│     ╎╎│   0xffffffffc020f247      xor   edx, edx
+│     ╎╎│   0xffffffffc020f249      div   esi
+│     ╎╎│   0xffffffffc020f24b      mov   esi, eax
+│     ╎╎│   0xffffffffc020f24d      test  eax, eax
+│    ┌────< 0xffffffffc020f24f      jnz   0xffffffffc020f4c2
+│    │╎╎│   0xffffffffc020f255      mov   esi, 0x01
+│   ┌─────> 0xffffffffc020f25a      lea   rax, qword [var_64h]
+│   ╎│╎╎│   0xffffffffc020f25f      mov   qword [var_70h], r13
+│   ╎│╎╎│   0xffffffffc020f264      cmp   dword [var_a4h], 0x01
+│   ╎│╎╎│   0xffffffffc020f269      lea   rbp, qword [0xffffffffc0211120]
+│   ╎│╎╎│   0xffffffffc020f270      mov   dword [var_90h], 0x00
+│   ╎│╎╎│   0xffffffffc020f278      mov   r14, qword [var_78h]
+│   ╎│╎╎│   0xffffffffc020f27d      mov   qword [var_98h], rax
+│   ╎│╎╎│   0xffffffffc020f282      mov   qword [var_a0h], r15
+│   ╎│╎╎│   0xffffffffc020f287      mov   dword [var_80h], esi
+│   ╎│╎╎│   0xffffffffc020f28b      mov   qword [var_88h], rcx
+│   ╎│╎╎│   0xffffffffc020f290      setnbe byte [var_79h]
+│   ╎│╎╎│   0xffffffffc020f295      xor   r12d, r12d
+│  ┌──────> 0xffffffffc020f298      mov   esi, dword [var_90h]
+│  ╎╎│╎╎│   0xffffffffc020f29c      mov   rbx, qword [var_88h]
+│  ╎╎│╎╎│   0xffffffffc020f2a1      mov   edx, 0x1a                    ; 26
+│  ╎╎│╎╎│   0xffffffffc020f2a6      mov   rdi, r14
+│  ╎╎│╎╎│   0xffffffffc020f2a9      test  esi, esi
+│  ╎╎│╎╎│   0xffffffffc020f2ab      mov   rsi, rbx
+│  ╎╎│╎╎│   0xffffffffc020f2ae      setz  byte [rbx+0x01]
+│  ╎╎│╎╎│   0xffffffffc020f2b2      call  0xffffffff8170b920
+│  ╎╎│╎╎│   0xffffffffc020f2b7      mov   rcx, rbx
+│  ╎╎│╎╎│   0xffffffffc020f2ba      mov   edx, 0x01
+│  ╎╎│╎╎│   0xffffffffc020f2bf      mov   rsi, r14
+│  ╎╎│╎╎│   0xffffffffc020f2c2      mov   rdi, qword [0xffffffffc0211610]
+│  ╎╎│╎╎│   0xffffffffc020f2c9      mov   r8d, 0xcc0                   ; 3264
+│  ╎╎│╎╎│   0xffffffffc020f2cf      call  0xffffffff817cd5b0
+│  ╎╎│╎╎│   0xffffffffc020f2d4      cmp   dword [rsp], r12d
+│ ┌───────< 0xffffffffc020f2d8      jle   0xffffffffc020f483
+│ │╎╎│╎╎│   0xffffffffc020f2de      cmp   byte [var_79h], 0x00
+│ ────────< 0xffffffffc020f2e3      jz    0xffffffffc020f483
+│ │╎╎│╎╎│   0xffffffffc020f2e9      mov   r13d, 0x01
+│ ────────< 0xffffffffc020f2ef      jmp   0xffffffffc020f2f7
+│ ────────> 0xffffffffc020f2f1      cmp   dword [rsp], r12d
+│ ────────< 0xffffffffc020f2f5      jle   0xffffffffc020f34e
+│ │╎╎│╎╎│   ; CODE XREF from fcn.ffffffffc020f176 @ 0xffffffffc020f2ef
+│ ────────> 0xffffffffc020f2f7      mov   rcx, qword [var_a0h]
+│ │╎╎│╎╎│   0xffffffffc020f2fc      movsxd rax, r12d
+│ │╎╎│╎╎│   0xffffffffc020f2ff      movsxd rbx, r13d
+│ │╎╎│╎╎│   0xffffffffc020f302      mov   edx, 0x1000
+│ │╎╎│╎╎│   0xffffffffc020f307      shl   rbx, 0x05
+│ │╎╎│╎╎│   0xffffffffc020f30b      add   r12d, 0x01
+│ │╎╎│╎╎│   0xffffffffc020f30f      lea   r15, qword [rcx+rax*8]
+│ │╎╎│╎╎│   0xffffffffc020f313      add   rbx, r14
+│ │╎╎│╎╎│   0xffffffffc020f316      mov   rsi, qword [r15]
+│ │╎╎│╎╎│   0xffffffffc020f319      mov   rdi, rbx
+│ │╎╎│╎╎│   0xffffffffc020f31c      call  0xffffffff8170b920
+│ │╎╎│╎╎│   0xffffffffc020f321      mov   rcx, qword [r15]
+│ │╎╎│╎╎│   0xffffffffc020f324      mov   edx, 0x01
+│ │╎╎│╎╎│   0xffffffffc020f329      mov   rsi, rbx
+│ │╎╎│╎╎│   0xffffffffc020f32c      mov   rdi, qword [0xffffffffc0211610]
+│ │╎╎│╎╎│   0xffffffffc020f333      mov   r8d, 0xcc0                   ; 3264
+│ │╎╎│╎╎│   0xffffffffc020f339      call  0xffffffff817cd5b0
+│ │╎╎│╎╎│   0xffffffffc020f33e      mov   ecx, dword [var_a4h]
+│ │╎╎│╎╎│   0xffffffffc020f342      mov   eax, r13d
+│ │╎╎│╎╎│   0xffffffffc020f345      add   r13d, 0x01
+│ │╎╎│╎╎│   0xffffffffc020f349      cmp   r13d, ecx
+│ ────────< 0xffffffffc020f34c      jb    0xffffffffc020f2f1
+│ ────────> 0xffffffffc020f34e      mov   rdi, qword [0xffffffffc0211610]
+│ │╎╎│╎╎│   0xffffffffc020f355      mov   r13d, eax
+│ │╎╎│╎╎│   0xffffffffc020f358      call  0xffffffff817cb970
+│ │╎╎│╎╎│   0xffffffffc020f35d      mov   ecx, dword [0xffffffffc021160c]
+│ │╎╎│╎╎│   0xffffffffc020f363      test  ecx, ecx
+│ ────────< 0xffffffffc020f365      jnz   0xffffffffc020f3b1
+│ ────────> 0xffffffffc020f367      lea   rbx, qword [var_60h]
+│ ────────> 0xffffffffc020f36c      xor   esi, esi
+│ │╎╎│╎╎│   0xffffffffc020f36e      mov   rdi, rbx
+│ │╎╎│╎╎│   0xffffffffc020f371      call  0xffffffff81137bb0
+│ ────────< 0xffffffffc020f376      jmp   0xffffffffc020f382
+│ ────────> 0xffffffffc020f378      test  rax, rax
+│ ────────< 0xffffffffc020f37b      jnz   0xffffffffc020f36c
+│ │╎╎│╎╎│   0xffffffffc020f37d      call  0xffffffff81d0c1e0
+│ │╎╎│╎╎│   ; CODE XREF from fcn.ffffffffc020f176 @ 0xffffffffc020f376
+│ ────────> 0xffffffffc020f382      mov   edx, 0x01
+│ │╎╎│╎╎│   0xffffffffc020f387      mov   rsi, rbx
+│ │╎╎│╎╎│   0xffffffffc020f38a      mov   rdi, rbp
+│ │╎╎│╎╎│   0xffffffffc020f38d      call  0xffffffff8113a170
+│ │╎╎│╎╎│   0xffffffffc020f392      mov   edx, dword [0xffffffffc021160c]
+│ │╎╎│╎╎│   0xffffffffc020f398      test  edx, edx
+│ ────────< 0xffffffffc020f39a      jz    0xffffffffc020f378
+│ │╎╎│╎╎│   0xffffffffc020f39c      mov   rsi, rbx
+│ │╎╎│╎╎│   0xffffffffc020f39f      mov   rdi, rbp
+│ │╎╎│╎╎│   0xffffffffc020f3a2      call  0xffffffff81139850
+│ │╎╎│╎╎│   0xffffffffc020f3a7      mov   eax, dword [0xffffffffc021160c]
+│ │╎╎│╎╎│   0xffffffffc020f3ad      test  eax, eax
+│ ────────< 0xffffffffc020f3af      jz    0xffffffffc020f36c
+│ ────────> 0xffffffffc020f3b1      mov   rsi, qword [var_98h]
+│ │╎╎│╎╎│   0xffffffffc020f3b6      mov   rdi, qword [0xffffffffc0211610]
+│ │╎╎│╎╎│   0xffffffffc020f3bd      mov   dword [0xffffffffc021160c], 0x00
+│ │╎╎│╎╎│   0xffffffffc020f3c7      call  0xffffffff817cada0
+│ │╎╎│╎╎│   0xffffffffc020f3cc      mov   r15, rax
+│ │╎╎│╎╎│   0xffffffffc020f3cf      test  r13d, r13d
+│ ────────< 0xffffffffc020f3d2      jle   0xffffffffc020f400
+│ │╎╎│╎╎│   0xffffffffc020f3d4      xor   ebx, ebx
+│ │╎╎│╎╎│   0xffffffffc020f3d6      mov   dword [var_8ch], r12d
+│ │╎╎│╎╎│   0xffffffffc020f3db      mov   r12d, ebx
+│ │╎╎│╎╎│   0xffffffffc020f3de      mov   rbx, qword [var_98h]
+│ ────────> 0xffffffffc020f3e3      mov   rdi, qword [0xffffffffc0211610]
+│ │╎╎│╎╎│   0xffffffffc020f3ea      mov   rsi, rbx
+│ │╎╎│╎╎│   0xffffffffc020f3ed      add   r12d, 0x01
+│ │╎╎│╎╎│   0xffffffffc020f3f1      call  0xffffffff817cada0
+│ │╎╎│╎╎│   0xffffffffc020f3f6      cmp   r13d, r12d
+│ ────────< 0xffffffffc020f3f9      jnz   0xffffffffc020f3e3
+│ │╎╎│╎╎│   0xffffffffc020f3fb      mov   r12d, dword [var_8ch]
+│ │╎╎│╎╎│   ; CODE XREF from fcn.ffffffffc020f176 @ 0xffffffffc020f4bd
+│ ────────> 0xffffffffc020f400      add   dword [var_90h], 0x01
+│ │╎╎│╎╎│   0xffffffffc020f405      mov   ecx, dword [var_80h]
+│ │╎╎│╎╎│   0xffffffffc020f409      mov   eax, dword [var_90h]
+│ │╎╎│╎╎│   0xffffffffc020f40d      cmp   eax, ecx
+│ │└──────< 0xffffffffc020f40f      jl    0xffffffffc020f298
+│ │ ╎│╎╎│   0xffffffffc020f415      mov   r14, r15
+│ │ ╎│╎╎│   0xffffffffc020f418      mov   r13, qword [var_70h]
+│ │ ╎│╎╎│   0xffffffffc020f41d      mov   r15, qword [var_a0h]
+│ │ ╎│╎╎│   ; CODE XREF from fcn.ffffffffc020f176 @ 0xffffffffc020f4ce
+│ │┌──────> 0xffffffffc020f422      test  r13d, r13d
+│ ────────< 0xffffffffc020f425      jle   0xffffffffc020f447
+│ │╎╎│╎╎│   0xffffffffc020f427      lea   eax, qword [r13-0x01]
+│ │╎╎│╎╎│   0xffffffffc020f42b      mov   rbp, r15
+│ │╎╎│╎╎│   0xffffffffc020f42e      lea   r12, qword [r15+rax*8+0x08]
+│ ────────> 0xffffffffc020f433      mov   rdi, qword [rbp]
+│ │╎╎│╎╎│   0xffffffffc020f437      xor   esi, esi
+│ │╎╎│╎╎│   0xffffffffc020f439      add   rbp, 0x08
+│ │╎╎│╎╎│   0xffffffffc020f43d      call  0xffffffff813132f0
+│ │╎╎│╎╎│   0xffffffffc020f442      cmp   r12, rbp
+│ ────────< 0xffffffffc020f445      jnz   0xffffffffc020f433
+│ ────────> 0xffffffffc020f447      test  r15, r15
+│ ────────< 0xffffffffc020f44a      jz    0xffffffffc020f454
+│ │╎╎│╎╎│   0xffffffffc020f44c      mov   rdi, r15
+│ │╎╎│╎╎│   0xffffffffc020f44f      call  0xffffffff812cf8c0
+│ ────────> 0xffffffffc020f454      mov   rdi, qword [var_78h]
+│ │╎╎│╎╎│   0xffffffffc020f459      call  0xffffffff812dc810
+│ │╎╎│╎╎│   0xffffffffc020f45e      mov   rax, qword [var_38h]
+│ │╎╎│╎╎│   0xffffffffc020f463      sub   rax, qword gs:[0x00020b70]   ; [0x20b70:8]=-1
+│ ────────< 0xffffffffc020f46b      jnz   0xffffffffc020f538
+│ │╎╎│╎╎│   0xffffffffc020f471      sub   rsp, 0xffffffffffffff80
+│ │╎╎│╎╎│   0xffffffffc020f475      mov   rax, r14
+│ │╎╎│╎╎│   0xffffffffc020f478      pop   rbx
+│ │╎╎│╎╎│   0xffffffffc020f479      pop   rbp
+│ │╎╎│╎╎│   0xffffffffc020f47a      pop   r12
+│ │╎╎│╎╎│   0xffffffffc020f47c      pop   r13
+│ │╎╎│╎╎│   0xffffffffc020f47e      pop   r14
+│ │╎╎│╎╎│   0xffffffffc020f480      pop   r15
+│ │╎╎│╎╎│   0xffffffffc020f482      ret
+│ └───────> 0xffffffffc020f483      mov   rdi, qword [0xffffffffc0211610]
+│  ╎╎│╎╎│   0xffffffffc020f48a      call  0xffffffff817cb970
+│  ╎╎│╎╎│   0xffffffffc020f48f      mov   r13d, dword [0xffffffffc021160c]
+│  ╎╎│╎╎│   0xffffffffc020f496      test  r13d, r13d
+│ ────────< 0xffffffffc020f499      jz    0xffffffffc020f367
+│  ╎╎│╎╎│   0xffffffffc020f49f      mov   rsi, qword [var_98h]
+│  ╎╎│╎╎│   0xffffffffc020f4a4      mov   rdi, qword [0xffffffffc0211610]
+│  ╎╎│╎╎│   0xffffffffc020f4ab      mov   dword [0xffffffffc021160c], 0x00
+│  ╎╎│╎╎│   0xffffffffc020f4b5      call  0xffffffff817cada0
+│  ╎╎│╎╎│   0xffffffffc020f4ba      mov   r15, rax
+│ ────────< 0xffffffffc020f4bd      jmp   0xffffffffc020f400
+│  ╎╎└────> 0xffffffffc020f4c2      mov   r14d, 0x00
+│  ╎└─────< 0xffffffffc020f4c8      jnle  0xffffffffc020f25a
+│  └──────< 0xffffffffc020f4ce      jmp   0xffffffffc020f422
+│     ╎╎└─> 0xffffffffc020f4d3      movsxd rdi, r13d
+│     ╎╎    0xffffffffc020f4d6      shl   rdi, 0x03
+│     ╎╎    0xffffffffc020f4da      call  0xffffffff8130ebf0
+│     ╎╎    0xffffffffc020f4df      mov   edi, dword [var_a4h]
+│     ╎╎    0xffffffffc020f4e3      mov   esi, 0xcc0                   ; 3264
+│     ╎╎    0xffffffffc020f4e8      mov   r15, rax
+│     ╎╎    0xffffffffc020f4eb      shl   rdi, 0x05
+│     ╎╎    0xffffffffc020f4ef      call  0xffffffff812dc640
+│     ╎╎    0xffffffffc020f4f4      test  r13d, r13d
+│     ╎╎    0xffffffffc020f4f7      mov   rcx, qword [var_a0h]
+│     ╎╎    0xffffffffc020f4fc      mov   qword [var_78h], rax
+│     └───< 0xffffffffc020f501      jle   0xffffffffc020f1ec
+│      ╎    0xffffffffc020f507      lea   eax, qword [r13-0x01]
+│      ╎    0xffffffffc020f50b      mov   r12, r15
+│      ╎    0xffffffffc020f50e      mov   r14, rcx
+│      ╎    0xffffffffc020f511      lea   rbx, qword [r15+rax*8+0x08]
+│      ╎┌─> 0xffffffffc020f516      xor   esi, esi
+│      ╎╎   0xffffffffc020f518      mov   edi, 0xdc0                   ; 3520
+│      ╎╎   0xffffffffc020f51d      add   r12, 0x08
+│      ╎╎   0xffffffffc020f521      call  0xffffffff8130f770
+│      ╎╎   0xffffffffc020f526      mov   qword [r12-0x08], rax
+│      ╎╎   0xffffffffc020f52b      cmp   rbx, r12
+│      ╎└─< 0xffffffffc020f52e      jnz   0xffffffffc020f516
+│      ╎    0xffffffffc020f530      mov   rcx, r14
+│      └──< 0xffffffffc020f533      jmp   0xffffffffc020f1ec
+│ ────────> 0xffffffffc020f538      call  0xffffffff81d051b0
+│           0xffffffffc020f53d      nop   dword [rax], eax
+│           ;-- virtio_fmmap_reg:
+│           0xffffffffc020f540      nop   dword [rax+rax*1], eax
+│           0xffffffffc020f545      nop
+│           0xffffffffc020f546      push  rbp
+│           0xffffffffc020f547      lea   rbp, qword [0xffffffffc0211608]
+│           0xffffffffc020f54e      push  rbx
+│           0xffffffffc020f54f      mov   rbx, rdi
+│           0xffffffffc020f552      mov   rdi, rbp
+│           0xffffffffc020f555      call  0xffffffff81d12960
+│           0xffffffffc020f55a      mov   rdi, qword [0xffffffffc0211600]
+│           0xffffffffc020f561      lea   rsi, qword [rbx+0x88]
+│           0xffffffffc020f568      mov   qword [rdi+0x11], 0x00
+│           0xffffffffc020f570      mov   byte [rdi+0x19], 0x00
+│           0xffffffffc020f574      mov   qword [rdi+0x01], 0x00
+│           0xffffffffc020f57c      mov   qword [rdi+0x09], 0x00
+│           0xffffffffc020f584      mov   byte [rdi], 0x01
+│           0xffffffffc020f587      mov   rax, qword [rbx+0x70]
+│           0xffffffffc020f58b      mov   qword [rdi+0x12], rax
+│           0xffffffffc020f58f      call  sym.fmmap_vq_send_action
+│           0xffffffffc020f594      mov   rdx, qword [rax+0x0a]
+│           0xffffffffc020f598      test  rdx, rdx
+│       ┌─< 0xffffffffc020f59b      jnz   0xffffffffc020f5a1
+│       │   0xffffffffc020f59d      mov   rdx, qword [rax+0x02]
+│       └─> 0xffffffffc020f5a1      mov   rdi, rbp
+│           0xffffffffc020f5a4      call  0xffffffff81d12a00
+│           0xffffffffc020f5a9      nop
+│           0xffffffffc020f5aa      mov   rax, rdx
+│           0xffffffffc020f5ad      pop   rbx
+│           0xffffffffc020f5ae      pop   rbp
+└           0xffffffffc020f5af      ret
+
+===== virtio_fmmap_reg (0xffffffffc020f540) =====
+┌ fcn.ffffffffc020f546(int64_t arg1);
+│           ; arg int64_t arg1 @ rdi
+│           0xffffffffc020f546      push  rbp
+│           0xffffffffc020f547      lea   rbp, qword [0xffffffffc0211608]
+│           0xffffffffc020f54e      push  rbx
+│           0xffffffffc020f54f      mov   rbx, rdi                     ; arg1
+│           0xffffffffc020f552      mov   rdi, rbp
+│           0xffffffffc020f555      call  0xffffffff81d12960
+│           0xffffffffc020f55a      mov   rdi, qword [0xffffffffc0211600]
+│           0xffffffffc020f561      lea   rsi, qword [rbx+0x88]
+│           0xffffffffc020f568      mov   qword [rdi+0x11], 0x00
+│           0xffffffffc020f570      mov   byte [rdi+0x19], 0x00
+│           0xffffffffc020f574      mov   qword [rdi+0x01], 0x00
+│           0xffffffffc020f57c      mov   qword [rdi+0x09], 0x00
+│           0xffffffffc020f584      mov   byte [rdi], 0x01
+│           0xffffffffc020f587      mov   rax, qword [rbx+0x70]
+│           0xffffffffc020f58b      mov   qword [rdi+0x12], rax
+│           0xffffffffc020f58f      call  sym.fmmap_vq_send_action
+│           0xffffffffc020f594      mov   rdx, qword [rax+0x0a]
+│           0xffffffffc020f598      test  rdx, rdx
+│       ┌─< 0xffffffffc020f59b      jnz   0xffffffffc020f5a1
+│       │   0xffffffffc020f59d      mov   rdx, qword [rax+0x02]
+│       └─> 0xffffffffc020f5a1      mov   rdi, rbp
+│           0xffffffffc020f5a4      call  0xffffffff81d12a00
+│           0xffffffffc020f5a9      nop
+│           0xffffffffc020f5aa      mov   rax, rdx
+│           0xffffffffc020f5ad      pop   rbx
+│           0xffffffffc020f5ae      pop   rbp
+└           0xffffffffc020f5af      ret
+
+===== virtio_fmmap_unreg (0xffffffffc020f5b0) =====
+┌ fcn.ffffffffc020f5b6(int64_t arg1, int64_t arg_8h);
+│           ; arg int64_t arg1 @ rdi
+│           ; arg int64_t arg_8h @ stack + 0x8
+│           0xffffffffc020f5b6      push  rbp
+│           0xffffffffc020f5b7      mov   rbp, rdi                     ; arg1
+│           0xffffffffc020f5ba      push  rbx
+│           0xffffffffc020f5bb      lea   rbx, qword [0xffffffffc0211608]
+│           0xffffffffc020f5c2      mov   rdi, rbx
+│           0xffffffffc020f5c5      call  0xffffffff81d12960
+│           0xffffffffc020f5ca      mov   rdi, qword [0xffffffffc0211600]
+│           0xffffffffc020f5d1      xor   esi, esi
+│           0xffffffffc020f5d3      mov   qword [rdi+0x01], 0x00
+│           0xffffffffc020f5db      mov   qword [rdi+0x09], 0x00
+│           0xffffffffc020f5e3      mov   qword [rdi+0x11], 0x00
+│           0xffffffffc020f5eb      mov   byte [rdi+0x19], 0x00
+│           0xffffffffc020f5ef      mov   byte [rdi], 0x02
+│           0xffffffffc020f5f2      mov   rax, qword [arg_8h]
+│           0xffffffffc020f5f6      mov   qword [rdi+0x02], rax
+│           0xffffffffc020f5fa      call  sym.fmmap_vq_send_action
+│           0xffffffffc020f5ff      mov   rdi, rbx
+│           0xffffffffc020f602      mov   edx, dword [rax+0x0a]
+│           0xffffffffc020f605      call  0xffffffff81d12a00
+│           0xffffffffc020f60a      nop
+│           0xffffffffc020f60b      mov   eax, edx
+│           0xffffffffc020f60d      pop   rbx
+│           0xffffffffc020f60e      pop   rbp
+└           0xffffffffc020f60f      ret
+
+===== virtio_fmmap_driver_exit (0xffffffffc020f610) =====
+        ╎   ;-- cleanup_module:
+┌ sym.virtio_fmmap_driver_exit();
+│       ╎   0xffffffffc020f610      lea   rdi, qword [0xffffffffc0211020]
+└       └─< 0xffffffffc020f617      jmp   0xffffffff817c9bc0

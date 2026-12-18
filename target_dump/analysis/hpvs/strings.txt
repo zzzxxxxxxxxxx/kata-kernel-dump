@@ -1,0 +1,1175 @@
+========== hpvs_030507
+--- rodata len 0x1c000
+000030 ffffffffc0294030 Linux
+000048 ffffffffc0294048 Linux
+000bc0 ffffffffc0294bc0 __dstruct_init
+000bd0 ffffffffc0294bd0 pfs_module_init
+000be0 ffffffffc0294be0 pfs_init_module
+000bf0 ffffffffc0294bf0 pfs_upgrade_module
+000c10 ffffffffc0294c10 pfs_upgrade_stage
+000c28 ffffffffc0294c28 metrics
+000c30 ffffffffc0294c30 log_level
+000c40 ffffffffc0294c40 fuse_set_acl
+000c50 ffffffffc0294c50 __fuse_get_acl
+000c60 ffffffffc0294c60 virtiofs_ctl_fill_super
+000c80 ffffffffc0294c80 fuse_readlink_page
+000c98 ffffffffc0294c98 fuse_get_link
+000cb0 ffffffffc0294cb0 create_new_entry
+000cd0 ffffffffc0294cd0 fuse_create_open
+000cf0 ffffffffc0294cf0 fuse_setattr_fill_gids
+000d10 ffffffffc0294d10 fuse_do_setattr
+000d20 ffffffffc0294d20 fuse_lookup_name
+000d40 ffffffffc0294d40 fuse_send_lookup
+000d61 ffffffffc0294d61 use_dentry_revalidate
+000e00 ffffffffc0294e00 fuse_get_dentry
+000e10 ffffffffc0294e10 fuse_get_parent
+000e20 ffffffffc0294e20 fuse_send_metrics
+000e40 ffffffffc0294e40 fuse_pages_realloc
+000e60 ffffffffc0294e60 fuse_writepages_fill
+000e80 ffffffffc0294e80 fuse_writepages
+000e90 ffffffffc0294e90 fuse_send_readpages
+000ea8 ffffffffc0294ea8 fuse_readahead
+000ec0 ffffffffc0294ec0 fuse_write_begin
+000ee0 ffffffffc0294ee0 fuse_write_file_get
+000f00 ffffffffc0294f00 fuse_writepage_locked
+000f18 ffffffffc0294f18 fuse_direct_IO
+000f30 ffffffffc0294f30 fuse_send_write_pages
+000f50 ffffffffc0294f50 fuse_fill_write_pages
+000f70 ffffffffc0294f70 fuse_perform_write
+000f89 ffffffffc0294f89 use_file_mmap
+000f98 ffffffffc0294f98 fuse_flush
+000fa8 ffffffffc0294fa8 fuse_fsync
+000fc0 ffffffffc0294fc0 convert_fuse_file_lock
+000fd8 ffffffffc0294fd8 fuse_do_ioctl
+000ff0 ffffffffc0294ff0 fuse_aio_complete_req
+001010 ffffffffc0295010 fuse_send_write
+001020 ffffffffc0295020 fuse_direct_io
+001030 ffffffffc0295030 fuse_sync_release
+001048 ffffffffc0295048 fuse_file_put
+001058 ffffffffc0295058 fuse_do_open
+001070 ffffffffc0295070 fuse_chan_new
+001080 ffffffffc0295080 fuse_backend_reset_ops
+0010a0 ffffffffc02950a0 fuse_backend_init
+0010c0 ffffffffc02950c0 fuse_conn_delete
+0010d8 ffffffffc02950d8 fuse_conn_new
+0010f0 ffffffffc02950f0 process_init_reply
+001109 ffffffffc0295109 use_send_init
+001120 ffffffffc0295120 fuse_dev_alloc_install
+001140 ffffffffc0295140 max_user_congthresh
+001158 ffffffffc0295158 max_user_bgreq
+001170 ffffffffc0295170 parse_dirfile
+001180 ffffffffc0295180 fuse_direntplus_link
+0011a0 ffffffffc02951a0 fuse_add_dirent_to_cache
+0011c0 ffffffffc02951c0 parse_dirplusfile
+0011e0 ffffffffc02951e0 fuse_readdir_uncached
+001200 ffffffffc0295200 fuse_parse_cache
+001220 ffffffffc0295220 fuse_readdir_cached
+001240 ffffffffc0295240 fuse_request_queue_background
+001260 ffffffffc0295260 fuse_simple_background
+001280 ffffffffc0295280 fuse_simple_request
+0012a0 ffffffffc02952a0 fuse_request_end
+0012b8 ffffffffc02952b8 fuse_get_req
+0012d0 ffffffffc02952d0 fuse_req_layouts_destroy
+0012f0 ffffffffc02952f0 hang_complain_secs
+001308 ffffffffc0295308 hpvs_030507
+001320 ffffffffc0295320 fuse_bdi_init
+001330 ffffffffc0295330 fuse_fill_super_common
+001350 ffffffffc0295350 fuse_show_devname
+001370 ffffffffc0295370 fuse_alloc_inode
+001391 ffffffffc0295391 use_evict_inode
+0013b0 ffffffffc02953b0 fuse_revert_unload
+0013d0 ffffffffc02953d0 fuse_upgrade_from_030159
+0013f0 ffffffffc02953f0 fuse_upgrade_from_030151
+001410 ffffffffc0295410 fuse_upgrade_from_030148
+001430 ffffffffc0295430 fuse_upgrade
+001440 ffffffffc0295440 fuse_init
+001450 ffffffffc0295450 fuse_gvs_upgrade
+001468 ffffffffc0295468 fuse_gvs_init
+001480 ffffffffc0295480 virtio_fs_add_instance
+0014a0 ffffffffc02954a0 virtio_fs_get_vq_nr
+0014c0 ffffffffc02954c0 virtio_fs_setup_vqs
+0014e0 ffffffffc02954e0 virtio_fs_read_tag
+001500 ffffffffc0295500 virtio_fs_probe
+001510 ffffffffc0295510 virtio_fs_freeze
+001530 ffffffffc0295530 fbm_new
+001540 ffffffffc0295540 fbm_set_chan_map_vq_isolation
+001560 ffffffffc0295560 fbm_set_chan_map_legacy
+001580 ffffffffc0295580 fbm_attach_chan
+001590 ffffffffc0295590 fbm_detach_chan
+0015a0 ffffffffc02955a0 fbm_get_chan
+0015b0 ffffffffc02955b0 fbs_new
+0015c0 ffffffffc02955c0 fbs_attach_chan
+0015d0 ffffffffc02955d0 fbs_detach_chan
+0015e0 ffffffffc02955e0 fbs_get_chan
+0015f0 ffffffffc02955f0 fcv_send_forget
+001600 ffffffffc0295600 fcv_send_req
+001620 ffffffffc0295620 virtio_fs_wake_pending_and_unlock
+001650 ffffffffc0295650 virtio_fs_handle_data_sg
+001670 ffffffffc0295670 virtio_fs_request_map_sg
+001690 ffffffffc0295690 virtio_fs_request_map
+0016b0 ffffffffc02956b0 copy_args_to_argbuf
+0016d0 ffffffffc02956d0 fsvq_enqueue_req
+0016f0 ffffffffc02956f0 fsvq_abort_notify_and_request
+001720 ffffffffc0295720 fsvq_dispatch_notify_and_request
+001750 ffffffffc0295750 virtio_fs_request_complete
+001770 ffffffffc0295770 fsvq_done_notify_and_request
+001790 ffffffffc0295790 dec_in_flight_req
+0017a8 ffffffffc02957a8 fsvq_drain
+0017b8 ffffffffc02957b8 irq_use_wq
+0017c8 ffffffffc02957c8 io_timeout_ms
+0017e0 ffffffffc02957e0 virtio_fs_init_fs_context
+001800 ffffffffc0295800 fsvq_alloc_fud
+001810 ffffffffc0295810 virtio_fs_fill_super
+001830 ffffffffc0295830 virtio_fs_get_tree
+001850 ffffffffc0295850 virtiofs_revert_unload
+001868 ffffffffc0295868 pfs_init
+001880 ffffffffc0295880 pgvs_upgrade_from_030128
+0018a0 ffffffffc02958a0 pfs_gvs_init
+0018e0 ffffffffc02958e0 fuse_new_vnotify_req
+001900 ffffffffc0295900 do_notify_runtime_flags1
+001920 ffffffffc0295920 do_notify_lookup_path
+001940 ffffffffc0295940 notify_reply_end
+001960 ffffffffc0295960 hpvs_iova_domain_alloc
+001980 ffffffffc0295980 iova_magazine_free_pfns
+0019a0 ffffffffc02959a0 iova_insert_rbtree
+0019b8 ffffffffc02959b8 alloc_iova
+0019d0 ffffffffc02959d0 iova_cache_init
+0019e0 ffffffffc02959e0 init_iova_rcaches
+0019f8 ffffffffc02959f8 iova_zone_init
+001a20 ffffffffc0295a20 vduse_domain_create
+001a40 ffffffffc0295a40 vduse_domain_free_kernel_bounce_pages
+001a70 ffffffffc0295a70 vduse_domain_get_coherent_page
+001a90 ffffffffc0295a90 vduse_domain_mmap_fault
+001ab0 ffffffffc0295ab0 vduse_domain_free_coherent
+001ad0 ffffffffc0295ad0 vduse_domain_alloc_coherent
+001b00 ffffffffc0295b00 vduse_domain_map_sg_consistently
+001b30 ffffffffc0295b30 vduse_domain_map_sg
+001b50 ffffffffc0295b50 vduse_domain_unmap_bounce_page
+001b70 ffffffffc0295b70 vduse_domain_bounce
+001b90 ffffffffc0295b90 get_node_iovad_from_iova
+001bb0 ffffffffc0295bb0 vduse_domain_map_bounce_page
+001bd0 ffffffffc0295bd0 vduse_domain_init_bounce_map
+001bf0 ffffffffc0295bf0 get_node_iovad
+001c00 ffffffffc0295c00 vduse_domain_map_page
+001c20 ffffffffc0295c20 vduse_domain_remove_user_bounce_pages
+001c60 ffffffffc0295c60 vduse_domain_add_user_bounce_pages
+001c90 ffffffffc0295c90 vduse_domain_translate_map
+001cb0 ffffffffc0295cb0 vduse_global_iovad_create
+001cd0 ffffffffc0295cd0 vduse_iova_domain_create
+001cf0 ffffffffc0295cf0 init_node_iovad
+001d00 ffffffffc0295d00 vduse_global_iovad_init_node
+001d20 ffffffffc0295d20 vduse_global_iovad_init
+001d40 ffffffffc0295d40 vduse_global_iovad_get_bounce_page
+001d70 ffffffffc0295d70 vduse_global_iovad_mmap_fault
+001d90 ffffffffc0295d90 __vduse_iotlb_add_range
+001db0 ffffffffc0295db0 vduse_domain_set_map
+001dd0 ffffffffc0295dd0 irq_affinity_store
+001de8 ffffffffc0295de8 kick_store
+001e00 ffffffffc0295e00 irq_use_wq_store
+001e20 ffffffffc0295e20 vduse_upgrade_from_030165
+001e40 ffffffffc0295e40 vgvs_init_attr_groups
+001e60 ffffffffc0295e60 create_sysfs_attr
+001e80 ffffffffc0295e80 vgvs_init_vq_attrs
+001e98 ffffffffc0295e98 vduse_init
+001eb0 ffffffffc0295eb0 vduse_dev_vdpa_disconnect
+001ed0 ffffffffc0295ed0 vduse_virtio_release_dev
+001ef0 ffffffffc0295ef0 vduse_dev_init_virtio
+001f10 ffffffffc0295f10 vduse_virtio_dev_add
+001f30 ffffffffc0295f30 vduse_virtio_ioctl
+001f50 ffffffffc0295f50 vduse_destroy_dev
+001f70 ffffffffc0295f70 vduse_dev_init_vqs
+001f90 ffffffffc0295f90 vduse_dev_irq_inject
+001fb0 ffffffffc0295fb0 vduse_req_timeout_handler
+001fd0 ffffffffc0295fd0 vduse_vq_check_inflights
+001ff0 ffffffffc0295ff0 vduse_dev_timeout_work
+002010 ffffffffc0296010 vduse_create_dev
+002028 ffffffffc0296028 vduse_ioctl
+002038 ffffffffc0296038 vduse_open
+002050 ffffffffc0296050 vduse_virtio_set
+002070 ffffffffc0296070 vduse_dev_get_status
+002090 ffffffffc0296090 vduse_dev_get_vq_ready
+0020b0 ffffffffc02960b0 vduse_dev_set_vq_addr
+0020d0 ffffffffc02960d0 vduse_virtio_setup_vq
+0020f0 ffffffffc02960f0 vduse_virtio_find_vqs
+002110 ffffffffc0296110 vduse_dev_get_features
+002130 ffffffffc0296130 vduse_dev_set_features
+002150 ffffffffc0296150 vduse_virtio_set_features
+002170 ffffffffc0296170 dead_timeout_store
+002190 ffffffffc0296190 vduse_fs_timeout_handler
+0021b0 ffffffffc02961b0 vduse_blk_timeout_handler
+0021d0 ffffffffc02961d0 vduse_default_timeout_handler
+0021f1 ffffffffc02961f1 nable_dead_handler_store
+002210 ffffffffc0296210 vq_attr_show
+002220 ffffffffc0296220 vq_attr_store
+002230 ffffffffc0296230 vduse_dev_read_iter
+002250 ffffffffc0296250 vduse_dev_write_iter
+002270 ffffffffc0296270 vduse_dev_reg_umem
+002290 ffffffffc0296290 vduse_vq_irq_inject
+0022b0 ffffffffc02962b0 vduse_kickfd_setup
+0022d0 ffffffffc02962d0 vduse_dev_ioctl
+0022e0 ffffffffc02962e0 vduse_dev_mmap
+0022f0 ffffffffc02962f0 vduse_dev_dereg_umem
+002310 ffffffffc0296310 vduse_dev_msg_sync
+002330 ffffffffc0296330 vduse_dev_update_iotlb
+002350 ffffffffc0296350 vduse_global_iovad_translate
+002370 ffffffffc0296370 vduse_request_timeout
+002389 ffffffffc0296389 ax_iova_size
+0023a0 ffffffffc02963a0 max_bounce_size
+0023b0 ffffffffc02963b0 allow_unsafe_device
+0023d0 ffffffffc02963d0 vhost_iotlb_add_range_ctx
+0023f0 ffffffffc02963f0 resize_iovec
+002400 ffffffffc0296400 __vringh_iov
+002410 ffffffffc0296410 vringh_bad
+003888 ffffffffc0297888 /data.system.ste.virtualization.bytevs_1.0.0.373/build/core/dstruct.c
+0038d1 ffffffffc02978d1 3hpvs-3.5.7: hpvs_err: %s: *gv->gvp is NULL, index:%u gv->version:%u vsm->version:%u gv->idx:%u
+003939 ffffffffc0297939 3hpvs-3.5.7: hpvs_err: %s kzalloc tmp failed
+003968 ffffffffc0297968 warn_num: %llu
+003977 ffffffffc0297977 err_num: %llu
+003985 ffffffffc0297985 warn_on_num: %llu
+003999 ffffffffc0297999 3hpvs-3.5.7: hpvs_err: init %s failed, ret: %d
+0039d1 ffffffffc02979d1 6hpvs-3.5.7: due to vduse_domain_fops_v2,we cannot downgrade to a version less than or equal to 30152
+003a39 ffffffffc0297a39 6hpvs-3.5.7: 030160 is disabled, cannot upgrade or downgrade to this version
+003a89 ffffffffc0297a89 6hpvs-3.5.7: due to fuse_super_ops_v2,we cannot downgrade to a version less than 30165
+003ae1 ffffffffc0297ae1 6hpvs-3.5.7: due to iova refactor,we cannot downgrade to a version less than 30166
+003b39 ffffffffc0297b39 6hpvs-3.5.7: due to fuse_req_v2,we cannot downgrade to a version less than 30500
+003b91 ffffffffc0297b91 6hpvs-3.5.7: readdir_path is enabled, cannot downgrade to a version less than 30503
+003be9 ffffffffc0297be9 6hpvs-3.5.7: due to fuse_file_ops_v2,we cannot downgrade to a version less than 30505
+003c40 ffffffffc0297c40 /data.system.ste.virtualization.bytevs_1.0.0.373/build/core/main.c
+003c89 ffffffffc0297c89 3hpvs-3.5.7: hpvs_err: %s: wrong stage:%d
+003cb9 ffffffffc0297cb9 4hpvs-3.5.7: hpvs_warn: NO memory
+003ce1 ffffffffc0297ce1 3hpvs-3.5.7: hpvs_err: %s alloc xattr value for getting acl failed
+003d29 ffffffffc0297d29 3hpvs-3.5.7: hpvs_err: %s get acl fro xattr faild, err: %ld
+003d69 ffffffffc0297d69 3hpvs-3.5.7: hpvs_err: %s acl xattr size to big: %zu
+003da1 ffffffffc0297da1 3hpvs-3.5.7: hpvs_err: %s alloc xattr value for setting acl failed
+003de9 ffffffffc0297de9 3hpvs-3.5.7: hpvs_err: %s convert acl to xattr err: %d
+003e29 ffffffffc0297e29 max_pages: %u, readdir_pages: %u
+003e50 ffffffffc0297e50 /data.system.ste.virtualization.bytevs_1.0.0.373/build/core/hpvs_fs/control.c
+003ea1 ffffffffc0297ea1 3hpvs-3.5.7: hpvs_err: %s: fgvs->virtiofs_control_sb[%px] is not NULL
+003ee8 ffffffffc0297ee8 /data.system.ste.virtualization.bytevs_1.0.0.373/build/core/hpvs_fs/dir.c
+003f39 ffffffffc0297f39 3hpvs-3.5.7: hpvs_err: Unsupported call chain for lookup_path, disable the feature.
+003f91 ffffffffc0297f91 4hpvs-3.5.7: hpvs_warn: %s alloc dentry path failed
+003fc9 ffffffffc0297fc9 4hpvs-3.5.7: hpvs_warn: build lookup path failed, err=%d
+004009 ffffffffc0298009 3hpvs-3.5.7: hpvs_err: %s alloc page failed for getting link
+004049 ffffffffc0298049 3hpvs-3.5.7: hpvs_err: %s alloc forget failed
+004079 ffffffffc0298079 3hpvs-3.5.7: hpvs_err: %s: mode[%x] is not S_IFREG
+0040b1 ffffffffc02980b1 3hpvs-3.5.7: hpvs_err: %s alloc forget for new entry failed
+0040f1 ffffffffc02980f1 3hpvs-3.5.7: hpvs_err: %s alloc forget for lookup name failed
+004131 ffffffffc0298131 4hpvs-3.5.7: hpvs_warn: root generation should be zero
+004171 ffffffffc0298171 3hpvs-3.5.7: hpvs_err: %s fuse iget for lookup failed
+0041a9 ffffffffc02981a9 4hpvs-3.5.7: hpvs_warn: current gids num is %d, but we can only fill %u
+0041f8 ffffffffc02981f8 /data.system.ste.virtualization.bytevs_1.0.0.373/build/core/hpvs_fs/export.c
+004249 ffffffffc0298249 3hpvs-3.5.7: hpvs_err: FUSE_RELEASE sync failed, err=%d
+004289 ffffffffc0298289 3hpvs-3.5.7: hpvs_err: FUSE_RELEASE async failed
+0042c1 ffffffffc02982c1 4hpvs-3.5.7: hpvs_warn: %s can't use MAP_SHARED flags
+0042f8 ffffffffc02982f8 /data.system.ste.virtualization.bytevs_1.0.0.373/build/core/hpvs_fs/file.c
+004349 ffffffffc0298349 3hpvs-3.5.7: hpvs_err: %s fuse io alloc failed
+004381 ffffffffc0298381 3hpvs-3.5.7: hpvs_err: %s no page find in cache pos
+0043b9 ffffffffc02983b9 3hpvs-3.5.7: hpvs_err: %s write io out size: %u, in size: %u
+0043f9 ffffffffc02983f9 3hpvs-3.5.7: hpvs_err: %s alloc fuse file failed for do open
+004439 ffffffffc0298439 4hpvs-3.5.7: hpvs_warn: %s %pD2 flush inode to disk failed: %d
+004481 ffffffffc0298481 4hpvs-3.5.7: hpvs_warn: %s %pD2 file map check error: %d
+0044c1 ffffffffc02984c1 3hpvs-3.5.7: hpvs_err: %s invald fuse file lock type: %u
+004501 ffffffffc0298501 3hpvs-3.5.7: hpvs_err: %s pages alloc failed
+004531 ffffffffc0298531 3hpvs-3.5.7: hpvs_err: %s fault in iov iter failed
+004569 ffffffffc0298569 3hpvs-3.5.7: hpvs_err: %s %pD2 write pages out size: %u, expect count: %zu
+0045b9 ffffffffc02985b9 3hpvs-3.5.7: hpvs_err: %s alloc writepage args failed
+0045f1 ffffffffc02985f1 3hpvs-3.5.7: hpvs_err: %s writepage args alloc failed
+004629 ffffffffc0298629 3hpvs-3.5.7: hpvs_err: %s io alloc failed
+004659 ffffffffc0298659 3hpvs-3.5.7: hpvs_err: %s %pD2 write out size: %u, expect count: %zu
+0046a1 ffffffffc02986a1 3hpvs-3.5.7: hpvs_err: %s alloc io priv failed
+0046d9 ffffffffc02986d9 4hpvs-3.5.7: hpvs_warn: %s %pD2 file write and wait range failed: %d, inode: %lu
+004731 ffffffffc0298731 4hpvs-3.5.7: hpvs_warn: %s %pD2 check and advance wb err: %d
+004771 ffffffffc0298771 3hpvs-3.5.7: hpvs_err: %s alloc page failed
+0047a1 ffffffffc02987a1 4hpvs-3.5.7: hpvs_warn: %s max pages out of range, req pages: %u, max pages: %u
+0047f9 ffffffffc02987f9 3hpvs-3.5.7: hpvs_err: %s alloc page for ap failed
+004831 ffffffffc0298831 3hpvs-3.5.7: hpvs_err: %s fuse send ioctl failed, err: %d
+004871 ffffffffc0298871 3hpvs-3.5.7: hpvs_err: %s no retry flags in restricted
+0048b1 ffffffffc02988b1 3hpvs-3.5.7: hpvs_err: %s iov out of range, in: %u, out: %u
+0048f1 ffffffffc02988f1 3hpvs-3.5.7: hpvs_err: %s in iov verify failed, err: %d
+004931 ffffffffc0298931 3hpvs-3.5.7: hpvs_err: %s out iov verify failed, err: %d
+004971 ffffffffc0298971 3hpvs-3.5.7: hpvs_err: %s transfer size not matched, transfered: %zu, out size: %u
+0049c9 ffffffffc02989c9 3hpvs-3.5.7: hpvs_err: kzalloc fuse metrics args failed
+004a09 ffffffffc0298a09 3hpvs-3.5.7: hpvs_err: fuse send metrics failed, err=%d
+004a49 ffffffffc0298a49 6hpvs-3.5.7: init fuse_backend=%px, fc=%px, backend=%px
+004a89 ffffffffc0298a89 3hpvs-3.5.7: hpvs_err: %s call kmalloc array failed
+004ac1 ffffffffc0298ac1 6hpvs-3.5.7: delete fuse_backend=%px
+004ae9 ffffffffc0298ae9 data.system.ste.virtualization.bytevs_1.0.0.373/build/core/hpvs_fs/fuse_backend.c
+004b41 ffffffffc0298b41 3hpvs-3.5.7: hpvs_err: fb[%px]->sched_name: %s
+004b79 ffffffffc0298b79 3hpvs-3.5.7: hpvs_err: malloc fuse_chan failed
+004bb1 ffffffffc0298bb1 3hpvs-3.5.7: hpvs_err: fuse_init reply error: %d, arg->major: %d
+004bf9 ffffffffc0298bf9 6hpvs-3.5.7: hpfs dev=%u: daemon enable lookup_path, hpfs export is disabled
+004c49 ffffffffc0298c49 3hpvs-3.5.7: hpvs_err: %s fuse dev alloc failed
+004c81 ffffffffc0298c81 3hpvs-3.5.7: hpvs_err: fuse send init failed, err=%d
+004cb9 ffffffffc0298cb9 6hpvs-3.5.7: delete fuse_conn[%px], dev=%u
+004ce8 ffffffffc0298ce8 /data.system.ste.virtualization.bytevs_1.0.0.373/build/core/hpvs_fs/fuse_conn.c
+004d39 ffffffffc0298d39 3hpvs-3.5.7: hpvs_err: alloc fuse_conn failed
+004d69 ffffffffc0298d69 3hpvs-3.5.7: hpvs_err: alloc fuse_req_stats failed
+004da1 ffffffffc0298da1 3hpvs-3.5.7: hpvs_err: alloc read_metrics failed
+004dd9 ffffffffc0298dd9 3hpvs-3.5.7: hpvs_err: alloc write_metrics failed
+004e11 ffffffffc0298e11 3hpvs-3.5.7: hpvs_err: alloc num_waiting failed
+004e49 ffffffffc0298e49 3hpvs-3.5.7: hpvs_err: alloc cache failed
+004e79 ffffffffc0298e79 3hpvs-3.5.7: hpvs_err: new fuse transporter failed
+004eb0 ffffffffc0298eb0 /data.system.ste.virtualization.bytevs_1.0.0.373/build/core/hpvs_fs/inode.c
+004f00 ffffffffc0298f00 /data.system.ste.virtualization.bytevs_1.0.0.373/build/core/hpvs_fs/readdir.c
+004f51 ffffffffc0298f51 4hpvs-3.5.7: hpvs_warn: %s alloc dentry path failed
+004f89 ffffffffc0298f89 4hpvs-3.5.7: hpvs_warn: dentry_path_raw failed, err=%zd
+004fc9 ffffffffc0298fc9 3hpvs-3.5.7: hpvs_err: %s alloc pages failed
+004ff9 ffffffffc0298ff9 3hpvs-3.5.7: hpvs_err: %s call kzalloc failed
+005029 ffffffffc0299029 3hpvs-3.5.7: hpvs_err: %s: dirent is invalid, namelen=%u
+005069 ffffffffc0299069 3hpvs-3.5.7: hpvs_err: %s: dirent name is invalid, name=%.*s
+0050a9 ffffffffc02990a9 3hpvs-3.5.7: hpvs_err: %s d_alloc_parallel %s failed, err=%ld
+0050e9 ffffffffc02990e9 3hpvs-3.5.7: hpvs_err: %s fuse_iget failed, ENOMEM
+005120 ffffffffc0299120 dev=%u, opcode=%u, latency: total=%llu, alloc=%llu, enqueue=%llu, inflight=%llu, endio=%llu
+005180 ffffffffc0299180 fuse conn %u req %llu (opcode %u) has been waiting for %llu seconds.
+0051c8 ffffffffc02991c8 /data.system.ste.virtualization.bytevs_1.0.0.373/build/core/hpvs_fs/request.c
+005219 ffffffffc0299219 3hpvs-3.5.7: hpvs_err: %s alloc fuse_req failed
+005251 ffffffffc0299251 3hpvs-3.5.7: hpvs_err: %s uid/gid is invalid, uid=%d, gid=%d
+005291 ffffffffc0299291 3hpvs-3.5.7: hpvs_err: %s alloc req failed
+0052c1 ffffffffc02992c1 3hpvs-3.5.7: hpvs_err: %s get req failed, err=%ld
+0052f9 ffffffffc02992f9 4hpvs-3.5.7: fuse conn %u req %llu (opcode %s) has been waiting for %llu seconds.
+005351 ffffffffc0299351 4hpvs-3.5.7: fuse conn %u req %llu (opcode %s) recovery after %llu seconds
+0053a1 ffffffffc02993a1 3hpvs-3.5.7: hpvs_err: %s: out_numargs is 0, ret:%zd out_argvar:%u out_numargs:%u
+0053f8 ffffffffc02993f8 /data.system.ste.virtualization.bytevs_1.0.0.373/build/core/hpvs_fs/super.c
+005449 ffffffffc0299449 3hpvs-3.5.7: hpvs_err: %s alloc hpvs_inode failed
+005481 ffffffffc0299481 3hpvs-3.5.7: hpvs_err: %s alloc forget failed
+0054b1 ffffffffc02994b1 3hpvs-3.5.7: hpvs_err: %s hpfs_context is null, fc[%px]
+0054f0 ffffffffc02994f0 hpfs_context not set source and devname
+005521 ffffffffc0299521 4hpvs-3.5.7: hpvs_warn: hpvs: Multiple subtypes specified
+005561 ffffffffc0299561 3hpvs-3.5.7: hpvs_err: %s setup bdi failed, err=%d
+005599 ffffffffc0299599 3hpvs-3.5.7: hpvs_err: %s make root dentry failed, ENOMEM
+0055d9 ffffffffc02995d9 3hpvs-3.5.7: hpvs_err: %s add conn_info in ctlfs failed, err=%d
+005621 ffffffffc0299621 3hpvs-3.5.7: hpvs_err: %s call kstrdup failed
+005651 ffffffffc0299651 3hpvs-3.5.7: hpvs_err: %s call kzalloc failed
+005681 ffffffffc0299681 3hpvs-3.5.7: hpvs_err: %s create icache failed
+0056b9 ffffffffc02996b9 3hpvs-3.5.7: hpvs_err: %s create req_cache failed
+0056f1 ffffffffc02996f1 3hpvs-3.5.7: hpvs_err: %s init req layouts failed, err=%d
+005731 ffffffffc0299731 3hpvs-3.5.7: hpvs_err: %s create /sys/fs/%s failed
+005769 ffffffffc0299769 3hpvs-3.5.7: hpvs_err: %s create /sys/fs/%s/connections failed
+0057b1 ffffffffc02997b1 3hpvs-3.5.7: hpvs_err: %s register ctlfs failed
+0057e9 ffffffffc02997e9 3hpvs-3.5.7: hpvs_err: new hpvs module version: %d, but fc[%px] use fuse_backend structure
+005849 ffffffffc0299849 3hpvs-3.5.7: hpvs_err: fc[%px]'iq priv is null
+005881 ffffffffc0299881 3hpvs-3.5.7: hpvs_err: fc[%px] dev=%u, fuse_backend is null
+0058c1 ffffffffc02998c1 3hpvs-3.5.7: hpvs_err: %s call kmalloc array failed
+0058f9 ffffffffc02998f9 3hpvs-3.5.7: hpvs_err: upgrade from %u to %u failed, err=%d
+005939 ffffffffc0299939 3hpvs-3.5.7: hpvs_err: %s alloc read metrics failed
+005971 ffffffffc0299971 3hpvs-3.5.7: hpvs_err: %s alloc write metrics failed
+0059a9 ffffffffc02999a9 3hpvs-3.5.7: hpvs_err: fc[%px] bg_token[%d] still has pending requests, refuse upgrade from %u to %u
+005a11 ffffffffc0299a11 3hpvs-3.5.7: hpvs_err: %s alloc num_waiting_pcpu failed
+005a51 ffffffffc0299a51 3hpvs-3.5.7: hpvs_err: %s alloc cache failed
+005a81 ffffffffc0299a81 6hpvs-3.5.7: reset untrusted legacy bg_token active %u, max %u, blocked %d
+005ad0 ffffffffc0299ad0 /data.system.ste.virtualization.bytevs_1.0.0.373/build/core/hpvs_fs/upgrade.c
+005b21 ffffffffc0299b21 3hpvs-3.5.7: hpvs_err: register pctlfs failed, ret=%d
+005b59 ffffffffc0299b59 6hpvs-3.5.7: fusedaemon don't support setxattr, dev=%u
+005b99 ffffffffc0299b99 6hpvs-3.5.7: fusedaemon don't support getxattr, dev=%u
+005bd9 ffffffffc0299bd9 6hpvs-3.5.7: fusedaemon don't support listxattr, dev=%u
+005c19 ffffffffc0299c19 6hpvs-3.5.7: fusedaemon don't support removexattr, dev=%u
+005c59 ffffffffc0299c59 4hpvs-3.5.7: hpvs_warn: suspend/resume not yet supported
+005c99 ffffffffc0299c99 6hpvs-3.5.7: virtio_remove fs[%px]
+005cc1 ffffffffc0299cc1 6hpvs-3.5.7: cleanup vqs fs[%px]
+005ce9 ffffffffc0299ce9 3hpvs-3.5.7: hpvs_err: %s readed fstag is null
+005d21 ffffffffc0299d21 3hpvs-3.5.7: hpvs_err: %s call devm_kmalloc failed
+005d59 ffffffffc0299d59 3hpvs-3.5.7: hpvs_err: %s call kzalloc failed
+005d89 ffffffffc0299d89 6hpvs-3.5.7: backend virtiofs device does not support notify vq
+005dd1 ffffffffc0299dd1 3hpvs-3.5.7: hpvs_err: backend virtiofs device set notify buf too small, which is %u, min is %u
+005e39 ffffffffc0299e39 4hpvs-3.5.7: hpvs_warn: request queue number must be a number divisible by nr_cpu_ids[%u], but get %u
+005ea1 ffffffffc0299ea1 3hpvs-3.5.7: hpvs_err: %s kmalloc_array failed
+005ed9 ffffffffc0299ed9 3hpvs-3.5.7: hpvs_err: %s virtio_find_vqs failed, err=%d
+005f19 ffffffffc0299f19 4hpvs-3.5.7: hpvs_warn: hpvs_fs[%s] setup vqs failed ret=%d
+005f59 ffffffffc0299f59 3hpvs-3.5.7: hpvs_err: hpvs_fs[%s] setup notify reqs failed ret=%d
+005fa1 ffffffffc0299fa1 6hpvs-3.5.7: add hpvs_fs fstag: %s
+005fc9 ffffffffc0299fc9 3hpvs-3.5.7: hpvs_err: fstag is exist, %s
+005ffa ffffffffc0299ffa bg_token[%u]: active: %u, pending: %u, blocked: %u, max: %u
+006039 ffffffffc029a039 3hpvs-3.5.7: hpvs_err: fuse channel's backend is invalid, fsvq->type=%u
+006089 ffffffffc029a089 3hpvs-3.5.7: hpvs_err: malloc fuse_backend_mq failed
+0060c1 ffffffffc029a0c1 3hpvs-3.5.7: hpvs_err: malloc fuse_backend_mq->chan_maps failed
+006109 ffffffffc029a109 3hpvs-3.5.7: hpvs_err: malloc fuse_backend_mq->rchan_maps failed
+006151 ffffffffc029a151 3hpvs-3.5.7: hpvs_err: malloc fuse_backend_mq->wchan_maps failed
+006199 ffffffffc029a199 3hpvs-3.5.7: hpvs_err: init fuse_backend_mq->base failed
+0061d9 ffffffffc029a1d9 3hpvs-3.5.7: hpvs_err: malloc cpumask failed
+006209 ffffffffc029a209 4hpvs-3.5.7: hpvs_warn: overlap cpu %d's chan, old[%px], new[%px]
+006251 ffffffffc029a251 6hpvs-3.5.7: mapping cpu[%d] -> chan[%px]
+006281 ffffffffc029a281 3hpvs-3.5.7: hpvs_err: fbm[%px]'s chan_maps is null
+0062b9 ffffffffc029a2b9 3hpvs-3.5.7: hpvs_err: fuse_req type is invalid, type=%u
+0062f8 ffffffffc029a2f8 /data.system.ste.virtualization.bytevs_1.0.0.373/build/core/hpvs_fs/transport/virtio_fs/fuse_backend_mq.c
+006369 ffffffffc029a369 3hpvs-3.5.7: hpvs_err: fuse channel's backend is invalid, fsvq->type=%u
+0063b9 ffffffffc029a3b9 6hpvs-3.5.7: %s attach chan[%px], fsvq->type=%d
+0063f1 ffffffffc029a3f1 3hpvs-3.5.7: hpvs_err: fuse_req type is invalid, type=%u
+006430 ffffffffc029a430 /data.system.ste.virtualization.bytevs_1.0.0.373/build/core/hpvs_fs/transport/virtio_fs/fuse_backend_sq.c
+0064a1 ffffffffc029a4a1 3hpvs-3.5.7: hpvs_err: malloc fuse_backend_sq failed
+0064d9 ffffffffc029a4d9 3hpvs-3.5.7: hpvs_err: init fuse_backend failed
+006511 ffffffffc029a511 3hpvs-3.5.7: hpvs_err: fsvq_enqueue_req() failed %d
+006549 ffffffffc029a549 4hpvs-3.5.7: hpvs_warn: %s enqueue forget failed, err=%d. Dropping it.
+006599 ffffffffc029a599 6hpvs-3.5.7: new fuse_chan failed
+total strings 1005
+--- data len 0x1c000
+002320 ffffffffc0279320 "vduse dev timeout, name:%s", REC->name
+002360 ffffffffc0279360 "vduse msg timeout, name:%s", REC->name
+0023a0 ffffffffc02793a0 "fuse conn %u req %llu (opcode %u) has been waiting for %llu seconds.
+0023e6 ffffffffc02793e6 ", REC->dev, REC->id, REC->opcode, REC->time
+002420 ffffffffc0279420 "dev=%u, opcode=%u, latency: total=%llu, alloc=%llu, enqueue=%llu, inflight=%llu, endio=%llu", REC->dev, REC->opcode, REC->timestamps[__FQ_END] - REC->timestamp
+00b0d8 ffffffffc02820d8 hpvs_030507
+017761 ffffffffc028e761 init_virtio_fs_type
+017775 ffffffffc028e775 init_virtiofs_ctl_fs_type
+01778f ffffffffc028e78f init_virtio_fs_context_ops
+0177aa ffffffffc028e7aa init_virtiofs_ctl_context_ops
+0177c8 ffffffffc028e7c8 init_fuse_super_ops
+0177dc ffffffffc028e7dc init_fuse_super_ops_v2
+0177f3 ffffffffc028e7f3 init_fuse_dir_inode_ops
+01780b ffffffffc028e80b init_fuse_common_inode_ops
+017826 ffffffffc028e826 init_fuse_symlink_inode_ops
+017842 ffffffffc028e842 init_fuse_xattr_handler
+01785a ffffffffc028e85a init_fuse_posix_acl_access_xattr_handler
+017883 ffffffffc028e883 init_fuse_posix_acl_default_xattr_handler
+0178ad ffffffffc028e8ad init_fuse_no_acl_access_xattr_handler
+0178d3 ffffffffc028e8d3 init_fuse_no_acl_default_xattr_handler
+0178fa ffffffffc028e8fa init_fuse_dentry_ops
+01790f ffffffffc028e90f init_fuse_root_dentry_ops
+017929 ffffffffc028e929 init_virtiofs_ctl_waiting_ops
+017947 ffffffffc028e947 init_virtiofs_ctl_abort_ops
+017963 ffffffffc028e963 init_fuse_conn_max_background_ops
+017985 ffffffffc028e985 init_fuse_conn_congestion_threshold_ops
+0179ad ffffffffc028e9ad init_virtiofs_ctl_invalidate_inode_ops
+0179d4 ffffffffc028e9d4 init_virtiofs_ctl_enable_dma_premap_ops
+0179fc ffffffffc028e9fc init_virtiofs_ctl_vsm_version_ops
+017a1e ffffffffc028ea1e init_pfs_ops_flags_fops
+017a36 ffffffffc028ea36 init_virtiofs_ctl_dbg_status_ops
+017a57 ffffffffc028ea57 init_virtiofs_ctl_req_stats_ops
+017a77 ffffffffc028ea77 init_pctlfs_icache_count_fops
+017a95 ffffffffc028ea95 init_pctlfs_icache_scan_fops
+017ab2 ffffffffc028eab2 init_fuse_dir_ops
+017ac4 ffffffffc028eac4 init_fuse_file_ops
+017ad7 ffffffffc028ead7 init_fuse_file_ops_v2
+017aed ffffffffc028eaed init_fuse_symlink_aops
+017b04 ffffffffc028eb04 init_fuse_file_aops
+017b18 ffffffffc028eb18 init_fuse_export_ops
+017b2d ffffffffc028eb2d init_fuse_file_vm_ops
+017b43 ffffffffc028eb43 init_virtio_fs_driver
+017b59 ffffffffc028eb59 init_vduse_fops
+017b69 ffffffffc028eb69 init_vduse_dev_fops
+017b7d ffffffffc028eb7d init_vduse_domain_mmap_ops
+017b98 ffffffffc028eb98 init_vduse_global_iovad_mmap_ops
+017bb9 ffffffffc028ebb9 init_vduse_virtio_cfg_ops
+017bd3 ffffffffc028ebd3 init_vduse_virtio_dma_ops
+017bed ffffffffc028ebed init_vq_sysfs_ops
+017bff ffffffffc028ebff init_vq_attr_type
+017c11 ffffffffc028ec11 init_dev_attr_abort_conn
+017c2a ffffffffc028ec2a init_dev_attr_enable_dead_handler
+017c4c ffffffffc028ec4c init_dev_attr_dead_timeout
+017c67 ffffffffc028ec67 init_vduse_domain_fops
+017c7e ffffffffc028ec7e init_vduse_domain_fops_v2
+017c98 ffffffffc028ec98 init_vduse_global_iovad_fops
+017cb5 ffffffffc028ecb5 __dstruct_cleanup
+017cc7 ffffffffc028ecc7 __dstruct_init
+017cd6 ffffffffc028ecd6 get_vs_metrics
+017ce5 ffffffffc028ece5 pfs_revert_unload
+017cf7 ffffffffc028ecf7 pfs_prepare_unload
+017d0a ffffffffc028ed0a pfs_degrade_module
+017d1d ffffffffc028ed1d pfs_exit_module
+017d2d ffffffffc028ed2d pfs_init_module
+017d3d ffffffffc028ed3d pfs_upgrade_stage
+017d4f ffffffffc028ed4f pfs_upgrade_module
+017d62 ffffffffc028ed62 pfs_module_exit
+017d72 ffffffffc028ed72 __fuse_get_acl.part.0
+017d88 ffffffffc028ed88 hpvs_no_llseek
+017d97 ffffffffc028ed97 virtiofs_ctl_init_fs_context
+017db4 ffffffffc028edb4 fuse_enable_dma_premap_read
+017dd0 ffffffffc028edd0 dbg_status_open
+017de0 ffffffffc028ede0 dbg_status_show
+017df0 ffffffffc028edf0 req_stats_open
+017dff ffffffffc028edff stats_show
+017e0a ffffffffc028ee0a virtiofs_ctl_add_dentry
+017e22 ffffffffc028ee22 ops_flags_ioctl
+017e32 ffffffffc028ee32 virtiofs_ctl_get_tree
+017e48 ffffffffc028ee48 virtiofs_ctl_fill_super
+017e60 ffffffffc028ee60 fuse_vsm_version_read
+017e76 ffffffffc028ee76 virtiofs_ctl_kill_sb
+017e8b ffffffffc028ee8b fuse_conn_abort_write
+017ea1 ffffffffc028eea1 fuse_conn_max_background_read
+017ebf ffffffffc028eebf fuse_conn_congestion_threshold_read
+017ee3 ffffffffc028eee3 icache_count_read
+017ef5 ffffffffc028eef5 icache_scan_write
+017f07 ffffffffc028ef07 fuse_conn_congestion_threshold_write
+017f2c ffffffffc028ef2c latency_exec_queries
+017f41 ffffffffc028ef41 req_stats_write
+017f51 ffffffffc028ef51 fuse_conn_waiting_read
+017f68 ffffffffc028ef68 fuse_conn_invalidate_inode_write
+017f89 ffffffffc028ef89 fuse_conn_max_background_write
+017fa8 ffffffffc028efa8 fuse_dentry_delete
+017fbb ffffffffc028efbb fuse_access
+017fc7 ffffffffc028efc7 fuse_get_access
+017fd7 ffffffffc028efd7 fuse_dir_fsync
+017fe6 ffffffffc028efe6 fuse_dir_release
+017ff7 ffffffffc028eff7 fuse_dir_open
+018005 ffffffffc028f005 fuse_dir_compat_ioctl
+01801b ffffffffc028f01b fuse_dir_ioctl
+01802a ffffffffc028f02a fuse_send_lookup.constprop.0
+018047 ffffffffc028f047 fuse_dentry_settime
+01805b ffffffffc028f05b fuse_rmdir
+018066 ffffffffc028f066 fuse_readlink_page
+018079 ffffffffc028f079 fuse_get_link
+018087 ffffffffc028f087 fuse_symlink_read_folio
+01809f ffffffffc028f09f fuse_unlink
+0180ab ffffffffc028f0ab fuse_rename_common
+0180be ffffffffc028f0be fuse_rename2
+0180cb ffffffffc028f0cb fuse_dentry_revalidate
+0180e2 ffffffffc028f0e2 fuse_do_getattr
+0180f2 ffffffffc028f0f2 fuse_create_open
+018103 ffffffffc028f103 create_new_entry.constprop.0
+018120 ffffffffc028f120 fuse_link
+01812a ffffffffc028f12a fuse_symlink
+018137 ffffffffc028f137 fuse_mkdir
+018142 ffffffffc028f142 fuse_mknod
+01814d ffffffffc028f14d fuse_create
+018159 ffffffffc028f159 fuse_lookup
+018165 ffffffffc028f165 fuse_atomic_open
+018176 ffffffffc028f176 fuse_getattr
+018183 ffffffffc028f183 fuse_permission
+018193 ffffffffc028f193 fuse_setattr
+0181a0 ffffffffc028f1a0 fuse_encode_fh
+0181af ffffffffc028f1af fuse_get_parent
+0181bf ffffffffc028f1bf fuse_get_dentry
+0181cf ffffffffc028f1cf fuse_fh_to_parent
+0181e1 ffffffffc028f1e1 fuse_fh_to_dentry
+0181f3 ffffffffc028f1f3 fuse_metrics_end
+018204 ffffffffc028f204 fuse_send_open
+018213 ffffffffc028f213 fuse_bmap
+01821d ffffffffc028f21d fuse_release_end
+01822e ffffffffc028f22e fuse_vma_close
+01823d ffffffffc028f23d fuse_do_truncate
+01824e ffffffffc028f24e fuse_lseek
+018259 ffffffffc028f259 fuse_file_llseek
+01826a ffffffffc028f26a fuse_writepage_finish
+018280 ffffffffc028f280 fuse_file_put
+01828e ffffffffc028f28e fuse_writepage_args_alloc
+0182a8 ffffffffc028f2a8 fuse_io_alloc
+0182b6 ffffffffc028f2b6 fuse_inode_writeback
+0182cb ffffffffc028f2cb fuse_page_mkwrite
+0182dd ffffffffc028f2dd fuse_link_write_file.isra.0
+0182f9 ffffffffc028f2f9 fuse_file_mmap
+018308 ffffffffc028f308 fuse_write_file_get.isra.0
+018323 ffffffffc028f323 fuse_writepage_end
+018336 ffffffffc028f336 fuse_prepare_release
+01834b ffffffffc028f34b fuse_write_end
+01835a ffffffffc028f35a fuse_short_read
+01836a ffffffffc028f36a fuse_readpages_end
+01837d ffffffffc028f37d fuse_readahead
+01838c ffffffffc028f38c fuse_do_readpage.isra.0
+0183a4 ffffffffc028f3a4 fuse_read_folio
+0183b4 ffffffffc028f3b4 fuse_write_begin
+0183c5 ffffffffc028f3c5 fuse_aio_complete
+0183d7 ffffffffc028f3d7 fuse_aio_complete_req
+0183ed ffffffffc028f3ed fuse_async_req_send
+018401 ffffffffc028f401 fuse_release
+01840e ffffffffc028f40e fuse_flush
+018419 ffffffffc028f419 fuse_setlk
+018424 ffffffffc028f424 fuse_file_flock
+018434 ffffffffc028f434 fuse_getlk
+01843f ffffffffc028f43f fuse_file_lock
+01844e ffffffffc028f44e fuse_perform_write
+018461 ffffffffc028f461 fuse_launder_folio
+018474 ffffffffc028f474 fuse_writepages_send
+018489 ffffffffc028f489 fuse_writepages
+018499 ffffffffc028f499 fuse_writepages_fill
+0184ae ffffffffc028f4ae fuse_direct_IO
+0184bd ffffffffc028f4bd fuse_file_write_iter
+0184d2 ffffffffc028f4d2 fuse_file_read_iter
+0184e6 ffffffffc028f4e6 fuse_fsync
+0184f1 ffffffffc028f4f1 fuse_open
+0184fb ffffffffc028f4fb __fuse_copy_file_range
+018512 ffffffffc028f512 fuse_copy_file_range
+018527 ffffffffc028f527 fuse_file_fallocate
+01853b ffffffffc028f53b fuse_file_ioctl
+01854b ffffffffc028f54b fuse_file_compat_ioctl
+018562 ffffffffc028f562 __fuse_send_req
+018572 ffffffffc028f572 set_global_limit
+018583 ffffffffc028f583 process_init_reply
+018596 ffffffffc028f596 delayed_release
+0185a6 ffffffffc028f5a6 fuse_inode_set
+0185b5 ffffffffc028f5b5 fuse_change_attributes_i
+0185ce ffffffffc028f5ce fuse_emit
+0185d8 ffffffffc028f5d8 fuse_readdir_uncached
+0185ee ffffffffc028f5ee perf_trace_fuse_request_end_030507
+018611 ffffffffc028f611 perf_trace_fuse_request_hang_030507
+018635 ffffffffc028f635 __fuse_req_phase_fallback
+01864f ffffffffc028f64f fuse_req_phase_record
+018665 ffffffffc028f665 trace_event_raw_event_fuse_request_end_030507
+018693 ffffffffc028f693 trace_event_raw_event_fuse_request_hang_030507
+0186c2 ffffffffc028f6c2 trace_raw_output_fuse_request_end_030507
+0186eb ffffffffc028f6eb trace_raw_output_fuse_request_hang_030507
+018715 ffffffffc028f715 trace_raw_output_vduse_msg_timeout_030507
+01873f ffffffffc028f73f trace_raw_output_vduse_dev_timeout_030507
+018769 ffffffffc028f769 perf_trace_vduse_msg_timeout_030507
+01878d ffffffffc028f78d trace_event_raw_event_vduse_msg_timeout_030507
+0187bc ffffffffc028f7bc perf_trace_vduse_dev_timeout_030507
+0187e0 ffffffffc028f7e0 trace_event_raw_event_vduse_dev_timeout_030507
+01880f ffffffffc028f80f __bpf_trace_fuse_request_end_030507
+018833 ffffffffc028f833 __bpf_trace_fuse_request_hang_030507
+018858 ffffffffc028f858 __bpf_trace_vduse_msg_timeout_030507
+01887d ffffffffc028f87d fuse_request_alloc_on_cpu
+018897 ffffffffc028f897 fuse_drop_waiting
+0188a9 ffffffffc028f8a9 __bpf_trace_vduse_dev_timeout_030507
+0188ce ffffffffc028f8ce warn_on_req_hang
+0188df ffffffffc028f8df request_wait_answer
+0188f3 ffffffffc028f8f3 __mem_cgroup_iter.constprop.0
+018911 ffffffffc028f911 __mem_cgroup_iter_break.constprop.0
+018935 ffffffffc028f935 fuse_show_options
+018947 ffffffffc028f947 fuse_umount_begin
+018959 ffffffffc028f959 fuse_statfs
+018965 ffffffffc028f965 fuse_send_destroy
+018977 ffffffffc028f977 fuse_evict_inode
+018988 ffffffffc028f988 fuse_destroy_inode
+01899b ffffffffc028f99b fuse_put_super
+0189aa ffffffffc028f9aa fuse_alloc_inode
+0189bb ffffffffc028f9bb fuse_show_devname
+0189cd ffffffffc028f9cd no_xattr_get
+0189da ffffffffc028f9da no_xattr_set
+0189e7 ffffffffc028f9e7 fuse_xattr_get
+0189f6 ffffffffc028f9f6 fuse_xattr_set
+018a05 ffffffffc028fa05 virtio_fs_restore
+018a17 ffffffffc028fa17 virtio_fs_freeze
+018a28 ffffffffc028fa28 virtio_fs_init_vqs.part.0
+018a42 ffffffffc028fa42 virtio_fs_cleanup_vqs
+018a58 ffffffffc028fa58 virtio_fs_remove
+018a69 ffffffffc028fa69 virtio_fs_read_tag
+018a7c ffffffffc028fa7c virtio_fs_probe
+018a8c ffffffffc028fa8c fbm_set_bg_max
+018a9b ffffffffc028fa9b fbm_detach_chan
+018aab ffffffffc028faab fbm_show_status
+018abb ffffffffc028fabb fbm_release
+018ac7 ffffffffc028fac7 fbm_new
+018acf ffffffffc028facf fbm_attach_chan
+018adf ffffffffc028fadf fbm_get_chan_from_map
+018af5 ffffffffc028faf5 fbm_get_chan
+018b02 ffffffffc028fb02 fbs_set_bg_max
+018b11 ffffffffc028fb11 fbs_detach_chan
+018b21 ffffffffc028fb21 fbs_attach_chan
+018b31 ffffffffc028fb31 fbs_show_status
+018b41 ffffffffc028fb41 fbs_get_chan
+018b4e ffffffffc028fb4e fbs_new
+018b56 ffffffffc028fb56 fcv_send_interrupt
+018b69 ffffffffc028fb69 fcv_get_affinity
+018b7a ffffffffc028fb7a fcv_send_req
+018b87 ffffffffc028fb87 fcv_send_forget
+018b97 ffffffffc028fb97 fsvq_notify_cancel_dispatch
+018bb3 ffffffffc028fbb3 virtio_fs_request_unmap
+018bcb ffffffffc028fbcb virtio_fs_handle_data_sg
+018be4 ffffffffc028fbe4 sg_init_fuse_args.isra.0
+018bfd ffffffffc028fbfd virtio_fs_fiq_release
+018c13 ffffffffc028fc13 virtio_fs_wake_interrupt_and_unlock
+018c37 ffffffffc028fc37 fsvq_kick_freeze_drain
+018c4e ffffffffc028fc4e fsvq_freeze_drain_busy
+018c65 ffffffffc028fc65 virtio_fs_show_status
+018c7b ffffffffc028fc7b virtio_fs_request_complete
+018c96 ffffffffc028fc96 virtio_fs_complete_req_work
+018cb2 ffffffffc028fcb2 virtio_fs_abort
+018cc2 ffffffffc028fcc2 virtio_fs_wake_forget_and_unlock
+018ce3 ffffffffc028fce3 fsvq_done_notify_and_request
+018d00 ffffffffc028fd00 virtio_fs_wake_pending_and_unlock
+018d22 ffffffffc028fd22 virtio_fs_test_super
+018d37 ffffffffc028fd37 virtio_fs_set_super
+018d4b ffffffffc028fd4b virtio_fs_parse_param
+018d61 ffffffffc028fd61 virtio_fs_free_fc
+018d73 ffffffffc028fd73 fsvq_stop_send
+018d82 ffffffffc028fd82 virtio_fs_init_fs_context
+018d9c ffffffffc028fd9c virtio_kill_sb
+018dab ffffffffc028fdab virtio_fs_get_tree
+018dbe ffffffffc028fdbe flush_pgvs_wqs
+018dcd ffffffffc028fdcd pgvs_degrade_to_030128.part.0
+018deb ffffffffc028fdeb do_pfs_stage2.constprop.0
+018e05 ffffffffc028fe05 fsvq_stop_send
+018e14 ffffffffc028fe14 fsvq_cleanup_notify_reqs
+018e2d ffffffffc028fe2d notify_reply_end
+018e3e ffffffffc028fe3e iova_rcache_refresh
+018e52 ffffffffc028fe52 private_free_iova
+018e64 ffffffffc028fe64 free_iova_rcaches
+018e76 ffffffffc028fe76 iova_zone_put.part.0
+018e8b ffffffffc028fe8b iova_magazine_free_pfns.part.0
+018eaa ffffffffc028feaa free_cpu_cached_iovas
+018ec0 ffffffffc028fec0 __vduse_iotlb_add_range
+018ed8 ffffffffc028fed8 vduse_global_iovad_release
+018ef3 ffffffffc028fef3 vduse_global_iovad_mmap
+018f0b ffffffffc028ff0b vduse_iova_domain_create
+018f24 ffffffffc028ff24 vduse_iovaz_alloc_iova
+018f3b ffffffffc028ff3b vduse_iovad_alloc_iova_isolation
+018f5c ffffffffc028ff5c vduse_iovaz_free_iova
+018f72 ffffffffc028ff72 get_node_iovad_from_iova
+018f8b ffffffffc028ff8b vduse_free_iova_bounce
+018fa2 ffffffffc028ffa2 vduse_domain_mmap
+018fb4 ffffffffc028ffb4 vduse_alloc_iova_bounce
+018fcc ffffffffc028ffcc vduse_domain_map_bounce_page
+018fe9 ffffffffc028ffe9 vduse_domain_unmap_bounce_page
+019008 ffffffffc0290008 vduse_domain_bounce
+01901c ffffffffc029001c vduse_global_iovad_clean_node
+01903a ffffffffc029003a vduse_global_iovad_mmap_fault
+019058 ffffffffc0290058 vduse_domain_init_bounce_map.part.0
+01907c ffffffffc029007c vduse_domain_mmap_fault
+019094 ffffffffc0290094 vduse_domain_release
+0190a9 ffffffffc02900a9 vduse_dev_poll
+0190b8 ffffffffc02900b8 vduse_virtio_generation
+0190d0 ffffffffc02900d0 vduse_virtio_bus_name
+0190e6 ffffffffc02900e6 vduse_virtio_unmap_sg
+0190fc ffffffffc02900fc vduse_virtio_unmap_page
+019114 ffffffffc0290114 vduse_virtio_map_sg
+019128 ffffffffc0290128 vduse_virtio_map_page
+01913e ffffffffc029013e vgvs_clean_attr_groups
+019155 ffffffffc0290155 vgvs_clean_vq_attrs
+019169 ffffffffc0290169 perm_to_file_flags
+01917c ffffffffc029017c vduse_dev_dereg_umem
+019191 ffffffffc0290191 vduse_dev_open
+0191a0 ffffffffc02901a0 vduse_dev_mmap
+0191af ffffffffc02901af hpvs_compat_ptr_ioctl
+0191c5 ffffffffc02901c5 irq_inject_store
+0191d6 ffffffffc02901d6 vduse_vq_irq_inject
+0191ea ffffffffc02901ea vduse_vq_irq_inject_work
+019203 ffffffffc0290203 abort_conn_store
+019214 ffffffffc0290214 vduse_default_timeout_handler
+019232 ffffffffc0290232 vduse_fs_timeout_handler
+01924b ffffffffc029024b vduse_blk_timeout_handler
+019265 ffffffffc0290265 enable_dead_handler_show
+01927e ffffffffc029027e dead_timeout_show
+019290 ffffffffc0290290 irq_use_wq_show
+0192a0 ffffffffc02902a0 irq_affinity_show
+0192b2 ffffffffc02902b2 dead_timeout_store
+0192c5 ffffffffc02902c5 vduse_virtio_config_cb
+0192dc ffffffffc02902dc vduse_virtio_virtqueue_cb
+0192f6 ffffffffc02902f6 vduse_print_msg
+019306 ffffffffc0290306 vduse_release
+019314 ffffffffc0290314 irq_use_wq_store
+019325 ffffffffc0290325 vduse_devnode
+019333 ffffffffc0290333 hpvs_iova_domain_stage2
+01934b ffffffffc029034b vq_attr_store
+019359 ffffffffc0290359 vq_attr_show
+019366 ffffffffc0290366 enable_dead_handler_store
+019380 ffffffffc0290380 vq_release
+01938b ffffffffc029038b vduse_release_dev
+01939d ffffffffc029039d irq_affinity_store
+0193b0 ffffffffc02903b0 vduse_open
+0193bb ffffffffc02903bb create_sysfs_attr.constprop.0
+0193d9 ffffffffc02903d9 vduse_virtio_ioctl.constprop.0
+0193f8 ffffffffc02903f8 vduse_virtio_release_dev
+019411 ffffffffc0290411 vduse_ioctl
+01941d ffffffffc029041d vduse_dev_irq_inject
+019432 ffffffffc0290432 vduse_dev_timeout_work
+019449 ffffffffc0290449 vduse_virtio_notify
+01945d ffffffffc029045d kick_store
+019468 ffffffffc0290468 vduse_dev_release
+01947a ffffffffc029047a vduse_dev_write_iter
+01948f ffffffffc029048f vduse_dev_msg_sync
+0194a2 ffffffffc02904a2 vduse_virtio_finalize_features
+0194c1 ffffffffc02904c1 vduse_virtio_get_features
+0194db ffffffffc02904db vduse_virtio_set_vq_ready
+0194f5 ffffffffc02904f5 vduse_virtio_del_vqs
+01950a ffffffffc029050a vduse_virtio_get_vq_ready
+019524 ffffffffc0290524 vduse_virtio_find_vqs
+01953a ffffffffc029053a vduse_virtio_get_status
+019552 ffffffffc0290552 vduse_virtio_set
+019563 ffffffffc0290563 vduse_dev_get_config
+019578 ffffffffc0290578 vduse_virtio_get
+019589 ffffffffc0290589 vduse_dev_update_iotlb.isra.0
+0195a7 ffffffffc02905a7 vduse_virtio_alloc_coherent
+0195c3 ffffffffc02905c3 vduse_virtio_free_coherent
+0195de ffffffffc02905de vduse_virtio_set_status
+0195f6 ffffffffc02905f6 vduse_virtio_reset
+019609 ffffffffc0290609 vduse_dev_read_iter
+01961d ffffffffc029061d vduse_dev_ioctl
+01962d ffffffffc029062d vhost_iotlb_itree_augment_rotate
+01964e ffffffffc029064e vhost_iotlb_itree_remove
+019667 ffffffffc0290667 vringh_bad
+019672 ffffffffc0290672 iotlb_translate
+019682 ffffffffc0290682 copy_to_iotlb
+019690 ffffffffc0290690 putused_iotlb
+01969e ffffffffc029069e copy_from_iotlb
+0196ae ffffffffc02906ae vs_add_gsv
+0196b9 ffffffffc02906b9 fuse_init
+0196c3 ffffffffc02906c3 fuse_allow_current_process
+0196de ffffffffc02906de hpvs_dma_map_sg_attrs
+0196f4 ffffffffc02906f4 fuse_send_metrics
+019706 ffffffffc0290706 fsvq_dispatch_work
+019719 ffffffffc0290719 vs_clean_gv
+019725 ffffffffc0290725 fuse_set_initialized
+01973a ffffffffc029073a virtio_fs_core_freeze
+019750 ffffffffc0290750 vringh_notify_enable_iotlb
+01976b ffffffffc029076b fuse_len_args
+019779 ffffffffc0290779 fuse_lock_owner_id
+01978c ffffffffc029078c hpvs_iova_domain_show
+0197a2 ffffffffc02907a2 fuse_fsync_common
+0197b4 ffffffffc02907b4 vhost_iotlb_reset
+0197c6 ffffffffc02907c6 pfs_degrade
+0197d2 ffffffffc02907d2 fuse_bg_token_init
+0197e5 ffffffffc02907e5 fuse_invalid_attr
+0197f7 ffffffffc02907f7 vduse_giovad_show
+019809 ffffffffc0290809 vduse_global_iovad_translate
+019826 ffffffffc0290826 fuse_change_entry_timeout
+019840 ffffffffc0290840 fuse_send_forget
+019851 ffffffffc0290851 fc_call_release
+total strings 689
+--- ro_ai len 0x1000
+total strings 0
+========== hpvs_proxy
+--- rodata len 0xa000
+000030 ffffffffc022c030 Linux
+000048 ffffffffc022c048 Linux
+000182 ffffffffc022c182 PZcp
+0001e0 ffffffffc022c1e0 freeze
+0001f0 ffffffffc022c1f0 freeze_timeout_s
+000201 ffffffffc022c201 status
+000208 ffffffffc022c208 unload
+000210 ffffffffc022c210 upgrade
+000220 ffffffffc022c220 upgrade_timeout_s
+000b11 ffffffffc022cb11 4hpvs-proxy-3.5.7: module may unloading
+000b41 ffffffffc022cb41 4hpvs-proxy-3.5.7: may one new user is try to get proxy module
+000b89 ffffffffc022cb89 4hpvs-proxy-3.5.7: read module refcnt failed
+000bb9 ffffffffc022cbb9 4hpvs-proxy-3.5.7: module refcount is %d
+000be9 ffffffffc022cbe9 6hpvs-proxy-3.5.7: exit vs module
+000c11 ffffffffc022cc11 3hpvs-proxy-3.5.7: module is not alive
+000c41 ffffffffc022cc41 4hpvs-proxy-3.5.7: there is a new vs module, which version is %u
+000c89 ffffffffc022cc89 6hpvs-proxy-3.5.7: start init first vs module
+000cb9 ffffffffc022ccb9 4hpvs-proxy-3.5.7: init pfs failed, ret: %d
+000ce9 ffffffffc022cce9 6hpvs-proxy-3.5.7: exit module
+000d11 ffffffffc022cd11 6hpvs-proxy-3.5.7: init module
+000d38 ffffffffc022cd38 /data.system.ste.virtualization.bytevs_1.0.0.373/build/proxy/main.c
+000d80 ffffffffc022cd80 stop_send: %d
+000d8e ffffffffc022cd8e stop_recv: %d
+000d9c ffffffffc022cd9c send_count: %d
+000dab ffffffffc022cdab recv_count: %d
+000dba ffffffffc022cdba none_count: %d
+000dc9 ffffffffc022cdc9 fail_count: %d
+000dd8 ffffffffc022cdd8 curr vsm: %s, version: %06u, gv_num: %u
+000e00 ffffffffc022ce00 new vsm: %s, version: %06u, gv_num: %u
+000e27 ffffffffc022ce27 is_upgrading: %d
+000e38 ffffffffc022ce38 upgrade_err: %d
+000e51 ffffffffc022ce51 6hpvs-proxy-3.5.7: upgrade stage[%d] %s ret=%d
+000e88 ffffffffc022ce88 send_count=%d, recv_count=%d, ret=%d
+000efd ffffffffc022cefd 6hpvs-proxy-3.5.7: %s
+000f14 ffffffffc022cf14 4hpvs-proxy-3.5.7: %s
+000f2b ffffffffc022cf2b 3hpvs-proxy-3.5.7: %s
+000f41 ffffffffc022cf41 null
+000f46 ffffffffc022cf46 proxy unfreeze done
+000f5b ffffffffc022cf5b proxy freeze ret=%d
+000f70 ffffffffc022cf70 prepare
+000f78 ffffffffc022cf78 start
+000f7e ffffffffc022cf7e flush send
+000f89 ffffffffc022cf89 send end
+000f92 ffffffffc022cf92 flush recv
+000f9d ffffffffc022cf9d recv end
+000fa6 ffffffffc022cfa6 resume recv
+000fb2 ffffffffc022cfb2 resume send
+000fc2 ffffffffc022cfc2 curr or new vsm is null
+000fdb ffffffffc022cfdb upgrade wait send end ret=%d
+000ff9 ffffffffc022cff9 upgrade wait recv end ret=%d
+001017 ffffffffc022d017 in atomic context
+00102a ffffffffc022d02a kmalloc failed
+00103a ffffffffc022d03a xa store failed, err=%d
+001053 ffffffffc022d053 can not find pid=%d
+001068 ffffffffc022d068 vs_proxy_fs
+009376 ffffffffc0235376 virtio_proxy_module
+00938b ffffffffc023538b upgrade_is_broken
+00939e ffffffffc023539e register_vs_module
+0093b2 ffffffffc02353b2 vs_pfs_driver
+0093c1 ffffffffc02353c1 vs_virtcfg_ops
+0093d1 ffffffffc02353d1 vs_dma_ops
+0093dd ffffffffc02353dd vs_k_type
+0093e8 ffffffffc02353e8 vs_device_attr
+0093f8 ffffffffc02353f8 no_xattr_list
+009407 ffffffffc0235407 fuse_inode_init_once
+00941d ffffffffc023541d vs_fs_type
+009429 ffffffffc0235429 vs_fsc_ops
+009435 ffffffffc0235435 vs_super_ops
+009443 ffffffffc0235443 vs_inode_ops
+009451 ffffffffc0235451 vs_x_handler
+00945f ffffffffc023545f vs_dentry_ops
+00946e ffffffffc023546e vs_file_ops
+00947b ffffffffc023547b vs_nu_file_ops
+00948b ffffffffc023548b vs_aops
+009494 ffffffffc0235494 vs_export_ops
+0094a3 ffffffffc02354a3 vs_vm_ops
+0094ae ffffffffc02354ae vs_sf_ops
+total strings 77
+--- data len 0x5000
+000dd8 ffffffffc0226dd8 hpvs_proxy
+002d39 ffffffffc0228d39 set_upgrade_timeout_s
+002d4f ffffffffc0228d4f set_freeze_timeout_s
+002d64 ffffffffc0228d64 trigger_upgrade
+002d74 ffffffffc0228d74 trigger_unload
+002d83 ffffffffc0228d83 proxy_exit
+002d8e ffffffffc0228d8e get_vsp_status
+002d9d ffffffffc0228d9d trigger_freeze
+002dac ffffffffc0228dac __vsp_wait_end
+002dbb ffffffffc0228dbb vs_virtdrv_restore
+002dce ffffffffc0228dce vs_virtdrv_freeze
+002de0 ffffffffc0228de0 vs_virtdrv_config_changed
+002dfa ffffffffc0228dfa vs_virtdrv_remove
+002e0c ffffffffc0228e0c vs_virtdrv_scan
+002e1c ffffffffc0228e1c vs_virtdrv_probe
+002e2d ffffffffc0228e2d vs_virtdrv_validate
+002e41 ffffffffc0228e41 vs_v_enable_vq_after_reset
+002e5c ffffffffc0228e5c vs_v_disable_vq_and_reset
+002e76 ffffffffc0228e76 vs_v_get_shm_region
+002e8a ffffffffc0228e8a vs_v_get_vq_affinity
+002e9f ffffffffc0228e9f vs_v_set_vq_affinity
+002eb4 ffffffffc0228eb4 vs_v_bus_name
+002ec2 ffffffffc0228ec2 vs_v_finalize_features
+002ed9 ffffffffc0228ed9 vs_v_get_features
+002eeb ffffffffc0228eeb vs_v_synchronize_cbs
+002f00 ffffffffc0228f00 vs_v_del_vqs
+002f0d ffffffffc0228f0d vs_v_find_vqs
+002f1b ffffffffc0228f1b vs_v_reset
+002f26 ffffffffc0228f26 vs_v_set_status
+002f36 ffffffffc0228f36 vs_v_get_status
+002f46 ffffffffc0228f46 vs_v_generation
+002f56 ffffffffc0228f56 vs_v_set
+002f5f ffffffffc0228f5f vs_v_get
+002f68 ffffffffc0228f68 vs_dma_get_merge_boundary
+002f82 ffffffffc0228f82 vs_dma_max_mapping_size
+002f9a ffffffffc0228f9a vs_dma_get_required_mask
+002fb3 ffffffffc0228fb3 vs_dma_dma_supported
+002fc8 ffffffffc0228fc8 vs_dma_cache_sync
+002fda ffffffffc0228fda vs_dma_sync_sg_for_device
+002ff4 ffffffffc0228ff4 vs_dma_sync_sg_for_cpu
+00300b ffffffffc022900b vs_dma_sync_single_for_device
+003029 ffffffffc0229029 vs_dma_sync_single_for_cpu
+003044 ffffffffc0229044 vs_dma_unmap_resource
+00305a ffffffffc022905a vs_dma_map_resource
+00306e ffffffffc022906e vs_dma_unmap_sg
+00307e ffffffffc022907e vs_dma_map_sg
+00308c ffffffffc022908c vs_dma_unmap_page
+00309e ffffffffc022909e vs_dma_map_page
+0030ae ffffffffc02290ae vs_dma_get_sgtable
+0030c1 ffffffffc02290c1 vs_dma_mmap
+0030cd ffffffffc02290cd vs_dma_free_noncontiguous
+0030e7 ffffffffc02290e7 vs_dma_alloc_noncontiguous
+003102 ffffffffc0229102 vs_dma_free_pages
+003114 ffffffffc0229114 vs_dma_alloc_pages
+003127 ffffffffc0229127 vs_dma_free
+003133 ffffffffc0229133 vs_dma_alloc
+003140 ffffffffc0229140 vs_kt_get_ownership
+003154 ffffffffc0229154 vs_kt_namespace
+003164 ffffffffc0229164 vs_kt_child_ns_type
+003178 ffffffffc0229178 vs_kt_release
+003186 ffffffffc0229186 vs_da_store
+003192 ffffffffc0229192 vs_da_show
+00319d ffffffffc022919d vs_fs_type_kill_sb
+0031b0 ffffffffc02291b0 vs_fs_type_mount
+0031c1 ffffffffc02291c1 vs_fs_type_init_fs_context
+0031dc ffffffffc02291dc vs_fsc_reconfigure
+0031ef ffffffffc02291ef vs_fsc_get_tree
+0031ff ffffffffc02291ff vs_fsc_parse_monolithic
+003217 ffffffffc0229217 vs_fsc_parse_param
+00322a ffffffffc022922a vs_fsc_dup
+003235 ffffffffc0229235 vs_fsc_free
+003241 ffffffffc0229241 vs_sb_shutdown
+003250 ffffffffc0229250 vs_sb_free_cached_objects
+00326a ffffffffc022926a vs_sb_nr_cached_objects
+003282 ffffffffc0229282 vs_sb_show_stats
+003293 ffffffffc0229293 vs_sb_show_path
+0032a3 ffffffffc02292a3 vs_sb_show_devname
+0032b6 ffffffffc02292b6 vs_sb_show_options
+0032c9 ffffffffc02292c9 vs_sb_umount_begin
+0032dc ffffffffc02292dc vs_sb_remount_fs
+0032ed ffffffffc02292ed vs_sb_statfs
+0032fa ffffffffc02292fa vs_sb_unfreeze_fs
+00330c ffffffffc022930c vs_sb_thaw_super
+00331d ffffffffc022931d vs_sb_freeze_fs
+00332d ffffffffc022932d vs_sb_freeze_super
+003340 ffffffffc0229340 vs_sb_sync_fs
+00334e ffffffffc022934e vs_sb_put_super
+00335e ffffffffc022935e vs_sb_evict_inode
+003370 ffffffffc0229370 vs_sb_drop_inode
+003381 ffffffffc0229381 vs_sb_write_inode
+003393 ffffffffc0229393 vs_sb_dirty_inode
+0033a5 ffffffffc02293a5 vs_sb_free_inode
+0033b6 ffffffffc02293b6 vs_sb_destroy_inode
+0033ca ffffffffc02293ca vs_sb_alloc_inode
+0033dc ffffffffc02293dc vs_i_get_offset_ctx
+0033f0 ffffffffc02293f0 vs_i_fileattr_get
+003402 ffffffffc0229402 vs_i_fileattr_set
+003414 ffffffffc0229414 vs_i_set_acl
+003421 ffffffffc0229421 vs_i_get_acl
+00342e ffffffffc022942e vs_i_tmpfile
+00343b ffffffffc022943b vs_i_atomic_open
+00344c ffffffffc022944c vs_i_update_time
+00345d ffffffffc022945d vs_i_fiemap
+003469 ffffffffc0229469 vs_i_listxattr
+003478 ffffffffc0229478 vs_i_getattr
+003485 ffffffffc0229485 vs_i_setattr
+003492 ffffffffc0229492 vs_i_rename
+00349e ffffffffc022949e vs_i_mknod
+0034a9 ffffffffc02294a9 vs_i_rmdir
+0034b4 ffffffffc02294b4 vs_i_mkdir
+0034bf ffffffffc02294bf vs_i_symlink
+0034cc ffffffffc02294cc vs_i_unlink
+0034d8 ffffffffc02294d8 vs_i_link
+0034e2 ffffffffc02294e2 vs_i_create
+0034ee ffffffffc02294ee vs_i_readlink
+0034fc ffffffffc02294fc vs_i_get_inode_acl
+00350f ffffffffc022950f vs_i_permission
+00351f ffffffffc022951f vs_i_get_link
+00352d ffffffffc022952d vs_i_lookup
+003539 ffffffffc0229539 vs_x_set
+003542 ffffffffc0229542 vs_x_get
+00354b ffffffffc022954b vs_d_real
+003555 ffffffffc0229555 vs_d_manage
+003561 ffffffffc0229561 vs_d_automount
+003570 ffffffffc0229570 vs_d_dname
+00357b ffffffffc022957b vs_d_iput
+003585 ffffffffc0229585 vs_d_prune
+003590 ffffffffc0229590 vs_d_release
+00359d ffffffffc022959d vs_d_init
+0035a7 ffffffffc02295a7 vs_d_delete
+0035b3 ffffffffc02295b3 vs_d_compare
+0035c0 ffffffffc02295c0 vs_d_hash
+0035ca ffffffffc02295ca vs_d_weak_revalidate
+0035df ffffffffc02295df vs_d_revalidate
+0035ef ffffffffc02295ef vs_f_uring_cmd_iopoll
+003605 ffffffffc0229605 vs_f_uring_cmd
+003614 ffffffffc0229614 vs_f_fadvise
+003621 ffffffffc0229621 vs_f_remap_file_range
+003637 ffffffffc0229637 vs_f_copy_file_range
+00364c ffffffffc022964c vs_f_show_fdinfo
+00365d ffffffffc022965d vs_f_fallocate
+00366c ffffffffc022966c vs_f_setlease
+00367a ffffffffc022967a vs_f_splice_eof
+00368a ffffffffc022968a vs_f_splice_read
+00369b ffffffffc022969b vs_f_splice_write
+0036ad ffffffffc02296ad vs_f_flock
+0036b8 ffffffffc02296b8 vs_f_get_unmapped_area
+0036cf ffffffffc02296cf vs_f_lock
+0036d9 ffffffffc02296d9 vs_f_fasync
+0036e5 ffffffffc02296e5 vs_f_fsync
+0036f0 ffffffffc02296f0 vs_f_release
+0036fd ffffffffc02296fd vs_f_flush
+003708 ffffffffc0229708 vs_f_open
+003712 ffffffffc0229712 vs_f_mmap
+00371c ffffffffc022971c vs_f_compat_ioctl
+00372e ffffffffc022972e vs_f_unlocked_ioctl
+003742 ffffffffc0229742 vs_f_poll
+00374c ffffffffc022974c vs_f_iterate_shared
+003760 ffffffffc0229760 vs_f_iopoll
+00376c ffffffffc022976c vs_f_write_iter
+00377c ffffffffc022977c vs_f_read_iter
+00378b ffffffffc022978b vs_f_write
+003796 ffffffffc0229796 vs_f_read
+0037a0 ffffffffc02297a0 vs_f_llseek
+0037ac ffffffffc02297ac vs_a_swap_rw
+0037b9 ffffffffc02297b9 vs_a_swap_deactivate
+0037ce ffffffffc02297ce vs_a_swap_activate
+0037e1 ffffffffc02297e1 vs_a_error_remove_page
+0037f8 ffffffffc02297f8 vs_a_is_dirty_writeback
+003810 ffffffffc0229810 vs_a_is_partially_uptodate
+00382b ffffffffc022982b vs_a_launder_folio
+00383e ffffffffc022983e vs_a_migrate_folio
+003851 ffffffffc0229851 vs_a_direct_IO
+003860 ffffffffc0229860 vs_a_free_folio
+003870 ffffffffc0229870 vs_a_release_folio
+003883 ffffffffc0229883 vs_a_invalidate_folio
+003899 ffffffffc0229899 vs_a_bmap
+0038a3 ffffffffc02298a3 vs_a_write_end
+0038b2 ffffffffc02298b2 vs_a_write_begin
+0038c3 ffffffffc02298c3 vs_a_readahead
+0038d2 ffffffffc02298d2 vs_a_dirty_folio
+0038e3 ffffffffc02298e3 vs_a_writepages
+0038f3 ffffffffc02298f3 vs_a_read_folio
+003903 ffffffffc0229903 vs_a_writepage
+003912 ffffffffc0229912 vs_e_commit_blocks
+003925 ffffffffc0229925 vs_e_map_blocks
+003935 ffffffffc0229935 vs_e_get_uuid
+003943 ffffffffc0229943 vs_e_commit_metadata
+003958 ffffffffc0229958 vs_e_get_parent
+003968 ffffffffc0229968 vs_e_get_name
+003976 ffffffffc0229976 vs_e_fh_to_parent
+003988 ffffffffc0229988 vs_e_fh_to_dentry
+00399a ffffffffc022999a vs_e_encode_fh
+0039a9 ffffffffc02299a9 vs_vm_find_special_page
+0039c1 ffffffffc02299c1 vs_vm_get_policy
+0039d2 ffffffffc02299d2 vs_vm_set_policy
+0039e3 ffffffffc02299e3 vs_vm_name
+0039ee ffffffffc02299ee vs_vm_access
+0039fb ffffffffc02299fb vs_vm_pfn_mkwrite
+003a0d ffffffffc0229a0d vs_vm_page_mkwrite
+003a20 ffffffffc0229a20 vs_vm_pagesize
+003a2f ffffffffc0229a2f vs_vm_map_pages
+003a3f ffffffffc0229a3f vs_vm_huge_fault
+003a50 ffffffffc0229a50 vs_vm_fault
+003a5c ffffffffc0229a5c vs_vm_mprotect
+003a6b ffffffffc0229a6b vs_vm_mremap
+003a78 ffffffffc0229a78 vs_vm_may_split
+003a88 ffffffffc0229a88 vs_vm_close
+003a94 ffffffffc0229a94 vs_vm_open
+003a9f ffffffffc0229a9f vs_sf_store
+003aab ffffffffc0229aab vs_sf_show
+003ab6 ffffffffc0229ab6 vs_nu_f_open
+003ac3 ffffffffc0229ac3 vsp_fail_end_wq_wait_timeout
+003ae0 ffffffffc0229ae0 hpvs_BUG_ON
+003aec ffffffffc0229aec vsp_new_vsm_get
+003afc ffffffffc0229afc inc_access_count
+003b0d ffffffffc0229b0d hpvs_kzalloc
+003b1a ffffffffc0229b1a vsp_stop_recv_inc
+003b2c ffffffffc0229b2c vsp_fn_count_store
+003b3f ffffffffc0229b3f vsp_none_count_dec_and_test
+003b5b ffffffffc0229b5b hpvs_snprintf
+003b69 ffffffffc0229b69 vsp_is_upgrading_get
+003b7e ffffffffc0229b7e no_xattr_list
+003b8c ffffffffc0229b8c vsp_stop_recv_read
+003b9f ffffffffc0229b9f vsp_send_count_read
+003bb3 ffffffffc0229bb3 vsp_stop_send_read
+003bc6 ffffffffc0229bc6 cleanup_module
+003bd5 ffffffffc0229bd5 vsp_recv_count_dec_and_test
+003bf1 ffffffffc0229bf1 hpvs_kfree
+003bfc ffffffffc0229bfc vsp_none_end_wq_wait
+003c11 ffffffffc0229c11 vsp_is_unloading
+003c22 ffffffffc0229c22 vsp_recv_end_wq_wake_up_all
+003c3e ffffffffc0229c3e upgrade_module
+003c4d ffffffffc0229c4d vsp_none_end_wq_wake_up_all
+003c69 ffffffffc0229c69 vsp_fail_end_wq_wait
+003c7e ffffffffc0229c7e vsp_recv_count_read
+003c92 ffffffffc0229c92 vsp_stop_send_inc
+003ca4 ffffffffc0229ca4 vsp_wait_stop_send
+003cb7 ffffffffc0229cb7 vsp_resume_recv
+003cc7 ffffffffc0229cc7 hpvs_debug_check
+003cd8 ffffffffc0229cd8 vsp_is_upgrading_set
+003ced ffffffffc0229ced vsp_send_end_wq_wait_int_timeout
+003d0e ffffffffc0229d0e vsp_send_count_dec_and_test
+003d2a ffffffffc0229d2a upgrade_is_broken
+003d3c ffffffffc0229d3c vsp_call_upgrade_stage
+003d53 ffffffffc0229d53 dec_access_count
+003d64 ffffffffc0229d64 vsp_resume_send
+003d74 ffffffffc0229d74 hpvs_info
+003d7e ffffffffc0229d7e vsp_call_upgrade_module
+003d96 ffffffffc0229d96 vsp_clean_no_unload
+003daa ffffffffc0229daa vsp_fn_count_load
+003dbc ffffffffc0229dbc dec_fail_count
+003dcb ffffffffc0229dcb vsp_send_end_wq_wake_up_all
+003de7 ffffffffc0229de7 vsp_remain_ktime_get
+003dfc ffffffffc0229dfc vsp_wait_stop_recv
+003e0f ffffffffc0229e0f vsm_end_access
+003e1e ffffffffc0229e1e hpvs_current_pid
+003e2f ffffffffc0229e2f hpvs_WARN
+003e39 ffffffffc0229e39 register_vs_module
+003e4c ffffffffc0229e4c vsp_upgraded_wq_wake_up_all
+003e68 ffffffffc0229e68 vsp_recv_end_wq_wait_int_timeout
+003e89 ffffffffc0229e89 vsp_set_no_unload
+003e9b ffffffffc0229e9b vsp_none_count_read
+003eaf ffffffffc0229eaf vsp_start_time_set
+003ec2 ffffffffc0229ec2 hpvs_warn
+003ecc ffffffffc0229ecc vsp_send_count_inc
+003edf ffffffffc0229edf vsp_fail_count_inc
+003ef2 ffffffffc0229ef2 vsp_recv_count_inc
+003f05 ffffffffc0229f05 vsp_replace_curr_module
+003f1d ffffffffc0229f1d vsp_none_count_inc
+003f30 ffffffffc0229f30 vsm_begin_access
+003f41 ffffffffc0229f41 unlock_vsp
+003f4c ffffffffc0229f4c hpvs_err
+003f55 ffffffffc0229f55 vsp_call_degrade_module
+003f6d ffffffffc0229f6d fuse_inode_init_once
+003f82 ffffffffc0229f82 vsp_none_end_wq_wait_timeout
+003f9f ffffffffc0229f9f vsp_fail_count_dec
+003fb2 ffffffffc0229fb2 hpvs_msecs_to_jiffies
+003fc8 ffffffffc0229fc8 hpvs_in_atomic
+003fd7 ffffffffc0229fd7 vsp_curr_get
+003fe4 ffffffffc0229fe4 hpvs_smp_mb
+003ff0 ffffffffc0229ff0 vsp_upgrade_err_set
+004004 ffffffffc022a004 lock_vsp
+00400d ffffffffc022a00d vsp_upgraded_wq_wait
+004022 ffffffffc022a022 vsp_upgrade_timeout_s_get
+00403c ffffffffc022a03c Uttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt
+total strings 286

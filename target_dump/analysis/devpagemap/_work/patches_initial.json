@@ -1,0 +1,106 @@
+[
+ {
+  "file_offset": 3538240,
+  "va": "0xffff87ff8135fd40",
+  "old": "00",
+  "new": "0f",
+  "reason": "NOP 0x0f 0x1f 0x44 0x00 0x00 首字节被零化",
+  "confidence": "high"
+ },
+ {
+  "file_offset": 3538928,
+  "va": "0xffff87ff8135fff0",
+  "old": "00",
+  "new": "0f",
+  "reason": "NOP 首字节被零化",
+  "confidence": "high"
+ },
+ {
+  "file_offset": 3540485,
+  "va": "0xffff87ff81360605",
+  "old": "00",
+  "new": "90",
+  "reason": "NOP+90 后 prologue 首字节前的 90 被零化 (function 0x360600)",
+  "confidence": "high"
+ },
+ {
+  "file_offset": 3540581,
+  "va": "0xffff87ff81360665",
+  "old": "00",
+  "new": "90",
+  "reason": "NOP+90 (function 0x360660)",
+  "confidence": "high"
+ },
+ {
+  "file_offset": 3541269,
+  "va": "0xffff87ff81360915",
+  "old": "00",
+  "new": "90",
+  "reason": "NOP+90 (function 0x360910)",
+  "confidence": "high"
+ },
+ {
+  "file_offset": 3541301,
+  "va": "0xffff87ff81360935",
+  "old": "00",
+  "new": "90",
+  "reason": "NOP+90 (function 0x360930)",
+  "confidence": "high"
+ },
+ {
+  "file_offset": 3541461,
+  "va": "0xffff87ff813609d5",
+  "old": "00",
+  "new": "90",
+  "reason": "NOP+90 (function 0x3609d0)",
+  "confidence": "high"
+ },
+ {
+  "file_offset": 3541733,
+  "va": "0xffff87ff81360ae5",
+  "old": "00",
+  "new": "90",
+  "reason": "NOP+90 (function 0x360ae0)",
+  "confidence": "high"
+ },
+ {
+  "file_offset": 3541744,
+  "va": "0xffff87ff81360af0",
+  "old": "00",
+  "new": "0f",
+  "reason": "NOP 首字节 (free_zone_device_page)",
+  "confidence": "high"
+ },
+ {
+  "file_offset": 3542053,
+  "va": "0xffff87ff81360c25",
+  "old": "00",
+  "new": "90",
+  "reason": "NOP+90 (dev_pagemap_percpu_release)",
+  "confidence": "high"
+ },
+ {
+  "file_offset": 3542223,
+  "va": "0xffff87ff81360ccf",
+  "old": "00",
+  "new": "48",
+  "reason": "cmp qword [rip+disp],0: 0x48 83 3d ... 被零化为 0x00 83 3d(add 指令)",
+  "confidence": "high"
+ },
+ {
+  "file_offset": 3542237,
+  "va": "0xffff87ff81360cdd",
+  "old": "00",
+  "new": "41",
+  "reason": "push r12: 41 54 被零化为 00 54 (add [rsp+...],dl)",
+  "confidence": "high"
+ },
+ {
+  "file_offset": 3543541,
+  "va": "0xffff87ff813611f5",
+  "old": "00",
+  "new": "90",
+  "reason": "NOP+90 (ensure_lazy)",
+  "confidence": "high"
+ }
+]
