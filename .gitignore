@@ -4,6 +4,3 @@
 __pycache__/
 *.pyc
 
-# 大型 dump / 干净 BTF（保留在工作区，不纳入 git）
-/target_dump/direct.bin
-/target_dump/btf_sysfs.bin
