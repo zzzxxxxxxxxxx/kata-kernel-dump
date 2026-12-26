@@ -96,7 +96,8 @@ compromising the *entire guest*, not just the container.
 ## 6. Residual weaknesses of this chain
 
 * Needs `unshare(CLONE_NEWUSER|CLONE_NEWNET)` (available here) and nf_tables.
-* Heap grooming is deterministic but not bullet-proof: ~1 in 10 runs the spray
-  misses and the process is killed by an oops (retry loop recommended).
+* Heap grooming is deterministic on this build (3/3 runs), but it is still
+  grooming: any udata allocation in between can steal the slot, and a miss ends
+  with the task killed by an oops (`panic_on_oops=0`, so the VM survives).
 * One-way: no cleanup of the freed catchall, so each run leaves a dangling
   element (harmless, but detectable by a checker that walks `catchall_list`).
