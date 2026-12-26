@@ -5,7 +5,7 @@ except Exception:
  np=None
 COMP=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT=os.path.abspath(os.path.join(COMP,'..','..','..'))
-p=os.path.join(ROOT,'target_dump','direct.bin')
+p=os.path.join(ROOT,'target_dump','kimage.full.bin')
 base=0xffffffff81000000
 d=open(p,'rb').read()
 targets={

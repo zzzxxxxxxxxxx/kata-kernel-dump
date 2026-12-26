@@ -2,6 +2,17 @@
 
 分析对象：`6.6.95.bck.4-rc6-amd64`（GCC 12.2.0，ByteDance STE-Kernel）内建/外挂组件。原始 dump 未修改，所有修复产物、符号恢复、合成 ELF 与反编译均在各子目录中。
 
+## 输入数据版本
+
+| 文件 | 大小 | sha256（前 12 位） | 状态 |
+|---|---|---|---|
+| `target_dump/kimage.full.bin` | 38,579,200 B（`0x24CAC00`） | `e26367b3bf3b` | **当前唯一镜像输入**，偏移 0 = `_text`，字节覆盖 98.0%、功能覆盖 100% |
+| `target_dump/direct.bin` | 54,525,952 B（`0x3400000`） | `ae315e91656b` | **已删除**：`.rodata/.data/.bss` 实为未读取的 `0xcc` 填充，仅 `.text` 可用 |
+| 更早的破损副本 | 同上 | `542a2237…`（修复后）、`6cbdf830…`（两次重复 dump，同一样本） | 仅作为历史记录留在各 REPORT 的补丁溯源里 |
+| `target_dump/btf_sysfs.bin` | 5,749,752 B | `72854f4a819e` | 干净 BTF，未变 |
+
+两份镜像的**文件偏移可以直接互换**（偏移 0 都是 `_text`），所以本文档和子报告里按偏移/VA 记录的结论不需要重算；早期报告里引用 `direct.bin` 的 sha256 属于历史输入，产物本身已在 `extracted/`、`artifacts/` 中固定。
+
 ## 组件来源
 
 - **Elkeid**：确认是开源 ByteDance Elkeid（`bytedance/Elkeid` / `pandaychen/elkeid_fork` v1.9.1.9 fork）的定制版，有目标定制点（`trace_instance` 0x90 字节、`'O'` 调试分支、`CAP_SYS_MODULE` + comm 白名单、KMP next 表、版本串字面量 `LKM_VERSION`）。
@@ -16,6 +27,7 @@
 | Elkeid EDR（`elkeid.ko`） | [elkeid/REPORT.md](</home/zzx/projects/kata-kernel-dump/target_dump/analysis/elkeid/REPORT.md>) | `artifacts/elkeid_text_patched.bin`、`artifacts/elkeid_synth_fixed.elf` | `artifacts/patch_list.json` / `artifacts/patch_list.csv`（663 条） | `decompiled/`（32 个函数） |
 | HPVS（`hpvs_030507` + `hpvs_proxy`） | [hpvs/REPORT.md](</home/zzx/projects/kata-kernel-dump/target_dump/analysis/hpvs/REPORT.md>) | `artifacts/hpvs_proxy_fixed2.text.bin`、`artifacts/hpvs_proxy_synth.elf`、`artifacts/hpvs_030507_synth.elf` | `artifacts/hpvs_patches.json`、`artifacts/hpvs_proxy_patches_all.tsv`（proxy 208 条；030507 代码 0 条，符号修复 242 条） | `decompiled/hpvs_proxy_key_functions.c`、`decompiled/hpvs_030507_key_functions.c` |
 | fmmap（`fmmap` + `virtio_fmmap`） | [fmmap/REPORT.md](</home/zzx/projects/kata-kernel-dump/target_dump/analysis/fmmap/REPORT.md>) | `artifacts/fixed/*.bin`、`artifacts/fmmap_fixed_synth.elf`、`artifacts/virtio_fmmap_fixed_synth.elf` | `artifacts/patches.tsv` / `artifacts/patches.json`（18 条） | `decompiled/fmmap_fixed_decomp.c`、`decompiled/virtio_fmmap_fixed_decomp.c`、`decompiled/decomp/` |
+| 模块基址与符号（5 个模块） | [../modules/MODULES.md](</home/zzx/projects/kata-kernel-dump/target_dump/modules/MODULES.md>) | `../modules/module_symbols.map`（1,276 条）、`../modules/module_bases.json` | — | — |
 | 内建 `dev_pagemap_lazy` | [devpagemap/REPORT.md](</home/zzx/projects/kata-kernel-dump/target_dump/analysis/devpagemap/REPORT.md>) | 大型中间产物已清理 | `artifacts/patches.json` / `artifacts/patches.csv`（63 条） | `decompiled/c/`（23 个函数）、`decompiled/curated_lazy.c` |
 
 ### 目录约定
@@ -30,7 +42,7 @@
 ## 统一损坏模型
 
 - 目标 dump 的错误是**固定长度、原位单字节替换**，不存在插入/删除或整体地址平移；绝不能通过删字节/移位修复。
-- 直接对比干净 `/sys/kernel/btf/vmlinux` 与 `target_dump/direct.bin` 的 BTF 切片，差异约 0.495%，常见模式为：读失败写 `0x00`、被两字节前的值复制覆盖（`d[i]=t[i-2]`）、以及少量非零字节被替换。
+- 直接对比干净 `/sys/kernel/btf/vmlinux` 与早期 dump（旧 `direct.bin`，已删除；偏移与 `kimage.full.bin` 相同）的 BTF 切片，差异约 0.495%，常见模式为：读失败写 `0x00`、被两字节前的值复制覆盖（`d[i]=t[i-2]`）、以及少量非零字节被替换。
 - 修复规则：只在同一 VA/文件偏移做单字节替换；用 RIP 相对目标、指令对齐、符号 16B 对齐、调用/跳转闭环、链表自洽、字符串/结构体语义逐处验证。
 - 函数入口常见真实序列为 `0f 1f 44 00 00 90`（5 字节 ftrace NOP + 1 字节 `0x90`）；损坏后变为 `00 1f 44 00 00 00` 或 `0f 1f 44 00 00 00`；修复保持字节位置，分别补回 `0f` / `90`。
 
@@ -78,7 +90,7 @@
 - HPVS：依次运行 `scripts/repair_proxy.py`、`scripts/repair_030507_syms.py`、`scripts/repair_body_auto.py`、`scripts/audit_030507.py`、`scripts/audit2_030507.py`、`scripts/build_elf.py`、`scripts/build_030507_elf.py`、`scripts/generate_final.py`。
 - devpagemap：保留 BTF/引用检索辅助脚本 `scripts/{parse_btf.py,btf_detail.py,find_refs.py,find_rip.c,xrefscan.c}`；大型工作副本与构建脚本已清理。
 
-所有修复均以原始段为输入并校验 old 字节、补丁 diff 与合成 ELF 重建结果；未修改 `target_dump/modules/extracted/` 与 `target_dump/direct.bin` 等输入。
+所有修复均以原始段为输入并校验 old 字节、补丁 diff 与合成 ELF 重建结果；未修改 `target_dump/modules/extracted/`、`target_dump/kimage.full.bin` 等输入。
 
 ## 主线移植
 

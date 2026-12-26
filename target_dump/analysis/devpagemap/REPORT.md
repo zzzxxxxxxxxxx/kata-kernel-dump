@@ -1,7 +1,7 @@
 # dev_pagemap_lazy 行为分析、损坏修复与反编译报告
 
 > 目标：6.6.95.bck.4-rc6-amd64（GCC 12.2.0）内建厂商代码 `dev_pagemap_lazy`（源码路径字符串 `mm/dev_pagemap_lazy.c`），内置于目标内核 vmlinux，不是独立模块。  
-> 分析对象：`target_dump/direct.bin`（54,525,952 = 0x3400000 字节，file offset 0 = 目标 `_text`，运行时基址 `0xffff87ff81000000`，链接基址 `0xffffffff81000000`，KASLR slide = `-0x780000000000`）。  
+> 分析对象：`target_dump/kimage.full.bin`（38,579,200 = 0x24CAC00 字节，file offset 0 = 目标 `_text`；旧 `direct.bin` 已删除，两者偏移同源，运行时基址 `0xffff87ff81000000`，链接基址 `0xffffffff81000000`，KASLR slide = `-0x780000000000`）。  
 > 类型真值：`target_dump/btf_sysfs.bin`（干净内核 BTF，sha256 `72854f4a819efb402b74093078dfeca8bfa2f85d8593541fbcf76db348200158`；127762 类型）。  
 > 约束：未调用任何 `mcp__rea__*`（共享会话会互相覆盖）；未修改原始 dump；所有修复均为**原位单字节替换**，不删字节、不移位。
 
@@ -18,7 +18,7 @@
 ## 1. 证据、地址约定与分析方法
 
 - 地址换算：`runtime VA = 0xffff87ff81000000 + file_offset`；`link VA = runtime VA - 0x780000000000`。dump 中指针已按运行时地址重定位。
-- 输入重复 dump 核对：原始两次 dump 的 sha256 相同（`6cbdf830fccff299bcb1773d9e55c79e353373e905caeabf014f98bdb3f4dedd`），不是新的独立样本；修复后 `target_dump/direct.bin` sha256 为 `542a22375f70b02e7fcb2fad0a5d48e63e86bb45dcdc1120a7fc97727089af14`。
+- 输入重复 dump 核对：原始两次 dump 的 sha256 相同（`6cbdf830fccff299bcb1773d9e55c79e353373e905caeabf014f98bdb3f4dedd`），不是新的独立样本；早期修复副本（旧 `direct.bin`，已删除）sha256 为 `542a22375f70b02e7fcb2fad0a5d48e63e86bb45dcdc1120a7fc97727089af14`；当前镜像输入为 `kimage.full.bin`（sha256 `e26367b3bf3b…`）。
 - 损坏模型（由 lead 与本组核对）：与干净 BTF 比对同一长度文件有 28465 字节差异（约 0.495%），全部为同偏移字节替换而非缺失/插入；典型为 `0x00` 零化、NOP 或 RIP-relative 指令前缀/操作数被零化，以及少数字节等于两字节前的值。因此修复策略为**原位单字节替换**，绝不删除或移动字节。
 - 方法：干净 BTF 解析类型与函数名 → 用已知本地 6.6.95 源码/BTF 结构定位函数与字符串 → 以运行时基址反汇编、引用扫描、`xa`/`dev_pagemap` 结构偏移分析 → 逐处验证字节后修补 `artifacts/patches.json` → 构建工作副本与合成 ELF → `rizin 0.9.1 + rz-ghidra 0.9.0-1.1` 反编译。
 - 反编译用合成 ELF 以运行时基址 `0xffff87ff81000000` 为基址，`.text` `[0,0x1000000)`、`.data` `[0x1000000,0x3400000)`，并注入目标函数/助手函数符号；大型合成 ELF、工作副本与构建脚本已在仓库清理时移除，当前保留 `decompiled/` 反编译输出与 `artifacts/patches.*`。
@@ -501,8 +501,8 @@
 - `decompiled/c/*.c`：23 个关键函数的原始 rz-ghidra 反编译输出。
 - `decompiled/curated_lazy.c`：人工整理的行为级伪代码。
 - `scripts/btf_detail.py`、`scripts/parse_btf.py`：基于 `target_dump/btf_sysfs.bin` 的 BTF 类型/函数查询辅助脚本。
-- `scripts/find_refs.py`、`scripts/find_rip.c`、`scripts/xrefscan.c`：在原始 dump 中检索字符串/指针引用的辅助工具；Python 脚本按 `__file__` 定位输入，C 工具默认从仓库根目录读取 `target_dump/direct.bin`。
-- 输入原始文件未修改：`target_dump/direct.bin`（sha256 `542a22375f70b02e7fcb2fad0a5d48e63e86bb45dcdc1120a7fc97727089af14`）；干净 BTF `target_dump/btf_sysfs.bin`（sha256 `72854f4a819efb402b74093078dfeca8bfa2f85d8593541fbcf76db348200158`）。
+- `scripts/find_refs.py`、`scripts/find_rip.c`、`scripts/xrefscan.c`：在原始 dump 中检索字符串/指针引用的辅助工具；Python 脚本按 `__file__` 定位输入，C 工具默认从仓库根目录读取 `target_dump/kimage.full.bin`。
+- 当前镜像输入未修改：`target_dump/kimage.full.bin`（sha256 `e26367b3bf3bc20ff7ad560537ec03bff2c68fa7bdf0b1badb00664baf54c65c`）；本报告的补丁溯源基于旧 `direct.bin`（sha256 `542a22375f70b02e7fcb2fad0a5d48e63e86bb45dcdc1120a7fc97727089af14`，已删除，偏移同源）；干净 BTF `target_dump/btf_sysfs.bin`（sha256 `72854f4a819efb402b74093078dfeca8bfa2f85d8593541fbcf76db348200158`）。
 - 说明：修复后的工作副本 `direct_lazy_work.bin`（sha256 `47c303021df0725def35cce2d5643bee5a260a4d51fb543d30a2a8d05bcd286a`）、用于反编译的合成 ELF `lazy_synth.elf`（sha256 `9db3e4f35c71ff756d3a6a021fbb6cafc7d82deba6e705ada05d4cc1bcf4e4ca`，9638 符号）以及原 `_work/` 下构建脚本、日志等大型中间产物已清理；需要重建时可依据 `artifacts/patches.json` 与上述输入自行还原。
 
 可复现命令（在工作目录 `/home/zzx/projects/kata-kernel-dump`）：
@@ -512,7 +512,7 @@ cd /home/zzx/projects/kata-kernel-dump
 # 1) 查询 BTF 类型/函数信息（读取 target_dump/btf_sysfs.bin）
 python3 target_dump/analysis/devpagemap/scripts/parse_btf.py
 python3 target_dump/analysis/devpagemap/scripts/btf_detail.py
-# 2) 在原始 dump 中检索字符串/指针引用（读取 target_dump/direct.bin）
+# 2) 在原始 dump 中检索字符串/指针引用（读取 target_dump/kimage.full.bin）
 python3 target_dump/analysis/devpagemap/scripts/find_refs.py
 # 3) C 检索辅助工具需在仓库根目录编译运行
 gcc -O2 -o /tmp/find_rip target_dump/analysis/devpagemap/scripts/find_rip.c && /tmp/find_rip
@@ -520,7 +520,7 @@ gcc -O2 -o /tmp/xrefscan target_dump/analysis/devpagemap/scripts/xrefscan.c && \
   /tmp/xrefscan 0xffff87ff81360d80
 # 4) 在原始 dump 上反汇编示例（raw 文件需指定运行时基址）：
 rizin -q -e scr.color=0 -a x86 -b 64 -m 0xffff87ff81000000 \
-  -c 's 0xffff87ff81360d80; pd 120' target_dump/direct.bin
+  -c 's 0xffff87ff81360d80; pd 120' target_dump/kimage.full.bin
 ```
 
 > 说明：本报告中的 `decompiled/c/*.c` 为 Ghidra 插件原始输出，含少量反编译噪声/边界瑕疵；阅读时优先采用 `decompiled/curated_lazy.c` 与对应地址的反汇编交叉验证。

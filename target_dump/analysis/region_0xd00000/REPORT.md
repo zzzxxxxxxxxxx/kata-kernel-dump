@@ -13,7 +13,7 @@ profile 与上一台完全不同：
 | 项 | 上一台 | 本台 |
 |---|---|---|
 | `CapBnd` | `0xa80c25fb` | `0x1ffffffffff`（含 SYS_ADMIN/SYS_MODULE/SYS_RAWIO/BPF/PERFMON/SYSLOG） |
-| 内核 text 基址 | `0xffffffff81000000`（KASLR 未生效） | 顶层 512 GB 的 `PGD[511]` 全空，text 不在此处 |
+| 内核 text 基址 | `0xffffffff81000000`（链接基址，该机可直接读到） | 顶层 512 GB 的 `PGD[511]` 全空，链接基址不在此处 |
 | `page_offset_base` | `0xffff800000000000` | `0xffff800000000000`（由 oops 寄存器反推，已用 `startup_64` 验签） |
 | `kallsyms` / `/sys/module/*/sections` / `/proc/modules` / `vmallocinfo` | 地址为 0 | 同为 0 或被 `%p` 哈希 |
 | debugfs / tracefs | 缺 CAP_SYS_ADMIN，挂不上 | 有 CAP_SYS_ADMIN 仍 `EACCES`（策略封禁，tmpfs 可挂） |
@@ -65,7 +65,7 @@ int3 填充区恰好是「几 KB 甚至更大范围没有 `0x00`」，正好命�
 走链表遍历，而该 chain 已被摘除出链表（`-ENOENT`）。要读完这段，必须先拿到任意
 **写**原语把 chain 重新挂回链表，或换一个仍留在链表里的可劫持对象。
 
-## 5. 本次对 direct.bin 的修改
+## 5. 早期对 direct.bin 的修改（该文件已删除，字节已并入 kimage.full.bin）
 
 | 区间（镜像偏移） | 处理 | 性质 |
 |---|---|---|

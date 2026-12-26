@@ -1,0 +1,142 @@
+[
+ {
+  "name": "elkeid",
+  "mod": "0xffff87ffc02d5d00",
+  "mem": {
+   "TEXT": [
+    "0xffff87ffc02b1000",
+    131072
+   ],
+   "DATA": [
+    "0xffff87ffc02d2000",
+    32768
+   ],
+   "RO": [
+    "0xffff87ffc02db000",
+    49152
+   ],
+   "RO_AI": [
+    "0xffff87ffc020c000",
+    4096
+   ],
+   "INIT": [
+    "0x0",
+    0
+   ]
+  },
+  "num": 282,
+  "got": 281
+ },
+ {
+  "name": "hpvs_030507",
+  "mod": "0xffff87ffc02820c0",
+  "mem": {
+   "TEXT": [
+    "0xffff87ffc023e000",
+    229376
+   ],
+   "DATA": [
+    "0xffff87ffc0277000",
+    114688
+   ],
+   "RO": [
+    "0xffff87ffc0294000",
+    114688
+   ],
+   "RO_AI": [
+    "0xffff87ffc020a000",
+    4096
+   ],
+   "INIT": [
+    "0x0",
+    0
+   ]
+  },
+  "num": 683,
+  "got": 682
+ },
+ {
+  "name": "hpvs_proxy",
+  "mod": "0xffff87ffc0226dc0",
+  "mem": {
+   "TEXT": [
+    "0xffff87ffc0219000",
+    49152
+   ],
+   "DATA": [
+    "0xffff87ffc0226000",
+    20480
+   ],
+   "RO": [
+    "0xffff87ffc022c000",
+    40960
+   ],
+   "RO_AI": [
+    "0x0",
+    0
+   ],
+   "INIT": [
+    "0x0",
+    0
+   ]
+  },
+  "num": 285,
+  "got": 284
+ },
+ {
+  "name": "virtio_fmmap",
+  "mod": "0xffff87ffc0211140",
+  "mem": {
+   "TEXT": [
+    "0xffff87ffc020f000",
+    4096
+   ],
+   "DATA": [
+    "0xffff87ffc0211000",
+    4096
+   ],
+   "RO": [
+    "0xffff87ffc0213000",
+    4096
+   ],
+   "RO_AI": [
+    "0x0",
+    0
+   ],
+   "INIT": [
+    "0x0",
+    0
+   ]
+  },
+  "num": 9,
+  "got": 8
+ },
+ {
+  "name": "fmmap",
+  "mod": "0xffff87ffc0204300",
+  "mem": {
+   "TEXT": [
+    "0xffff87ffc0201000",
+    8192
+   ],
+   "DATA": [
+    "0xffff87ffc0204000",
+    4096
+   ],
+   "RO": [
+    "0xffff87ffc0206000",
+    4096
+   ],
+   "RO_AI": [
+    "0xffff87ffc0208000",
+    4096
+   ],
+   "INIT": [
+    "0x0",
+    0
+   ]
+  },
+  "num": 23,
+  "got": 22
+ }
+]
