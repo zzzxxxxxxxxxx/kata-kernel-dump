@@ -281,7 +281,7 @@
 ## 7. 反编译质量与仍限制
 
 1. **模块 wrapper/init 未提取**：`hpvs_030507`、`hpvs_proxy` 的 `module->init` 指针指向已释放/复用的 init 段（不在提取的 text 内），无法从这里反编译模块加载/卸载 wrapper；只能分析 `core_kallsyms` 中保留的 init/exit 实现函数。
-2. **数据段可能残留损坏**：`hpvs_030507.data` 报告缺失 2 字节，且 module struct 多个字段（`mem[1].size`、`mem[3]`、部分全局/链表）明显异常；未做猜测性数据修补，结构分析采用清单 VA/尺寸与符号表交叉校正。`hpvs_030507.ro_ai` 内容形态异常，未纳入代码分析。
+2. **数据段可能残留损坏**：早期记录 `hpvs_030507.data` 缺失 2 字节，但现有 extracted 文件长度完整且两处锚点自洽（见下注）；module struct 多个字段（`mem[1].size`、`mem[3]`、部分全局/链表）明显异常；未做猜测性数据修补，结构分析采用清单 VA/尺寸与符号表交叉校正。`hpvs_030507.ro_ai` 内容形态异常，未纳入代码分析。
    - **附注（2026-12-26 核实）**：对现有 `extracted/hpvs_030507.data.bin` 而言"缺失 2 字节"不成立——文件长 114688 = 0x1c000，与该段声明大小逐字节相等；且段内两处深度锚点自洽：`0xb0d8` 处 `name[]` 内联串为 `"hpvs_030507"`、`0xb658` 处 `0x0000009200000092` 与运行态 sysfs `max_user_bgreq=146`/`max_user_congthresh=146` 对上。若确实存在 2 字节缺失，应在**另一份** data dump 上，需注明来源文件以免与其他副本混用。另：跨 boot 的两份副本位移相差 0x2000/0x6000 属正常重定位，判别方法见 `modules/MODULES.md` 第 7 节。
 3. **调用目标命名受限**：目标 kallsyms 导出不完整（如 `kfree`/`register_virtio_driver` 部分缺失），许多 call 目标在反编译中显示为 `func_0xffffffff...` 或日志/地址推断；报告中关键内核函数名仅对精确/语义确认的调用标注，其余保留地址。
 4. **rz-ghidra 函数边界**：分析副本把 `__stack_chk_fail` 调用替换为 `ud2+nop` 后才得到正确的单函数边界；函数体内仍有间接调用/异常路径导致少量 WARNING 或类型恢复不完整（尤其是 `fuse_upgrade`、`vduse_ioctl`、`vduse_dev_ioctl`、`fuse_do_ioctl` 等大函数）。关键逻辑以线性反汇编+手工交叉验证，C 文本供阅读，编译器优化造成的变量复用/结构体字段需结合偏移理解。
@@ -293,10 +293,10 @@
 
 ## 8. 可复现命令
 
-全部在 `/home/zzx/projects/kata-kernel-dump` 下执行（禁止 `mcp__rea__*`、`objdump`；不修改原始 `target_dump/modules/extracted/*.bin`）：
+全部在 `/home/zzx/kata-kernel-dump` 下执行（禁止 `mcp__rea__*`、`objdump`；不修改原始 `target_dump/modules/extracted/*.bin`）：
 
 ```bash
-cd /home/zzx/projects/kata-kernel-dump
+cd /home/zzx/kata-kernel-dump
 # 1. 符号恢复（使用模块自身 core_kallsyms + 16B NOP/对齐/size 约束）
 python3 target_dump/analysis/hpvs/scripts/repair_proxy.py
 python3 target_dump/analysis/hpvs/scripts/repair_030507_syms.py

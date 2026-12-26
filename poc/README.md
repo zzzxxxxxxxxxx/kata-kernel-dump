@@ -8,13 +8,7 @@ nf_tables catchall UAF → LPE sem privilegios. usuario comum vira root na maior
 
 auto-adapta pro kernel alvo — detecta offsets de structs, resolve simbolos, encontra gadgets ROP, determina slab cache, gera exploit sob medida, compila e roda.
 
-## exploit chain overview
-
-![exploit chain](img/exploit_chain.png)
-
-## slab reclaim strategy
-
-![slab reclaim](img/slab_reclaim.png)
+> 注：上游 README 的 `img/` 示意图未随本仓库提供。
 
 ## the vulnerability / a vulnerabilidade
 

@@ -340,7 +340,7 @@ module_exit(kprobes_exit) 逆序调用各 exit（filter → trace → anti_rootk
 - `scripts/decompile_key_funcs.py`：批量调用 rizin + rz-ghidra 生成关键函数 .c；
 - `decompiled/`：32 个关键函数反编译 `.c` 与 `manifest.json`。
 
-### 10.2 复现命令（工作目录 `/home/zzx/projects/kata-kernel-dump`）
+### 10.2 复现命令（工作目录 `/home/zzx/kata-kernel-dump`）
 
 ```bash
 # 1) 重建修复文本、补丁清单、合成 ELF

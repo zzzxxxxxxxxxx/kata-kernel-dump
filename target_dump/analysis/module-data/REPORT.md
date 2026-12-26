@@ -12,7 +12,7 @@
 
 | 路径 | 结果 |
 |---|---|
-| `/proc/kallsyms` | elkeid 281 t + 5 T；hpvs_030507 682 t；hpvs_proxy 280 t + 4 T；fmmap 22 t；virtio_fmmap 8 t。**零个 d/D/b/B/r/R** |
+| `/proc/kallsyms` | elkeid 281 t + 4 T；hpvs_030507 681 t；hpvs_proxy 280 t + 4 T；fmmap 22 t；virtio_fmmap 8 t。**零个 d/D/b/B/r/R** |
 | `awk '$2 ~ /^[dDbBrR]$/' /proc/kallsyms \| grep '\['` | 空 |
 | `target_dump/modules/module_symbols.map` | 1276 行 = 1272 `t` + 4 `T`，无一数据符号 |
 | 模块 BTF | `/sys/kernel/btf/` 只有 `vmlinux`，模块无 BTF |
@@ -85,7 +85,7 @@
 人工修复后与 sysfs 对上。也就是说这份 `hpvs_030507.rodata.bin` 至少存在 1 处
 单字节缺陷，引用时需留意。
 
-关于 `poc/logs/hpvs030507_mod.bin`（21:30，未纳入版本控制，仅本地）：此前"整体作废"
+关于 `poc/logs/hpvs030507_mod.bin`（21:30，已入库，仅前 229376 字节可当 `.text`）：此前"整体作废"
 的判断要收窄。它的前 229376 字节是一份**另一次装载的 `.text` 副本**（指令流与
 `extracted` 同构：54596 条指令、`.byte` 1 条、段内 call 929/929 命中符号起点），与
 `extracted` 的 5604 字节差异全部是重定位位移差（跨内核 Δ=+0x6000、指向 `hpvs_proxy`

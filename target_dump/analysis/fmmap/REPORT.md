@@ -383,7 +383,7 @@ PFN 数组：node+0x88 起每 16 字节一项，取每项前 8 字节（pfn）�
 在仓库根目录执行（依赖 rizin 0.9.1 与 rz-ghidra 0.9.0 插件）：
 
 ```bash
-cd /home/zzx/projects/kata-kernel-dump
+cd /home/zzx/kata-kernel-dump
 # 1) 按 artifacts/patches.tsv 从原始段生成 artifacts/fixed/（脚本校验 old 字节，不修改原始 dump）
 python3 target_dump/analysis/fmmap/scripts/apply_patches.py
 # 2) 用 artifacts/fixed/ 段和模块 core_kallsyms 重建合成 ELF

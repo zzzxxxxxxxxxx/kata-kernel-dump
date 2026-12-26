@@ -1,10 +1,10 @@
 # dev_pagemap_lazy 主线 6.6.95 移植与测试
 
-目标内核（`6.6.95.bck.4-rc6-amd64`）内建了 `dev_pagemap_lazy`：`virtio_pmem` 的 pmem 区域在启动时只建立直接映射和 `dev_pagemap` 骨架，访问到 2 MiB subsection 时才建立对应 vmemmap 与 `ZONE_DEVICE` 页。目录 [target_dump/analysis/devpagemap/REPORT.md](</home/zzx/projects/kata-kernel-dump/target_dump/analysis/devpagemap/REPORT.md>) 记录了目标模块的分析与修复结果；本文件记录在本地主线 6.6.95 上复现该功能的移植与验证。对应的 QEMU 测试脚手架与内核构建目录已移除，以下保留测试过程记录。
+目标内核（`6.6.95.bck.4-rc6-amd64`）内建了 `dev_pagemap_lazy`：`virtio_pmem` 的 pmem 区域在启动时只建立直接映射和 `dev_pagemap` 骨架，访问到 2 MiB subsection 时才建立对应 vmemmap 与 `ZONE_DEVICE` 页。目录 [target_dump/analysis/devpagemap/REPORT.md](</home/zzx/kata-kernel-dump/target_dump/analysis/devpagemap/REPORT.md>) 记录了目标模块的分析与修复结果；本文件记录在本地主线 6.6.95 上复现该功能的移植与验证。对应的 QEMU 测试脚手架与内核构建目录已移除，以下保留测试过程记录。
 
 ## 补丁
 
-- 补丁文件：[dev_pagemap_lazy_6.6.95.patch](</home/zzx/projects/kata-kernel-dump/dev_pagemap_lazy_6.6.95.patch>)，相对 vanilla Linux 6.6.95，共 8 个文件、530 insertions、5 deletions。
+- 补丁文件：[dev_pagemap_lazy_6.6.95.patch](</home/zzx/kata-kernel-dump/dev_pagemap_lazy_6.6.95.patch>)，相对 vanilla Linux 6.6.95，共 8 个文件、530 insertions、5 deletions。
 - 修改文件：
   - `include/linux/memremap.h`
   - `mm/memremap.c`
@@ -30,7 +30,7 @@
     cd build/linux-6.6.95
     make -j36 bzImage
 
-测试环境：QEMU KVM、2 个 vCPU、1 GiB 初始 RAM（`maxmem=16G,slots=8`）、2 GiB `virtio-pmem` 设备、无 journal ext4 文件系统（`dax=always,rw`），文件系统中放置 64 MiB 的 `data.bin`。测试程序为 [qemu/pmem_test.c](</home/zzx/projects/kata-kernel-dump/qemu/pmem_test.c>)。
+测试环境：QEMU KVM、2 个 vCPU、1 GiB 初始 RAM（`maxmem=16G,slots=8`）、2 GiB `virtio-pmem` 设备、无 journal ext4 文件系统（`dax=always,rw`），文件系统中放置 64 MiB 的 `data.bin`。测试程序为 `qemu/pmem_test.c`（QEMU 测试脚手架已移除）。
 
 复现大致命令：
 
@@ -52,7 +52,7 @@
       QEMU_EXTRA="-object memory-backend-file,id=mem1,share=on,mem-path=$PWD/pmem.img,size=2G -device virtio-pmem-pci,memdev=mem1,id=nv1" \
       ./run.sh env_pmem_lazy.txt 60
 
-测试输出保存在 [pmem_test_baseline.txt](</home/zzx/projects/kata-kernel-dump/target_dump/analysis/devpagemap/artifacts/pmem_test_baseline.txt>)、[pmem_test_lazy.txt](</home/zzx/projects/kata-kernel-dump/target_dump/analysis/devpagemap/artifacts/pmem_test_lazy.txt>)、[pmem_test_lazy_unbind.txt](</home/zzx/projects/kata-kernel-dump/target_dump/analysis/devpagemap/artifacts/pmem_test_lazy_unbind.txt>)。
+测试输出保存在 [pmem_test_baseline.txt](</home/zzx/kata-kernel-dump/target_dump/analysis/devpagemap/artifacts/pmem_test_baseline.txt>)、[pmem_test_lazy.txt](</home/zzx/kata-kernel-dump/target_dump/analysis/devpagemap/artifacts/pmem_test_lazy.txt>)、[pmem_test_lazy_unbind.txt](</home/zzx/kata-kernel-dump/target_dump/analysis/devpagemap/artifacts/pmem_test_lazy_unbind.txt>)。
 
 结果摘要：
 

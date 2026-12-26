@@ -24,11 +24,11 @@
 
 | 组件 | 详细报告 | 修复副本 / 合成 ELF | 补丁清单 | 关键反编译 |
 |---|---|---|---|---|
-| Elkeid EDR（`elkeid.ko`） | [elkeid/REPORT.md](</home/zzx/projects/kata-kernel-dump/target_dump/analysis/elkeid/REPORT.md>) | `artifacts/elkeid_text_patched.bin`、`artifacts/elkeid_synth_fixed.elf` | `artifacts/patch_list.json` / `artifacts/patch_list.csv`（663 条） | `decompiled/`（32 个函数） |
-| HPVS（`hpvs_030507` + `hpvs_proxy`） | [hpvs/REPORT.md](</home/zzx/projects/kata-kernel-dump/target_dump/analysis/hpvs/REPORT.md>) | `artifacts/hpvs_proxy_fixed2.text.bin`、`artifacts/hpvs_proxy_synth.elf`、`artifacts/hpvs_030507_synth.elf` | `artifacts/hpvs_patches.json`、`artifacts/hpvs_proxy_patches_all.tsv`（proxy 208 条；030507 代码 0 条，符号修复 242 条） | `decompiled/hpvs_proxy_key_functions.c`、`decompiled/hpvs_030507_key_functions.c` |
-| fmmap（`fmmap` + `virtio_fmmap`） | [fmmap/REPORT.md](</home/zzx/projects/kata-kernel-dump/target_dump/analysis/fmmap/REPORT.md>) | `artifacts/fixed/*.bin`、`artifacts/fmmap_fixed_synth.elf`、`artifacts/virtio_fmmap_fixed_synth.elf` | `artifacts/patches.tsv` / `artifacts/patches.json`（18 条） | `decompiled/fmmap_fixed_decomp.c`、`decompiled/virtio_fmmap_fixed_decomp.c`、`decompiled/decomp/` |
-| 模块基址与符号（5 个模块） | [../modules/MODULES.md](</home/zzx/projects/kata-kernel-dump/target_dump/modules/MODULES.md>) | `../modules/module_symbols.map`（1,276 条）、`../modules/module_bases.json` | — | — |
-| 内建 `dev_pagemap_lazy` | [devpagemap/REPORT.md](</home/zzx/projects/kata-kernel-dump/target_dump/analysis/devpagemap/REPORT.md>) | 大型中间产物已清理 | `artifacts/patches.json` / `artifacts/patches.csv`（63 条） | `decompiled/c/`（23 个函数）、`decompiled/curated_lazy.c` |
+| Elkeid EDR（`elkeid.ko`） | [elkeid/REPORT.md](</home/zzx/kata-kernel-dump/target_dump/analysis/elkeid/REPORT.md>) | `artifacts/elkeid_text_patched.bin`、`artifacts/elkeid_synth_fixed.elf` | `artifacts/patch_list.json` / `artifacts/patch_list.csv`（663 条） | `decompiled/`（32 个函数） |
+| HPVS（`hpvs_030507` + `hpvs_proxy`） | [hpvs/REPORT.md](</home/zzx/kata-kernel-dump/target_dump/analysis/hpvs/REPORT.md>) | `artifacts/hpvs_proxy_fixed2.text.bin`、`artifacts/hpvs_proxy_synth.elf`、`artifacts/hpvs_030507_synth.elf` | `artifacts/hpvs_patches.json`、`artifacts/hpvs_proxy_patches_all.tsv`（proxy 208 条；030507 代码 0 条，符号修复 242 条） | `decompiled/hpvs_proxy_key_functions.c`、`decompiled/hpvs_030507_key_functions.c` |
+| fmmap（`fmmap` + `virtio_fmmap`） | [fmmap/REPORT.md](</home/zzx/kata-kernel-dump/target_dump/analysis/fmmap/REPORT.md>) | `artifacts/fixed/*.bin`、`artifacts/fmmap_fixed_synth.elf`、`artifacts/virtio_fmmap_fixed_synth.elf` | `artifacts/patches.tsv` / `artifacts/patches.json`（18 条） | `decompiled/fmmap_fixed_decomp.c`、`decompiled/virtio_fmmap_fixed_decomp.c`、`decompiled/decomp/` |
+| 模块基址与符号（5 个模块） | [../modules/MODULES.md](</home/zzx/kata-kernel-dump/target_dump/modules/MODULES.md>) | `../modules/module_symbols.map`（1,276 条）、`../modules/module_bases.json` | — | — |
+| 内建 `dev_pagemap_lazy` | [devpagemap/REPORT.md](</home/zzx/kata-kernel-dump/target_dump/analysis/devpagemap/REPORT.md>) | 大型中间产物已清理 | `artifacts/patches.json` / `artifacts/patches.csv`（63 条） | `decompiled/c/`（23 个函数）、`decompiled/curated_lazy.c` |
 
 ### 目录约定
 
@@ -62,7 +62,7 @@
 - `hpvs_proxy` 维护 `curr_vsm`/`new_vsm`，约 280 个 `vs_*` 包装转发 VFS/virtio/DMA 调用；sysfs 暴露 `freeze`、`freeze_timeout_s`、`status`、`unload`、`upgrade`、`upgrade_timeout_s`；升级为 8 阶段状态机。
 - `hpvs_030507` 提供 FUSE 连接/请求/IO、vduse 控制设备与 IOMMU 域、pfs 子系统和多版本 ABI 兼容/降级检查；字符串记录源码路径 `/data.system.ste.virtualization.bytevs_1.0.0.373/build/proxy/main.c`。
 - 修复：`hpvs_proxy.text` 208 处单字节原位修复（65 处入口 + 143 处函数体）；`hpvs_030507.text` 未发现可判定坏点，修复 242 个损坏的符号 `st_value`。
-- 限制：两个模块的 init 段已释放/未提取；`hpvs_030507.data` 缺失 2 字节位置未知；module struct 存在损坏字段；030507 中合法指令级零化无法完全排除。
+- 限制：两个模块的 init 段已释放/未提取；`hpvs_030507.data` 早期记录的“缺失 2 字节”在现有 extracted 上未复现（长度完整、两处锚点自洽，详见 hpvs/REPORT.md §7）；module struct 存在损坏字段；030507 中合法指令级零化无法完全排除。
 
 ### fmmap / virtio_fmmap
 
@@ -94,4 +94,4 @@
 
 ## 主线移植
 
-`dev_pagemap_lazy` 已移植到主线 Linux 6.6.95，移植说明、QEMU 测试与目标收益测算见 [devpagemap/DEVPAGEMAP_LAZY_PORT.md](</home/zzx/projects/kata-kernel-dump/target_dump/analysis/devpagemap/DEVPAGEMAP_LAZY_PORT.md>)，补丁见 [dev_pagemap_lazy_6.6.95.patch](</home/zzx/projects/kata-kernel-dump/dev_pagemap_lazy_6.6.95.patch>)。
+`dev_pagemap_lazy` 已移植到主线 Linux 6.6.95，移植说明、QEMU 测试与目标收益测算见 [devpagemap/DEVPAGEMAP_LAZY_PORT.md](</home/zzx/kata-kernel-dump/target_dump/analysis/devpagemap/DEVPAGEMAP_LAZY_PORT.md>)，补丁见 [dev_pagemap_lazy_6.6.95.patch](</home/zzx/kata-kernel-dump/dev_pagemap_lazy_6.6.95.patch>)。

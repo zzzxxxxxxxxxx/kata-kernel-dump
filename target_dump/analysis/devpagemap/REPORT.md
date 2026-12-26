@@ -505,10 +505,10 @@
 - 当前镜像输入未修改：`target_dump/kimage.full.bin`（sha256 `e26367b3bf3bc20ff7ad560537ec03bff2c68fa7bdf0b1badb00664baf54c65c`）；本报告的补丁溯源基于旧 `direct.bin`（sha256 `542a22375f70b02e7fcb2fad0a5d48e63e86bb45dcdc1120a7fc97727089af14`，已删除，偏移同源）；干净 BTF `target_dump/btf_sysfs.bin`（sha256 `72854f4a819efb402b74093078dfeca8bfa2f85d8593541fbcf76db348200158`）。
 - 说明：修复后的工作副本 `direct_lazy_work.bin`（sha256 `47c303021df0725def35cce2d5643bee5a260a4d51fb543d30a2a8d05bcd286a`）、用于反编译的合成 ELF `lazy_synth.elf`（sha256 `9db3e4f35c71ff756d3a6a021fbb6cafc7d82deba6e705ada05d4cc1bcf4e4ca`，9638 符号）以及原 `_work/` 下构建脚本、日志等大型中间产物已清理；需要重建时可依据 `artifacts/patches.json` 与上述输入自行还原。
 
-可复现命令（在工作目录 `/home/zzx/projects/kata-kernel-dump`）：
+可复现命令（在工作目录 `/home/zzx/kata-kernel-dump`）：
 
 ```bash
-cd /home/zzx/projects/kata-kernel-dump
+cd /home/zzx/kata-kernel-dump
 # 1) 查询 BTF 类型/函数信息（读取 target_dump/btf_sysfs.bin）
 python3 target_dump/analysis/devpagemap/scripts/parse_btf.py
 python3 target_dump/analysis/devpagemap/scripts/btf_detail.py

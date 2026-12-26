@@ -4,11 +4,11 @@
 
 ## 仓库索引
 
-- [poc/kdump.c](</home/zzx/projects/kata-kernel-dump/poc/kdump.c>)：基于 CVE-2026-23111 的快速任意读 dump 工具（内核全段 + 已加载模块）。
-- [target_dump/manifest.txt](</home/zzx/projects/kata-kernel-dump/target_dump/manifest.txt>)：dump 清单——`kimage.full.bin` 的段布局、字节/功能覆盖率、填充区判定与符号表统计。
-- [target_dump/modules/MODULES.md](</home/zzx/projects/kata-kernel-dump/target_dump/modules/MODULES.md>)：5 个已加载模块的 `struct module` 地址、5 类段 base/size 与 1,276 条符号的绝对地址。
-- [target_dump/analysis/README.md](</home/zzx/projects/kata-kernel-dump/target_dump/analysis/README.md>)：目标内核四个厂商组件（Elkeid、HPVS、fmmap、dev_pagemap_lazy）的分析索引。
-- [target_dump/analysis/devpagemap/DEVPAGEMAP_LAZY_PORT.md](</home/zzx/projects/kata-kernel-dump/target_dump/analysis/devpagemap/DEVPAGEMAP_LAZY_PORT.md>)：`dev_pagemap_lazy` 主线移植、QEMU 测试结果与目标收益测算；补丁：[dev_pagemap_lazy_6.6.95.patch](</home/zzx/projects/kata-kernel-dump/dev_pagemap_lazy_6.6.95.patch>)。
+- [poc/kdump.c](</home/zzx/kata-kernel-dump/poc/kdump.c>)：基于 CVE-2026-23111 的快速任意读 dump 工具（内核全段 + 已加载模块）。
+- [target_dump/manifest.txt](</home/zzx/kata-kernel-dump/target_dump/manifest.txt>)：dump 清单——`kimage.full.bin` 的段布局、字节/功能覆盖率、填充区判定与符号表统计。
+- [target_dump/modules/MODULES.md](</home/zzx/kata-kernel-dump/target_dump/modules/MODULES.md>)：5 个已加载模块的 `struct module` 地址、5 类段 base/size 与 1,276 条符号的绝对地址。
+- [target_dump/analysis/README.md](</home/zzx/kata-kernel-dump/target_dump/analysis/README.md>)：目标内核四个厂商组件（Elkeid、HPVS、fmmap、dev_pagemap_lazy）的分析索引。
+- [target_dump/analysis/devpagemap/DEVPAGEMAP_LAZY_PORT.md](</home/zzx/kata-kernel-dump/target_dump/analysis/devpagemap/DEVPAGEMAP_LAZY_PORT.md>)：`dev_pagemap_lazy` 主线移植、QEMU 测试结果与目标收益测算；补丁：[dev_pagemap_lazy_6.6.95.patch](</home/zzx/kata-kernel-dump/dev_pagemap_lazy_6.6.95.patch>)。
 
 > 仓库里的原始数据只有四类：`target_dump/kimage.full.bin`（镜像本体 37.6 MB）、`target_dump/btf_sysfs.bin`（干净 BTF 5.7 MB）、`target_dump/symbols/*.map`、`target_dump/modules/extracted/*`。
 > 早期 52 MB 的 `target_dump/direct.bin` 已删除——它的 `.rodata/.data/.bss` 实质是**未读取的 `0xcc` 填充**（与现镜像差异 99.9%），只有 `.text` 可用。
@@ -73,7 +73,7 @@ make dump BASE=0xffffffff81000000 N=4      # 自定义地址与长度
 
 相关文件：
 
-- [poc/EXPLOITATION.md](</home/zzx/projects/kata-kernel-dump/poc/EXPLOITATION.md>)：利用链与 kernel walk/ROP 说明
+- [poc/EXPLOITATION.md](</home/zzx/kata-kernel-dump/poc/EXPLOITATION.md>)：利用链与 kernel walk/ROP 说明
 
 原始实现每 8 字节读取需要删 250 + 建 250 条 netlink 消息，约 100 ms/8B；4 KiB 约 50 秒，全量 18 MiB 推算约 60 小时。
 
@@ -85,7 +85,7 @@ make dump BASE=0xffffffff81000000 N=4      # 自定义地址与长度
 
 本地 QEMU KVM 主线 6.6.95 验证：内核全段 + `testmod.ko` 共约 40 MiB，约 37.5 秒，`manifest.txt` 记录每个段的地址、长度、缺失字节数。
 
-在目标机（`dmesg` 可读、`/proc/kallsyms` 地址被清零）上跑通时另有两个补丁，见 [poc/kdump-flex.patch](</home/zzx/projects/kata-kernel-dump/poc/kdump-flex.patch>)：
+在目标机（`dmesg` 可读、`/proc/kallsyms` 地址被清零）上跑通时另有两个补丁，见 [poc/kdump-flex.patch](</home/zzx/kata-kernel-dump/poc/kdump-flex.patch>)：
 
 - `LAX=1`：允许对未校验区间继续读；代价是**读未映射页会触发 oops 并 SIGKILL 当前进程**（每次 +2 条 oops），所以不能用来盲扫 vmalloc。
 - `GAP_SKIP` / `GAP_FILL`：遇到无映射空洞时跳过而非中断，填充字节可选（默认 `0xcc`）。
@@ -132,7 +132,7 @@ make dump BASE=0xffffffff81000000 N=4      # 自定义地址与长度
 | virtio_fmmap | `0xffff87ffc0211140` | `…c020f000`+4K | `…c0211000`+4K | `…c0213000`+4K | — | 8 / 8 |
 | fmmap | `0xffff87ffc0204300` | `…c0201000`+8K | `…c0204000`+4K | `…c0206000`+4K | `…c0208000`+4K | 22 / 22 |
 
-要点（细节见 [MODULES.md](</home/zzx/projects/kata-kernel-dump/target_dump/modules/MODULES.md>)）：
+要点（细节见 [MODULES.md](</home/zzx/kata-kernel-dump/target_dump/modules/MODULES.md>)）：
 
 - 模块自带 `mod_kallsyms`（`mod+0x390`），其中 `Elf64_Sym.st_value` 已是**绝对运行时地址**，不用再做 slide 换算；而同一台机器上 `/proc/kallsyms` 在 `kptr_restrict=0` 下仍是全 0。
 - 定位入口是镜像 `.data` 里 24 个"被减过 slide"的模块指针（`0xffffffffc0…`），加回 `0x7800_0000_0000` 即还原；早前"模块区在 `0xffff87ffc0000000`"的结论已推翻（那里只有 56KB 独立 execmem，装不下 823,296 B 的 5 个模块）。
@@ -148,13 +148,13 @@ gcc -O2 -static -w -o poc/kdump poc/kdump.c
 NSTREAM=1 SECTIONS=all OUTDIR=/tmp/kdout ./kdump
 ```
 
-Marker 自动选择：`/proc/version` 含 `bck.4` / `-amd64` / `Debian` 时使用 [poc/markers_target.h](</home/zzx/projects/kata-kernel-dump/poc/markers_target.h>)（从本仓库目标 `.text` 前 4 KiB dump 生成），否则使用本地 mainline 的 [poc/markers.h](</home/zzx/projects/kata-kernel-dump/poc/markers.h>)；可用 `MARKERS=target|local` 强制指定。未指定 `KBASE` 时自动取 kallsyms 中的 `_text`。
+Marker 自动选择：`/proc/version` 含 `bck.4` / `-amd64` / `Debian` 时使用 [poc/markers_target.h](</home/zzx/kata-kernel-dump/poc/markers_target.h>)（从本仓库目标 `.text` 前 4 KiB dump 生成），否则使用本地 mainline 的 [poc/markers.h](</home/zzx/kata-kernel-dump/poc/markers.h>)；可用 `MARKERS=target|local` 强制指定。未指定 `KBASE` 时自动取 kallsyms 中的 `_text`。
 
 输出目录包含每个段的 `.bin` 以及 `manifest.txt`（格式：`name addr len missing=N file=name.bin`）。
 
 ## 5. 目标内核厂商组件分析
 
-详细报告与修复产物见 [target_dump/analysis/README.md](</home/zzx/projects/kata-kernel-dump/target_dump/analysis/README.md>)：
+详细报告与修复产物见 [target_dump/analysis/README.md](</home/zzx/kata-kernel-dump/target_dump/analysis/README.md>)：
 
 - **Elkeid**：开源 ByteDance Elkeid 的定制版本（EDR/HIDS，663 条字节修复）。
 - **HPVS**：内部 FUSE/virtiofs/vduse/PFS 存储虚拟化 + 热升级框架（未发现公开来源）。
@@ -163,7 +163,7 @@ Marker 自动选择：`/proc/version` 含 `bck.4` / `-amd64` / `Debian` 时使�
 
 ## 6. `dev_pagemap_lazy` 主线移植
 
-已把目标内建的 `dev_pagemap_lazy` 移植到主线 Linux 6.6.95，补丁为 [dev_pagemap_lazy_6.6.95.patch](</home/zzx/projects/kata-kernel-dump/dev_pagemap_lazy_6.6.95.patch>)。测试方法、结果与收益计算详见 [DEVPAGEMAP_LAZY_PORT.md](</home/zzx/projects/kata-kernel-dump/target_dump/analysis/devpagemap/DEVPAGEMAP_LAZY_PORT.md>)。
+已把目标内建的 `dev_pagemap_lazy` 移植到主线 Linux 6.6.95，补丁为 [dev_pagemap_lazy_6.6.95.patch](</home/zzx/kata-kernel-dump/dev_pagemap_lazy_6.6.95.patch>)。测试方法、结果与收益计算详见 [DEVPAGEMAP_LAZY_PORT.md](</home/zzx/kata-kernel-dump/target_dump/analysis/devpagemap/DEVPAGEMAP_LAZY_PORT.md>)。
 
 核心结果：2 GiB virtio-pmem 上，`virtio_pmem.lazy_pagemap=1` 启动后 MemFree 相对 baseline 增加约 31.9 MiB；读取 64 MiB 文件后仅激活 33/1024 个 subsection，`active_subsections=33`、`active_bytes=69206016`、`failures=0`；卸载与 sysfs unbind 正常。
 
@@ -174,6 +174,6 @@ Marker 自动选择：`/proc/version` 含 `bck.4` / `-amd64` / `Debian` 时使�
 
 ## 许可
 
-- 根目录 [LICENSE](</home/zzx/projects/kata-kernel-dump/LICENSE>)（MIT）：本仓库自有的分析报告、文档与脚本。
-- [poc/LICENSE](</home/zzx/projects/kata-kernel-dump/poc/LICENSE>)（BSD-3-Clause）：`poc/` 下的原始 PoC 代码，版权归原作者 Lucca Magalhães。
-- [dev_pagemap_lazy_6.6.95.patch](</home/zzx/projects/kata-kernel-dump/dev_pagemap_lazy_6.6.95.patch>)：针对 Linux 内核的补丁，按 GPL-2.0-only 提供，许可证全文见 [LICENSES/GPL-2.0-only.txt](</home/zzx/projects/kata-kernel-dump/LICENSES/GPL-2.0-only.txt>)。
+- 根目录 [LICENSE](</home/zzx/kata-kernel-dump/LICENSE>)（MIT）：本仓库自有的分析报告、文档与脚本。
+- [poc/LICENSE](</home/zzx/kata-kernel-dump/poc/LICENSE>)（BSD-3-Clause）：`poc/` 下的原始 PoC 代码，版权归原作者 Lucca Magalhães。
+- [dev_pagemap_lazy_6.6.95.patch](</home/zzx/kata-kernel-dump/dev_pagemap_lazy_6.6.95.patch>)：针对 Linux 内核的补丁，按 GPL-2.0-only 提供，许可证全文见 [LICENSES/GPL-2.0-only.txt](</home/zzx/kata-kernel-dump/LICENSES/GPL-2.0-only.txt>)。
