@@ -112,3 +112,47 @@ from 传 1（ITER_DEST）、to 传 0（ITER_SOURCE），与实际数据流相反
 
 `fsvq_enqueue_req`（4563B）内的 `sg_init_fuse_args.isra.0` / `virtio_fs_handle_data_sg`
 是载荷真正入队的地方，sg 表长度与 `fuse_len_args` 结果、`MAX_SG`/`out_sgs` 上限的关系尚未核对。
+
+## 6. sg 载荷路径审计（fsvq_enqueue_req 的 sg 分配与填充）
+
+### 计数与分配（off +0x100 ~ +0x15x）
+
+```
+; 计数：对每个 page 参数按 descs[i].length 与剩余长度取 min 累加
+25fe42: edx = args[last].size              ; 待覆盖字节数
+25fe51: eax = descs[i].length; min(edx,eax); edx -= ……直到 edx==0 或 i==num_pages
+25fe69: ebp += 已用页数
+25fe6b: r13d = ebp + 1
+25fe6f: cmp $0x6,%r13d ; jbe 栈上 6 项路径
+25fe7b: kmalloc(ebp * 8)     → sgs 指针数组   ← 注意是 ebp，不是 ebp+1
+25fe8c: kmalloc(r13d * 0x20) → sg 数组 = (ebp+1)*32
+```
+
+### 填充与一致性校验（off +0x146）
+
+```
+260146: rsi = sg 数组;  rdx = sgs 数组;  rcx = count*32
+26015c: *rdx = rax (sgs[i] = &sg[i]); rax += 0x20; rdx += 8 ……循环 count 次
+260138: cmp %ebp,%r8d ; jne 0x260ab1        ; count（out+in 实际填充数）必须等于 ebp
+260ab1: ___ratelimit → ud2 → -EINVAL         ; 不一致直接失败
+```
+
+结论：`sgs` 按 `ebp` 项分配、填充也是 `ebp` 项，`sg` 多给 1 项作哨兵，
+并有**硬性**一致性校验（主线这里是 `WARN_ON` 只警告）。分配长度两者不对称但没有越界窗口。
+
+### `virtio_fs_handle_data_sg`（553B，厂商新增）
+
+对一段 page-sg 做 `hpvs_dma_map_sg_attrs` 映射：
+- 映射前把区间末端 sg 项（`sg + (start+num)*32`）保存到栈并清零（哨兵）
+- 映射后恢复；`eax > 1`（映射返回多段）时用 `*count_ptr += mapped` 修正总计数
+- `*count_ptr < start` 时走单独的重排路径（0x25dc75）
+- 返回负数（映射失败）走错误路径，不改计数
+
+未见长度/索引越界；映射结果与 sg 表索引通过 `count_ptr` 单一来源维护。
+
+### 本阶段结论
+
+sg 载荷路径**未发现内存破坏类缺陷**。整个 hpvs 审计四个方向（ioctl 入口、长度算术、
+IOTLB 数据面、sg 入队）全部是负结果，仅有两处非安全瑕疵：
+1. `iov_iter_bvec` 方向参数写反（§5）
+2. `sgs`/`sg` 分配长度不对称（(n)/(n+1)），靠一致性校验兜底
