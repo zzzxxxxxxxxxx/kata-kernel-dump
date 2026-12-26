@@ -38,3 +38,44 @@
 - 184 个"仅主线有"里含大量 `fuse_ctl_*`、`fuse_dev_do_read/write`、`fuse_copy_*`，
   说明厂商分支**删掉了控制面（/dev/fuse control）与旧拷贝路径**，攻击面反而变窄，但替换路径未经主线审计。
 - `fuse_do_ioctl` 在模块内 3333 字节，与主线同构；ioctl 侧未见长度类缺陷（见 `IOCTL_AUDIT.md`）。
+
+## 4. send_req 替换路径的下钻结论（2026-12-26）
+
+`fuse_send_req`（13B）与 `fuse_send_req_with_token`（16B）都只是 thunk：
+`xor/mov %edx,0|1` → `jmp __fuse_send_req`。真实实现是 `__fuse_send_req`（322B，offset +0x11580）。
+
+`__fuse_send_req` 的行为：
+
+```
+edi = *(u16*)(req->args + 0xc)          ; nargs（u16）
+eax = fuse_len_args(args + 0x18, nargs) ; 32 位累加，16 字节步长
+eax += 0x28 + (u8)req->0x5f             ; 头部 + 标志位
+req->0x38 = eax                          ; 存入长度字段
+... 遍历 fc->ops（fc+0x18）：
+    *(+0x50)  ← send            (2 参数)
+    *(+0x38)  ← alloc           (2 参数)
+    *(+0x40)  ← 另一路 send     (3 参数，结果存 req+0xd0)
+    *(+0x30)  ← flush/interrupt (3 参数)
+```
+
+**重要更正**：`fuse_len_args`（+0x17e50）与主线 `fs/fuse/dev.c:183` 的 `fuse_len_args`
+逐字节同构（16 字节步长 + 32 位累加），**不是厂商改动**；主线同样不做溢出检查，
+安全性依赖 `nargs` 为 u16 且总长在传输层被实际 iov 长度约束。所以这条路径不是差异点。
+
+真正的替换发生在**传输层 ops 表**（`fc+0x18`），厂商用自有实现填了 alloc/send 槽位。
+对应实现落在下列私有符号族（按大小排序，即攻击面排序）：
+
+| 符号 | 大小 | 作用推断 |
+|---|---|---|
+| `fsvq_enqueue_req` | 4563 | 请求入队（描述符构造 / 提交给后端），最大单体 |
+| `vringh_getdesc_iotlb` | 1517 | 取描述符链（带厂商 IOTLB 变体） |
+| `fsvq_dispatch_work` | 1337 | 工作队列分发 |
+| `fsvq_done_notify_and_request` | 909 | 完成通知 |
+| `fsvq_abort` | 890 | 中止路径 |
+| `vringh_iov_push_iotlb` | 251 | 把数据推进 iov（数据面搬移点） |
+
+`vringh_*_iotlb` 这 13 个符号是主线 `drivers/vhost/vringh.c` 的厂商副本（带 IOTLB 翻译），
+主线那份是 guest→host 数据面历史漏洞高发区，副本未经主线后续修复 → 是下一个该审的目标。
+
+注：`.data/.rodata` 的指针表扫描未命中（两个 dump 都是 114688 字节，疑为同一段/质量不足），
+故 ops 表内容改用符号族反推，未逐个槽位核对。
