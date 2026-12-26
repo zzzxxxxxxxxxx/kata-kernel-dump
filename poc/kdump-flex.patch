@@ -1,0 +1,64 @@
+--- kdump.c	2026-12-26 16:19:58.662874964 +0800
++++ kdump_lax.c	2026-12-26 16:24:21.032924534 +0800
+@@ -272,10 +272,12 @@
+ }
+ 
+ struct map_ctx { int *smid; int sprayed; };
++static int g_lax;
+ static void map_cb(uint64_t handle, const uint8_t *name, int nlen, void *arg) {
+     struct map_ctx *c = arg;
+     int s = stream_of_handle(handle);
+     if (s < 0 || c->smid[s]) return;
++    if (g_lax) { if (nlen > 0) c->smid[s] = 1; return; }
+     for (int j = 0; j < c->sprayed; j++) {
+         int l = strlen(g_markers[j].s) + 1;
+         if (nlen == l && memcmp(name, g_markers[j].s, l) == 0) {
+@@ -288,7 +290,8 @@
+ struct verify_ctx { uint64_t handle; const char *s; int l; int ok; };
+ static void verify_cb(uint64_t handle, const uint8_t *name, int nlen, void *arg) {
+     struct verify_ctx *c = arg;
+-    if (handle == c->handle && nlen == c->l && memcmp(name, c->s, c->l) == 0)
++    if (handle != c->handle) return;
++    if (g_lax ? (nlen > 0) : (nlen == c->l && memcmp(name, c->s, c->l) == 0))
+         c->ok = 1;
+ }
+ 
+@@ -1557,9 +1560,11 @@
+ int main(void) {
+     setbuf(stdout, NULL); setbuf(stderr, NULL);
+     select_markers();
++    g_lax = getenv("LAX") ? atoi(getenv("LAX")) : 0;
+     int K = getenv("NSTREAM") ? atoi(getenv("NSTREAM")) : 1;
+     if (K < 1 || K > 64) errx(1, "bad NSTREAM");
+     uint64_t kbase = getenv("KBASE") ? strtoull(getenv("KBASE"), NULL, 0) : 0xffffffff81000000ULL;
++    uint64_t sbase = getenv("SPRAY_BASE") ? strtoull(getenv("SPRAY_BASE"), NULL, 0) : kbase;
+     const char *ksyms_file = getenv("KALLSYMS_FILE");
+     const char *ranges = getenv("RANGES");
+     const char *sections = getenv("SECTIONS");
+@@ -1771,7 +1776,7 @@
+     int last_mapped = 0;
+     while (sprayed < MAX_SPRAY && mapped < K) {
+         int id = sprayed;
+-        uint64_t mptr = kbase + g_markers[id].off;
++        uint64_t mptr = sbase + g_markers[id].off;
+         msg_make_ptr(&m, id + 1, mptr);
+         if (msgsnd(qid, &m, MSG_TEXT_SZ, 0) < 0) err(1, "msgsnd spray %d", id);
+         sprayed++;
+@@ -1794,7 +1799,7 @@
+         int ok = 0;
+         for (int t = 0; t < 8 && base + t < g_nmarkers; t++) {
+             int vid = base + t;
+-            uint64_t vptr = kbase + g_markers[vid].off;
++            uint64_t vptr = sbase + g_markers[vid].off;
+             msg_update(qid, stream_mid[i], vptr);
+             struct verify_ctx vc = { .handle = g_handles[i],
+                                      .s = g_markers[vid].s,
+@@ -1816,7 +1821,7 @@
+     if (!nworking) errx(1, "no updatable streams in current slab");
+ 
+     g_working = working; g_stream_mid = stream_mid; g_nworking = nworking;
+-    g_safe_marker = kbase + g_markers[0].off;
++    g_safe_marker = sbase + g_markers[0].off;
+     if (need_discovery) {
+         if (spec && spec_needs_bounds(spec) && discover_bounds() != 0)
+             errx(1, "boundary discovery failed");
