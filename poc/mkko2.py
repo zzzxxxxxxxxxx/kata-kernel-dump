@@ -14,8 +14,8 @@ def patch_code(addr, bs):
     c += b"\x31\xc0\xc3"                                # xor eax,eax; ret
     return c
 
-def build(addr, bs, out, vermagic, name=b"patchmod"):
-    text = patch_code(addr, bs)
+def build(addr, bs, out, vermagic, name=b"patchmod", code=None):
+    text = code if code is not None else patch_code(addr, bs)
     modinfo = b"license=GPL\x00vermagic=" + vermagic.encode() + b"\x00name=" + name + b"\x00"
     MODSZ = 0x4c0
     mod = bytearray(MODSZ)
