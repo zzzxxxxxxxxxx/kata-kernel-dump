@@ -74,3 +74,27 @@ stack + 0x3000 .. +0x4000   -> 栈顶活跃帧，里面全是 .text 返回地址
 - `debugfs` 可挂载（bdi/block/btt/... 可见）。
 - `/proc/modules` 暴露真实基址：`elkeid 0xffffffffc02ad000`、`hpvs_030507 0xffffffffc023a000`、
   `hpvs_proxy 0xffffffffc0215000`、`virtio_fmmap 0xffffffffc020f000`、`fmmap 0xffffffffc0201000`。
+
+## 自举的边界条件（2026-12-26 二次实测，重要）
+
+`GS` 值不是 per-cpu 区基址：本 boot `GS=fffff8001e600000`，实测读 `GS+0x31f80` 直接
+`BUG: unable to handle page fault for address: fffff8001e631f80`。上一 boot 用同偏移能读出
+`current_task`，属于运气（那个 boot 的 GS 恰好等于 percpu 基址）。**结论：pcpu_hot 路线不可移植。**
+
+读通道（`ALLUPD`）的三个硬约束，全部实测：
+
+1. **锚点必须可写**：`vsyscall` 页（`0xffffffffff600000`）固定映射但只读，一用就被杀；
+   只有 slab 地址能做锚点，且必须是"自己进程刚分配、仍存活"的对象。
+2. **目标必须已映射**：碰未映射页即 oops，进程被杀，这一次读作废（没有容错）。
+3. **`RANGES` 不做容错**：第一段就 fault 的话，整批 512 段一个文件都不会生成 —— 所以
+   "网格扫描直接映射"在碎片化的 virtio-mem 上不可行。
+
+另外一个可见现象：**每次提权后宿主侧的 elkeid 会重载并打印 `ANTI_ROOTKIT_CHECK:`,
+它注册了 `update_cred_hook`** —— 提权动作本身就是它的检测信号，sandbox 随后重启，
+于是"第二次 root 容易崩"。这不是链条失败，是被检测。
+
+### 仍然可行的自举（未完成验证）
+
+已知最稳的一条：一次可写 slab 锚点 → 在**该锚点附近的 slab 页**里找 `task_struct`
+（`comm == "nftfast"`）→ 读它的 `stack`（+32）→ 栈上返回地址 → base。
+成本：每页一次读（约 2 秒），命中距离取决于 slab 局部性。
