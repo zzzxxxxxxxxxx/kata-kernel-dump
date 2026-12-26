@@ -73,3 +73,23 @@ vs_XXX(a, ...):
 `vs_kt_namespace`(0xbe50)、`vs_vm_fault`(0x12970) **都超出当前 hpvs_proxy dump 有效区**：
 `hpvs_proxy.text.bin` 只有 49152 字节，有效数据止于 `0xb09c`（109/284 函数），其后被清零。
 要判断"权限钩子在空 ops 时是否 = 放行"，必须补 dump `0xb000~0x13000` 这一段。
+
+## 5. 更正：`module_symbols.map` 里 hpvs_proxy 的偏移是合成的假地址
+
+证据链（2026-12-26）：
+
+1. 按 `base+0xb000` 走模块加载通道补 dump，返回整页 `0x41` 填充（即整页读失败后的填充图案），`0xb000~0xd000` 区间 25 个符号序言合法率 **0/25**。
+2. 改用 nft 读原语直读 `0xffffffffc0220000`（= base+0xb000）：内核 `CR2: ffffffffc0220000` → **该页未映射**。
+3. 现有 `hpvs_proxy.text.bin` 有效数据止于 `0xb0a0`，即 `.text` 就 45KB，`0xb000` 之后没有可执行映射。
+4. 在 45KB 内统计 `call vsm_begin_access` / `call vsm_end_access`：各 **203 处**，模板包装函数实际分布在 `0x1ab8 ~ 0xaf0c`。
+
+结论：`hpvs_030507/hpvs_proxy` 的 `module_symbols.map` 中偏移 ≥ `0xb0a0` 的条目（含 `vs_kt_get_ownership 0xbdb0`、`vs_kt_namespace 0xbe50`、`vs_i_set_acl 0xd990`、`vs_i_permission 0xe860`、`vs_vm_fault 0x12970`、`vs_dma_map_page 0xb610`）**全部作废**，它们是合成 ELF 顺序拼装出来的，不对应真实地址。
+
+因此：**不需要补 dump**。203 个模板钩子（含上述 5 个）都已在现有 `hpvs_proxy.text.bin` 里，缺的只是「名字 → 真实偏移」的对应关系。这个只能从 root 下的 `/proc/kallsyms`（模块符号是 `t` 型，带真地址）或 `.rodata` 里的 vtable 指针拿到；`.rodata` 现有 dump 指针数为 0（同批次的坏 dump）。
+
+## 6. `hpvs_proxy` 模板函数的分布（已 dump 部分，离线统计）
+
+- 203 个模板函数全部位于 `0x1ab8 ~ 0xaf0c`。
+- `vsm_begin_access`(0x17c0) 与 `vsm_end_access`(0x1a00) 成对出现 203 次，无遗漏、无单边调用。
+- 派发槽分布（按 `mov 0x??(%rXX),%rYY` 立即数统计）：`0x30` 最常见（129），其次 `0x20`、`0x38`、`0x40`、`0x48`、`0x50`；对象 id 常见取自 `0x100` / `0x68` 二级偏移。
+- 该分布说明钩子覆盖 VFS 的多个 vtable（inode/file/dentry/address_space/vm_ops），但**仅凭槽位偏移无法唯一定名**，必须靠 kallsyms 或 vtable 指针。

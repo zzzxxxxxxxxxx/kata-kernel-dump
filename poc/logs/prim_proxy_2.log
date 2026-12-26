@@ -1,0 +1,9 @@
+[*] markers: target (1024 entries)
+[*] kdump K=1 kbase=ffff87ff81000000 segments=1
+    seg 00 dump                 ffffffffc0220000 len=31744 kind=0
+[+] setup: rules=1 handles=1/1
+[+] chains freed
+[*] spray=1 mapped=1/1
+[*] dispatch ready in 0.1 ms
+[+] verified 1/1 streams updatable
+Killed
