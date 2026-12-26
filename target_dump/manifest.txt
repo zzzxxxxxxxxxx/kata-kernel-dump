@@ -6,7 +6,7 @@ file      : /home/user/Doubao/chats/38461027110091010/kata-dump-out/direct.bin
 start     : 0xffff800001000000
 end       : 0xffff800004400000  (exclusive)
 size      : 54525952 bytes (0x3400000)
-sha256    : 6cbdf830fccff299bcb1773d9e55c79e353373e905caeabf014f98bdb3f4dedd
+sha256    : ae315e91656b4dba4b381071e103be8752f783134511040db1069922316539c8
 blocks    : 52/52 present
 fault     : none
 missing   : none
@@ -23,6 +23,13 @@ holes(miss>0 per block):
   0xffff800003400000  block 0x2400000  miss=257 (整块不可读)
   0xffff800003c00000  block 0x2c00000  miss=2
   0xffff800003d00000  block 0x2d00000  miss=42
+
+## note: region 0xd00000-0x1000000
+  content   : int3 (0xcc) padding, sparse NULs
+  readable  : 0xd00000-0xd16e9b (93851 bytes, measured)
+  filled    : 0xd16e9b-0x1000000 with 0xcc (inferred; sample 0xe00000 = "18 00" + 290*0xcc)
+  measured  : 0xe00000-0xe00124 (292 bytes)
+  report    : target_dump/analysis/region_0xd00000/REPORT.md
 
 ## text
 file      : /home/user/Doubao/chats/38461027110091010/kata-dump-out/text_partial.bin
