@@ -79,3 +79,36 @@ req->0x38 = eax                          ; 存入长度字段
 
 注：`.data/.rodata` 的指针表扫描未命中（两个 dump 都是 114688 字节，疑为同一段/质量不足），
 故 ops 表内容改用符号族反推，未逐个槽位核对。
+
+## 5. 数据面 IOTLB 路径审计（vringh_*_iotlb + iotlb_translate）
+
+结构：`vringh_getdesc_iotlb`（1517B）是主线 `vringh_getdesc_kern` + `__vringh_iov` + `copydesc_kern` 的合并变体，
+描述符不再直接解引用 guest 内存，而是经 `copy_from_iotlb` → `iotlb_translate` → bvec 翻译。
+
+### 校验项（逐条核对二进制）
+
+| 校验 | 证据 |
+|---|---|
+| 空环 / 已消费完 | `movzwl (%rax),%eax; cmp %ax,0x4(%r13)` → 走返回 0 |
+| head 越界 | `movzwl (%rax),%esi; cmp %edx,%esi; jae` → `vringh_bad` |
+| 描述符拷贝短读 | `copy_from_iotlb` 后 `cmp $0x10,%eax`，不为 16 即错 |
+| 链长 / next 越界 | `cmp %edi,0x10(%r13); jb err` + `cmp %r15d,%r14d; jg err` |
+| 缺失映射 | `vhost_iotlb_itree_first` == NULL → -EINVAL |
+| iova 早于映射起点 | `mov 0x28(%rax),%rdx; cmp %rdx,%r14; jb err` |
+| 权限 | `and 0x48(%rax),%edi; je err`（RO=1，WO=2） |
+| 跨多个映射 | 循环填 bvec，单段长度 `min(映射剩余, 请求剩余)`，最多 16 项，超限 -EINVAL |
+| 单次拷贝长度 | `cmp $0x7fffffff,%rbx; ja ud2` |
+
+共 9 处 `vringh_bad`，与主线 `__vringh_get_head`/`__vringh_iov` 的报错点数量一致，
+边界检查骨架完整保留，翻译层额外做了"分段钳制 + 段数上限 + 权限掩码"。
+
+### 发现的小问题（非安全）
+
+`copy_from_iotlb` / `copy_to_iotlb` 调用 `iov_iter_bvec()` 时方向参数写反：
+from 传 1（ITER_DEST）、to 传 0（ITER_SOURCE），与实际数据流相反。
+该参数在 6.6 仅作断言/优化提示，不影响正确性，但说明这段代码欠缺主线那样的审阅。
+
+### 待续
+
+`fsvq_enqueue_req`（4563B）内的 `sg_init_fuse_args.isra.0` / `virtio_fs_handle_data_sg`
+是载荷真正入队的地方，sg 表长度与 `fuse_len_args` 结果、`MAX_SG`/`out_sgs` 上限的关系尚未核对。
