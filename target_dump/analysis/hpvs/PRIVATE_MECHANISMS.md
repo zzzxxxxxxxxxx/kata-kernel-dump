@@ -52,12 +52,13 @@ vs_XXX(a, ...):
     vsm_begin_access(id, &cookie)               ; 0x2127c0 进入访问
     ops = obj->68->0xa0
     fn  = ops->{0x20|0x30|0x38|0x40}
-    if (fn) fn(...)                             ; ← 为空则直接跳过，返回 0（视为成功）
+    if (fn) fn(...)                             ; ← 空指针路径逐函数不同（多数返回 -ENOSYS，void 回调直接跳过）
     vsm_end_access(id, cookie)                  ; 0x212a00 退出访问
 ```
 
 覆盖 VFS inode/file/dentry/super、address_space、vm_operations、virtio config 与 dma-mapping 全套。
 意义：**每次操作都被"访问计数"包住**，这正是 `vsp_*` 升降级/冻结/卸载状态机赖以判断"现在能不能替换模块"的依据。
+注意：不能把 203 个包装函数笼统说成"空 ops 返回 0/放行"；已核对 `vs_i_permission` 空 ops 返回 -ENOSYS，需按函数逐个分类（见 §7）。
 
 **(b) vsp 状态机（约 40 个）**
 
@@ -67,36 +68,53 @@ vs_XXX(a, ...):
 
 ## 4. 本次能确认 / 不能确认
 
-能确认：token 配额、gvs pflag 边界、钩子模板的 begin/end 成对与空 ops 静默放行语义。
+能确认：token 配额、gvs pflag 边界、钩子模板的 begin/end 成对语义。
 
-不能确认（重要）：`vs_i_permission`(0xe860)、`vs_i_set_acl`(0xd990)、`vs_kt_get_ownership`(0xbdb0)、
-`vs_kt_namespace`(0xbe50)、`vs_vm_fault`(0x12970) **都超出当前 hpvs_proxy dump 有效区**：
-`hpvs_proxy.text.bin` 只有 49152 字节，有效数据止于 `0xb09c`（109/284 函数），其后被清零。
-要判断"权限钩子在空 ops 时是否 = 放行"，必须补 dump `0xb000~0x13000` 这一段。
+**不再需要补 dump，也不需要目标机 root**：`hpvs_proxy` 全部 284 个符号的偏移都能用模块自身的
+`core_kallsyms`（即 `target_dump/modules/module_symbols.map`）离线确定；之前以为"出界"的权限钩子都在
+已 dump 的有效区内（见 §5 更正）。`vs_i_permission`(0x6860) 空 ops 路径设 `ebp=0xffffffda`，
+返回 `-ENOSYS`（拒绝），不是放行；`vs_i_set_acl`/`vs_vm_fault` 同样返回 -ENOSYS，
+`vs_kt_namespace` 在入口预置默认返回值 -ENOSYS。
 
-## 5. 更正：`module_symbols.map` 里 hpvs_proxy 的偏移是合成的假地址
+剩余待做：按各函数返回值寄存器把 203 个包装函数的空 fn 语义逐个分类（除显式跳到 -ENOSYS 的外，
+其余是直接跳到尾声的路径，可能是 void 回调或在入口预置了默认返回值，需要逐个确认）。
 
-证据链（2026-12-26）：
+## 5. 更正：`module_symbols.map` 的 hpvs_proxy 偏移是真实地址（旧"合成假地址"结论作废）
 
-1. 按 `base+0xb000` 走模块加载通道补 dump，返回整页 `0x41` 填充（即整页读失败后的填充图案），`0xb000~0xd000` 区间 25 个符号序言合法率 **0/25**。
-2. 改用 nft 读原语直读 `0xffffffffc0220000`（= base+0xb000）：内核 `CR2: ffffffffc0220000` → **该页未映射**。
-3. 现有 `hpvs_proxy.text.bin` 有效数据止于 `0xb0a0`，即 `.text` 就 45KB，`0xb000` 之后没有可执行映射。
-4. 在 45KB 内统计 `call vsm_begin_access` / `call vsm_end_access`：各 **203 处**，模板包装函数实际分布在 `0x1ab8 ~ 0xaf0c`。
+旧结论（上一版本节）作废。根因是算偏移时用了错误的 TEXT 基址：
+`hpvs_proxy` 真实运行时 TEXT 基址是 `0xffff87ffc0219000`（canonical `0xffffffffc0219000`），
+而旧文用了 `0xffff87ffc0211000`（那是 `virtio_fmmap` 的 DATA 基址），把所有偏移都多算了 `0x8000`。
+换算后：`vs_kt_get_ownership 0xbdb0→0x3db0`、`vs_kt_namespace 0xbe50→0x3e50`、
+`vs_dma_map_page 0xb610→0x3610`、`vs_i_set_acl 0xd990→0x5990`、`vs_i_permission 0xe860→0x6860`、
+`vs_vm_fault 0x12970→0xa970`。
 
-结论：`hpvs_030507/hpvs_proxy` 的 `module_symbols.map` 中偏移 ≥ `0xb0a0` 的条目（含 `vs_kt_get_ownership 0xbdb0`、`vs_kt_namespace 0xbe50`、`vs_i_set_acl 0xd990`、`vs_i_permission 0xe860`、`vs_vm_fault 0x12970`、`vs_dma_map_page 0xb610`）**全部作废**，它们是合成 ELF 顺序拼装出来的，不对应真实地址。
+离线核对（`scripts/map_proxy_hooks.py`，结果 `artifacts/hpvs_proxy_hooks.tsv`）：
 
-因此：**不需要补 dump**。203 个模板钩子（含上述 5 个）都已在现有 `hpvs_proxy.text.bin` 里，缺的只是「名字 → 真实偏移」的对应关系。这个只能从 root 下的 `/proc/kallsyms`（模块符号是 `t` 型，带真地址）或 `.rodata` 里的 vtable 指针拿到；`.rodata` 现有 dump 指针数为 0（同批次的坏 dump）。
+- `module_symbols.map` 中 hpvs_proxy 共 284 条，偏移范围 `0x0 ~ 0xafe0`（最大为 `proxy_exit`/`cleanup_module` 同址），
+  全部落在有效 dump 区（`0x0 ~ 0xb09c`）内，没有一条 ≥ `0xb0a0`。
+- 284/284 个地址处都是合法函数入口（入口 `0f1f44000090` / `55` / `e8` / `f3 0f 1e fa`）；
+  去除同址别名后 283 个函数恰好满足 `next = align16(prev + size)`，这是模块链接器的正常顺序布局，
+  不能据此推断为"顺序拼装"。
+- `0xffffffffc0220000` 对应偏移 `0x7000`，现有 `hpvs_proxy.text.bin` 在该处是有效代码；
+  之前 CR2 未映射的观测与当前这份 dump 不自洽（属另一次 boot / 地址算错），不能用来否定符号表。
+
+因此：数据本来就没有"放错位置"，不需要拼数据，也不需要再上目标机。直接用
+`offset = 符号地址 - 0xffff87ffc0219000`（canonical 减 `0xffffffffc0219000`）即可。
 
 ## 6. `hpvs_proxy` 模板函数的分布（已 dump 部分，离线统计）
 
-- 203 个模板函数全部位于 `0x1ab8 ~ 0xaf0c`。
+- 203 个模板函数入口全部位于 `0x1ab0 ~ 0xaf00`，均有真实符号名（全部 `vs_*`）。
 - `vsm_begin_access`(0x17c0) 与 `vsm_end_access`(0x1a00) 成对出现 203 次，无遗漏、无单边调用。
 - 派发槽分布（按 `mov 0x??(%rXX),%rYY` 立即数统计）：`0x30` 最常见（129），其次 `0x20`、`0x38`、`0x40`、`0x48`、`0x50`；对象 id 常见取自 `0x100` / `0x68` 二级偏移。
-- 该分布说明钩子覆盖 VFS 的多个 vtable（inode/file/dentry/address_space/vm_ops），但**仅凭槽位偏移无法唯一定名**，必须靠 kallsyms 或 vtable 指针。
+- 该分布说明钩子覆盖 VFS 的多个 vtable（inode/file/dentry/address_space/vm_ops）；现在已通过 `module_symbols.map` 完成命名（见 §7）。
 
 ## 7. 模板函数结构统计（离线，来自现有 45KB dump）
 
-- 203 个模板包装函数，长度 144 / 190 / 404 字节（min/中位/max）。
-- 「空 fn 直接 `xor eax,eax; ret`（返回 0 = 视为成功）」只命中 **20/203**，不是全部。§3 里「空则跳过并返回 0」的表述必须收窄到这 20 个。
-- 这 20 个的偏移：0x3ce4 0x3dbf 0x3e5a 0x3efa 0x3f98 0x4034 0x40ef 0x41b8 0x4254 0x66ef 0x67b4 0x6874 0x6934 0x69f1 0x6ab4 0x6b94 0x732a 0x73da 0x748f 0xaf0c
-- 其余 183 个在空指针路径上有别的处理（多为跳到统一错误返回或直接跳过业务但不返回 0），逐函数名单待 root 取 kallsyms 后补。
+- 203 个模板包装函数的符号名/偏移/尺寸/两处 `vsm_*_access` 调用位置全部离线确定：
+  `artifacts/hpvs_proxy_hooks.tsv`（203 行，由 `scripts/map_proxy_hooks.py` 生成）。
+- 203 个函数均为真实符号，全部以 `vs_` 命名；`module_symbols.map` 的 284 个符号里除这 203 个外，
+  其余 81 个是 `vsp_*`/`vsm_*`/工具函数/模块 exit 等（不在模板集合内）。
+- 旧版 §7 的「20/203 空 fn 直接返回 0」及其偏移清单作废：那些偏移落在函数序言中间而非入口/返回点
+  （例如 0x6874 是 `vs_i_permission` 序言里的 `push rbp`，其空 ops 实际返回 `-ENOSYS`）。
+- 空 fn 语义需要按每个函数的返回值寄存器重新分类；目前只确认 `vs_i_permission`/`vs_i_set_acl`/
+  `vs_vm_fault`/`vs_kt_namespace` 返回 `-ENOSYS`，勿再概括为"返回 0=成功"。
