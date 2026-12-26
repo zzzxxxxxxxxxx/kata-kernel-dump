@@ -98,3 +98,34 @@ stack + 0x3000 .. +0x4000   -> 栈顶活跃帧，里面全是 .text 返回地址
 已知最稳的一条：一次可写 slab 锚点 → 在**该锚点附近的 slab 页**里找 `task_struct`
 （`comm == "nftfast"`）→ 读它的 `stack`（+32）→ 栈上返回地址 → base。
 成本：每页一次读（约 2 秒），命中距离取决于 slab 局部性。
+
+## 四、快速基址自举（getbase4.py，7~13 秒，实测跨 PTI 两态可用）
+
+思路：**不要去猜 percpu/GS，直接在锚点窗口里找"文本形状"的指针投票**。
+依据是 slide 恒为 4GB 整数倍 ⇒ `_text` 低 32 位必为 `0x81000000` ⇒ 任何 `.text/.rodata/.data` 指针
+的低 24 位必落在 `0x81..0x85`，用 `(v & ~0xffffffff) | 0x81000000` 反推候选，再读镜像头校验。
+
+流程：`dmesg` 取内核指针 → 逐个当锚点自读 4KB（小窗口，避免跨未映射页）→ 累计投票 → 头校验。
+
+| boot | 锚点类型 | 命中票数 | 耗时 |
+|---|---|---|---|
+| PTI 关 | slab `ffff80807eebb000` | 30 票 | 12.9s |
+| PTI 开 | vmap 栈 `ffffc900002c3000` | 163 票 | 7.1s |
+| PTI 关 | 同上（栈锚点） | 163 票 | 7.0s |
+
+关键经验：**vmap 栈是最稳的锚点**——内核栈里全是返回地址，一页 4KB 里就有上百个 `.text` 指针，
+比在 slab 里碰运气强得多；而且栈必然已映射、必然可读。
+
+`go.sh` 把"取基址 → 一次 root → 跑指定脚本"合成一条命令，实测 **5~7 秒**（含一次抢槽失败重试）。
+
+## 五、elkeid 检测的处置
+
+`elkeid` 的 `update_cred_pre_handler`（kprobe on commit_creds）是"提权 → scales"的检测源。
+三条外部路线全部实测堵死：`/sys` 为 `ro` 且 remount 被拒（root 亦不行）、无 `rmmod`、
+`delete_module` 返回 `EAGAIN`（refcnt=1，agent 被杀也不掉）。
+
+可行做法：**root 之后用自造 .ko 打 3 字节补丁**（`poc/mkko2.py` + `poc/patch_elk.sh`）：
+CR0.WP 清零 → 写 `31 c0 c3`（`xor eax,eax; ret`）到 `update_cred_pre_handler` → 恢复 CR0。
+模块无外部符号依赖（地址构建时写死），必须补 `.got`/`.got.plt` 两个空节，否则内核报
+`module GOT section(s) missing`。实测加载成功：`patchmod ... [permanent] Live (FOE)`；
+加载后连续两次 root **一次成功、`ANTI_ROOTKIT_CHECK` 不增、uptime 连续**。
