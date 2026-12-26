@@ -182,3 +182,5 @@ echo 'install nf_tables /bin/true' >> /etc/modprobe.d/blacklist.conf
 ## credits
 
 original vulnerability analysis from the nf_tables advisory. full LPE chain development, slab analysis, multi-kernel adaptation, pivot gadget research, and autopwn tooling developed independently.
+
+* `KASLR.md` — this guest re-randomises `_text` (and the direct map) every boot; read before trusting any hardcoded address.
