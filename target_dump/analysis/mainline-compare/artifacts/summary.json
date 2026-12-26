@@ -1,0 +1,56 @@
+{
+ "category_codegen_counts": {
+  "codegen_only_diff": 100,
+  "diff_code": 2407,
+  "diff_operand": 2076,
+  "empty": 1,
+  "label": 93,
+  "mainline_duplicate": 78,
+  "mainline_only": 64,
+  "patch_only_diff": 9763,
+  "runtime_static_call": 1910,
+  "same_bytes": 9288,
+  "same_sem": 31919,
+  "target_duplicate": 4,
+  "target_only": 265
+ },
+ "category_counts": {
+  "diff_code": 11072,
+  "diff_operand": 3274,
+  "empty": 1,
+  "runtime_static_call": 1910,
+  "same_bytes": 9288,
+  "same_sem": 31919
+ },
+ "category_masked_counts": {
+  "diff_code": 2407,
+  "diff_operand": 2176,
+  "empty": 1,
+  "patch_only_diff": 9763,
+  "runtime_static_call": 1910,
+  "same_bytes": 9288,
+  "same_sem": 31919
+ },
+ "labels": 93,
+ "mainline_duplicate": 78,
+ "mainline_mode": "vmlinux.o",
+ "mainline_only": 64,
+ "mainline_symbols": 57606,
+ "paired": 57464,
+ "patch_split": {
+  "no_patchsite:diff_code": 650,
+  "no_patchsite:diff_operand": 1983,
+  "no_patchsite:empty": 1,
+  "no_patchsite:same_bytes": 9253,
+  "no_patchsite:same_sem": 31192,
+  "patched:diff_code": 10422,
+  "patched:diff_operand": 1291,
+  "patched:runtime_static_call": 1910,
+  "patched:same_bytes": 35,
+  "patched:same_sem": 727
+ },
+ "target_duplicate": 4,
+ "target_only": 265,
+ "target_symbols": 57826,
+ "target_unique_addrs": 57727
+}
