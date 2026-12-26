@@ -70,6 +70,7 @@
 - `module_bases.json`：`struct module` 地址与 5 类段 base/size 的机器可读版。
 - `module_symbols.map`：本文第 2 节的完整符号清单。
 - 上层镜像与符号表见 `../manifest.txt`、`../symbols/`。
+- 数据符号补全（195 条语义符号 = 54 真名 + 141 内核函数指针槽、804 行数据引用地图）见 `../analysis/module-data/REPORT.md`，可复现脚本 `../analysis/module-data/scripts/recover_module_data_symbols.py`。
 
 ## 7. 判据：字节腐坏 vs 两次装载的重定位差
 

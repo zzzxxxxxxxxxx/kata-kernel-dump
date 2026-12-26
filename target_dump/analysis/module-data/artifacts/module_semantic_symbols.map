@@ -1,0 +1,198 @@
+# 模块语义符号表（离线从 core dump 恢复；真正的 .symtab 数据符号已被内核丢弃）
+# 地址 = 静态 canonical 地址 = 运行时 - 0x7800_0000_0000
+# 格式: 地址 类型 名字 大小 [模块]  说明
+0xffffffffc0204078 d _etext+0xbaedb8 8	[fmmap]  # 内核函数指针槽
+0xffffffffc0204308 d _etext+0xbb67a0 8	[fmmap]  # 内核函数指针槽
+0xffffffffc0204378 d _etext+0x296560 8	[fmmap]  # 内核函数指针槽
+0xffffffffc0204670 d _etext+0xc8a3c0 8	[fmmap]  # 内核函数指针槽
+0xffffffffc0211028 d _etext+0xc4a860 8	[virtio_fmmap]  # 内核函数指针槽
+0xffffffffc02111b8 d _etext+0x296560 8	[virtio_fmmap]  # 内核函数指针槽
+0xffffffffc0226c10 d param_get_ulong 8	[hpvs_proxy]  # 内核函数指针槽
+0xffffffffc0226c90 d param_get_ulong 8	[hpvs_proxy]  # 内核函数指针槽
+0xffffffffc0226ca0 d freeze 40	[hpvs_proxy]  # module_param perm=0o200
+0xffffffffc0226cc8 d freeze_timeout_s 40	[hpvs_proxy]  # module_param perm=0o644
+0xffffffffc0226cf0 d status 40	[hpvs_proxy]  # module_param perm=0o400
+0xffffffffc0226d18 d unload 40	[hpvs_proxy]  # module_param perm=0o200
+0xffffffffc0226d40 d upgrade 40	[hpvs_proxy]  # module_param perm=0o200
+0xffffffffc0226d68 d upgrade_timeout_s 40	[hpvs_proxy]  # module_param perm=0o644
+0xffffffffc0226e38 d _etext+0x296560 8	[hpvs_proxy]  # 内核函数指针槽
+0xffffffffc027ee48 d nonseekable_open 8	[hpvs_030507]  # 内核函数指针槽
+0xffffffffc027f030 d seq_read 8	[hpvs_030507]  # 内核函数指针槽
+0xffffffffc027f098 d __seq_open_private+0x20 8	[hpvs_030507]  # 内核函数指针槽
+0xffffffffc027f150 d seq_read 8	[hpvs_030507]  # 内核函数指针槽
+0xffffffffc027f1b8 d single_release 8	[hpvs_030507]  # 内核函数指针槽
+0xffffffffc027f2c8 d nonseekable_open 8	[hpvs_030507]  # 内核函数指针槽
+0xffffffffc027f3e8 d nonseekable_open 8	[hpvs_030507]  # 内核函数指针槽
+0xffffffffc027f508 d nonseekable_open 8	[hpvs_030507]  # 内核函数指针槽
+0xffffffffc027f628 d nonseekable_open 8	[hpvs_030507]  # 内核函数指针槽
+0xffffffffc027f748 d nonseekable_open 8	[hpvs_030507]  # 内核函数指针槽
+0xffffffffc027f868 d nonseekable_open 8	[hpvs_030507]  # 内核函数指针槽
+0xffffffffc027f988 d nonseekable_open 8	[hpvs_030507]  # 内核函数指针槽
+0xffffffffc027fd08 d generic_file_llseek_size 8	[hpvs_030507]  # 内核函数指针槽
+0xffffffffc027fd10 d generic_read_dir 8	[hpvs_030507]  # 内核函数指针槽
+0xffffffffc0280038 d filemap_dirty_folio 8	[hpvs_030507]  # 内核函数指针槽
+0xffffffffc0280080 d filemap_migrate_folio 8	[hpvs_030507]  # 内核函数指针槽
+0xffffffffc0280170 d iter_file_splice_write 8	[hpvs_030507]  # 内核函数指针槽
+0xffffffffc0280178 d filemap_splice_read 8	[hpvs_030507]  # 内核函数指针槽
+0xffffffffc0280290 d iter_file_splice_write 8	[hpvs_030507]  # 内核函数指针槽
+0xffffffffc0280298 d filemap_splice_read 8	[hpvs_030507]  # 内核函数指针槽
+0xffffffffc0280328 d filemap_fault 8	[hpvs_030507]  # 内核函数指针槽
+0xffffffffc0280338 d next_uptodate_folio+0x210 8	[hpvs_030507]  # 内核函数指针槽
+0xffffffffc0280390 d param_get_uint 8	[hpvs_030507]  # 内核函数指针槽
+0xffffffffc02803b0 d param_get_uint 8	[hpvs_030507]  # 内核函数指针槽
+0xffffffffc02803e8 d generic_delete_inode 8	[hpvs_030507]  # 内核函数指针槽
+0xffffffffc02804a8 d generic_delete_inode 8	[hpvs_030507]  # 内核函数指针槽
+0xffffffffc0280888 d fs_param_is_string 8	[hpvs_030507]  # 内核函数指针槽
+0xffffffffc02808a8 d fs_param_is_string 8	[hpvs_030507]  # 内核函数指针槽
+0xffffffffc02808c8 d fs_param_is_string 8	[hpvs_030507]  # 内核函数指针槽
+0xffffffffc0280d68 d noop_llseek 8	[hpvs_030507]  # 内核函数指针槽
+0xffffffffc0280f28 d noop_llseek 8	[hpvs_030507]  # 内核函数指针槽
+0xffffffffc0281228 d nonseekable_open 8	[hpvs_030507]  # 内核函数指针槽
+0xffffffffc0281348 d nonseekable_open 8	[hpvs_030507]  # 内核函数指针槽
+0xffffffffc0281648 d trace_nop_print 8	[hpvs_030507]  # 内核函数指针槽
+0xffffffffc0281650 d trace_nop_print 8	[hpvs_030507]  # 内核函数指针槽
+0xffffffffc0281658 d trace_nop_print 8	[hpvs_030507]  # 内核函数指针槽
+0xffffffffc0281668 d trace_nop_print 8	[hpvs_030507]  # 内核函数指针槽
+0xffffffffc0281670 d trace_nop_print 8	[hpvs_030507]  # 内核函数指针槽
+0xffffffffc0281678 d trace_nop_print 8	[hpvs_030507]  # 内核函数指针槽
+0xffffffffc0281688 d trace_nop_print 8	[hpvs_030507]  # 内核函数指针槽
+0xffffffffc0281690 d trace_nop_print 8	[hpvs_030507]  # 内核函数指针槽
+0xffffffffc0281698 d trace_nop_print 8	[hpvs_030507]  # 内核函数指针槽
+0xffffffffc02816a8 d trace_nop_print 8	[hpvs_030507]  # 内核函数指针槽
+0xffffffffc02816b0 d trace_nop_print 8	[hpvs_030507]  # 内核函数指针槽
+0xffffffffc02816b8 d trace_nop_print 8	[hpvs_030507]  # 内核函数指针槽
+0xffffffffc02816c0 d _etext+0xc8a9e0 8	[hpvs_030507]  # 内核函数指针槽
+0xffffffffc02816e0 d _etext+0xc81880 8	[hpvs_030507]  # 内核函数指针槽
+0xffffffffc02816e8 d _etext+0xb73ba0 8	[hpvs_030507]  # 内核函数指针槽
+0xffffffffc0281760 d _etext+0xc81900 8	[hpvs_030507]  # 内核函数指针槽
+0xffffffffc0281768 d _etext+0xb73ba8 8	[hpvs_030507]  # 内核函数指针槽
+0xffffffffc02817e0 d _etext+0xc81980 8	[hpvs_030507]  # 内核函数指针槽
+0xffffffffc02817e8 d _etext+0xb73bb0 8	[hpvs_030507]  # 内核函数指针槽
+0xffffffffc0281848 d _etext+0xbc5560 8	[hpvs_030507]  # 内核函数指针槽
+0xffffffffc0281860 d _etext+0xc81a00 8	[hpvs_030507]  # 内核函数指针槽
+0xffffffffc0281868 d _etext+0xb73bb8 8	[hpvs_030507]  # 内核函数指针槽
+0xffffffffc0281b10 d metrics 40	[hpvs_030507]  # module_param perm=0o400
+0xffffffffc0281b38 d log_level 40	[hpvs_030507]  # module_param perm=0o644
+0xffffffffc0281b48 d _etext+0x296720 8	[hpvs_030507]  # 内核函数指针槽
+0xffffffffc0281b60 d max_user_congthresh 40	[hpvs_030507]  # module_param perm=0o644
+0xffffffffc0281b88 d max_user_bgreq 40	[hpvs_030507]  # module_param perm=0o644
+0xffffffffc0281bb0 d hang_complain_secs 40	[hpvs_030507]  # module_param perm=0o644
+0xffffffffc0281bc0 d _etext+0x2966e0 8	[hpvs_030507]  # 内核函数指针槽
+0xffffffffc0281bd8 d irq_use_wq 40	[hpvs_030507]  # module_param perm=0o644
+0xffffffffc0281be8 d _etext+0x296660 8	[hpvs_030507]  # 内核函数指针槽
+0xffffffffc0281c00 d io_timeout_ms 40	[hpvs_030507]  # module_param perm=0o644
+0xffffffffc0281c10 d _etext+0x2966e0 8	[hpvs_030507]  # 内核函数指针槽
+0xffffffffc0281c28 d vduse_request_timeout 40	[hpvs_030507]  # module_param perm=0o644
+0xffffffffc0281c38 d _etext+0x296720 8	[hpvs_030507]  # 内核函数指针槽
+0xffffffffc0281c50 d max_iova_size 40	[hpvs_030507]  # module_param perm=0o644
+0xffffffffc0281c60 d _etext+0x2966e0 8	[hpvs_030507]  # 内核函数指针槽
+0xffffffffc0281c78 d max_bounce_size 40	[hpvs_030507]  # module_param perm=0o644
+0xffffffffc0281c88 d _etext+0x2966e0 8	[hpvs_030507]  # 内核函数指针槽
+0xffffffffc0281ca0 d allow_unsafe_device 40	[hpvs_030507]  # module_param perm=0o644
+0xffffffffc0281cb0 d _etext+0x296660 8	[hpvs_030507]  # 内核函数指针槽
+0xffffffffc0281d98 d trace_event_reg 8	[hpvs_030507]  # 内核函数指针槽
+0xffffffffc0281dc0 d trace_event_raw_init 8	[hpvs_030507]  # 内核函数指针槽
+0xffffffffc0281df8 d trace_event_reg 8	[hpvs_030507]  # 内核函数指针槽
+0xffffffffc0281e20 d trace_event_raw_init 8	[hpvs_030507]  # 内核函数指针槽
+0xffffffffc0281e58 d trace_event_reg 8	[hpvs_030507]  # 内核函数指针槽
+0xffffffffc0281e80 d trace_event_raw_init 8	[hpvs_030507]  # 内核函数指针槽
+0xffffffffc0281eb8 d trace_event_reg 8	[hpvs_030507]  # 内核函数指针槽
+0xffffffffc0281ee0 d trace_event_raw_init 8	[hpvs_030507]  # 内核函数指针槽
+0xffffffffc0282138 d _etext+0x296560 8	[hpvs_030507]  # 内核函数指针槽
+0xffffffffc02d4b60 d control_trace 40	[elkeid]  # module_param perm=0o600
+0xffffffffc02d4b88 d smith_srcid 40	[elkeid]  # module_param perm=0o444
+0xffffffffc02d4b98 d _etext+0x296680 8	[elkeid]  # 内核函数指针槽
+0xffffffffc02d4bb0 d sid_4048ac7fbef962d9ed57249fa52eae3709d740ed_190118 40	[elkeid]  # module_param perm=0o444
+0xffffffffc02d4bc0 d _etext+0x296680 8	[elkeid]  # 内核函数指针槽
+0xffffffffc02d4bd8 d mem_stats 40	[elkeid]  # module_param perm=0o600
+0xffffffffc02d4c00 d worker_stats 40	[elkeid]  # module_param perm=0o400
+0xffffffffc02d4c28 d psad_flags 40	[elkeid]  # module_param perm=0o600
+0xffffffffc02d4c50 d psad_switch 40	[elkeid]  # module_param perm=0o600
+0xffffffffc02d4c78 d dns_intervals 40	[elkeid]  # module_param perm=0o444
+0xffffffffc02d4c88 d _etext+0x296700 8	[elkeid]  # 内核函数指针槽
+0xffffffffc02d4ca0 d dns_threshold 40	[elkeid]  # module_param perm=0o444
+0xffffffffc02d4cb0 d _etext+0x296700 8	[elkeid]  # 内核函数指针槽
+0xffffffffc02d4cc8 d EXIT_HOOK 40	[elkeid]  # module_param perm=0o444
+0xffffffffc02d4cd8 d _etext+0x296740 8	[elkeid]  # 内核函数指针槽
+0xffffffffc02d4cf0 d RM_HOOK 40	[elkeid]  # module_param perm=0o444
+0xffffffffc02d4d00 d _etext+0x296740 8	[elkeid]  # 内核函数指针槽
+0xffffffffc02d4d18 d KILL_HOOK 40	[elkeid]  # module_param perm=0o444
+0xffffffffc02d4d28 d _etext+0x296740 8	[elkeid]  # 内核函数指针槽
+0xffffffffc02d4d40 d NANOSLEEP_HOOK 40	[elkeid]  # module_param perm=0o444
+0xffffffffc02d4d50 d _etext+0x296740 8	[elkeid]  # 内核函数指针槽
+0xffffffffc02d4d68 d MPROTECT_HOOK 40	[elkeid]  # module_param perm=0o444
+0xffffffffc02d4d78 d _etext+0x296740 8	[elkeid]  # 内核函数指针槽
+0xffffffffc02d4d90 d CLOSE_HOOK 40	[elkeid]  # module_param perm=0o444
+0xffffffffc02d4da0 d _etext+0x296740 8	[elkeid]  # 内核函数指针槽
+0xffffffffc02d4db8 d OPEN_HOOK 40	[elkeid]  # module_param perm=0o444
+0xffffffffc02d4dc8 d _etext+0x296740 8	[elkeid]  # 内核函数指针槽
+0xffffffffc02d4de0 d ACCEPT_HOOK 40	[elkeid]  # module_param perm=0o444
+0xffffffffc02d4df0 d _etext+0x296740 8	[elkeid]  # 内核函数指针槽
+0xffffffffc02d4e08 d WRITE_HOOK 40	[elkeid]  # module_param perm=0o444
+0xffffffffc02d4e18 d _etext+0x296740 8	[elkeid]  # 内核函数指针槽
+0xffffffffc02d4e30 d CHMOD_HOOK 40	[elkeid]  # module_param perm=0o444
+0xffffffffc02d4e40 d _etext+0x296740 8	[elkeid]  # 内核函数指针槽
+0xffffffffc02d4e58 d UDEV_HOOK 40	[elkeid]  # module_param perm=0o444
+0xffffffffc02d4e68 d _etext+0x296740 8	[elkeid]  # 内核函数指针槽
+0xffffffffc02d4e80 d USERMODEHELPER_HOOK 40	[elkeid]  # module_param perm=0o444
+0xffffffffc02d4e90 d _etext+0x296740 8	[elkeid]  # 内核函数指针槽
+0xffffffffc02d4ea8 d DNS_HOOK 40	[elkeid]  # module_param perm=0o444
+0xffffffffc02d4eb8 d _etext+0x296740 8	[elkeid]  # 内核函数指针槽
+0xffffffffc02d4ed0 d MOUNT_HOOK 40	[elkeid]  # module_param perm=0o444
+0xffffffffc02d4ee0 d _etext+0x296740 8	[elkeid]  # 内核函数指针槽
+0xffffffffc02d4ef8 d MEMFD_CREATE_HOOK 40	[elkeid]  # module_param perm=0o444
+0xffffffffc02d4f08 d _etext+0x296740 8	[elkeid]  # 内核函数指针槽
+0xffffffffc02d4f20 d PRCTL_HOOK 40	[elkeid]  # module_param perm=0o444
+0xffffffffc02d4f30 d _etext+0x296740 8	[elkeid]  # 内核函数指针槽
+0xffffffffc02d4f48 d SETSID_HOOK 40	[elkeid]  # module_param perm=0o444
+0xffffffffc02d4f58 d _etext+0x296740 8	[elkeid]  # 内核函数指针槽
+0xffffffffc02d4f70 d LINK_HOOK 40	[elkeid]  # module_param perm=0o444
+0xffffffffc02d4f80 d _etext+0x296740 8	[elkeid]  # 内核函数指针槽
+0xffffffffc02d4f98 d RENAME_HOOK 40	[elkeid]  # module_param perm=0o444
+0xffffffffc02d4fa8 d _etext+0x296740 8	[elkeid]  # 内核函数指针槽
+0xffffffffc02d4fc0 d UPDATE_CRED_HOOK 40	[elkeid]  # module_param perm=0o444
+0xffffffffc02d4fd0 d _etext+0x296740 8	[elkeid]  # 内核函数指针槽
+0xffffffffc02d4fe8 d MODULE_LOAD_HOOK 40	[elkeid]  # module_param perm=0o444
+0xffffffffc02d4ff8 d _etext+0x296740 8	[elkeid]  # 内核函数指针槽
+0xffffffffc02d5010 d PTRACE_HOOK 40	[elkeid]  # module_param perm=0o444
+0xffffffffc02d5020 d _etext+0x296740 8	[elkeid]  # 内核函数指针槽
+0xffffffffc02d5038 d CREATE_FILE_HOOK 40	[elkeid]  # module_param perm=0o444
+0xffffffffc02d5048 d _etext+0x296740 8	[elkeid]  # 内核函数指针槽
+0xffffffffc02d5060 d EXECVE_HOOK 40	[elkeid]  # module_param perm=0o444
+0xffffffffc02d5070 d _etext+0x296740 8	[elkeid]  # 内核函数指针槽
+0xffffffffc02d5088 d BIND_HOOK 40	[elkeid]  # module_param perm=0o444
+0xffffffffc02d5098 d _etext+0x296740 8	[elkeid]  # 内核函数指针槽
+0xffffffffc02d50b0 d TCPCONN_HOOK 40	[elkeid]  # module_param perm=0o444
+0xffffffffc02d50c0 d _etext+0x296740 8	[elkeid]  # 内核函数指针槽
+0xffffffffc02d50d8 d CONNECT_HOOK 40	[elkeid]  # module_param perm=0o444
+0xffffffffc02d50e8 d _etext+0x296740 8	[elkeid]  # 内核函数指针槽
+0xffffffffc02d5100 d SANDBOX 40	[elkeid]  # module_param perm=0o444
+0xffffffffc02d5110 d _etext+0x296740 8	[elkeid]  # 内核函数指针槽
+0xffffffffc02d51c0 d _etext+0xbf02e0 8	[elkeid]  # 内核函数指针槽
+0xffffffffc02d51c8 d _etext+0xbe19a0 8	[elkeid]  # 内核函数指针槽
+0xffffffffc02d52f8 d _etext+0xb3a660 8	[elkeid]  # 内核函数指针槽
+0xffffffffc02d5318 d _etext+0xb3a600 8	[elkeid]  # 内核函数指针槽
+0xffffffffc02d5338 d _etext+0xb37f60 8	[elkeid]  # 内核函数指针槽
+0xffffffffc02d5358 d _etext+0xb392e0 8	[elkeid]  # 内核函数指针槽
+0xffffffffc02d5378 d _etext+0xb39160 8	[elkeid]  # 内核函数指针槽
+0xffffffffc02d5398 d _etext+0xb391c0 8	[elkeid]  # 内核函数指针槽
+0xffffffffc02d5888 d security_inode_create 8	[elkeid]  # 内核函数指针槽
+0xffffffffc02d5908 d commit_creds 8	[elkeid]  # 内核函数指针槽
+0xffffffffc02d5988 d security_inode_link 8	[elkeid]  # 内核函数指针槽
+0xffffffffc02d5a08 d security_inode_rename 8	[elkeid]  # 内核函数指针槽
+0xffffffffc02d5a88 d security_sb_mount 8	[elkeid]  # 内核函数指针槽
+0xffffffffc02d5b08 d call_usermodehelper_exec 8	[elkeid]  # 内核函数指针槽
+0xffffffffc02d5d10 d _etext+0xbb67a0 8	[elkeid]  # 内核函数指针槽
+0xffffffffc02d5d78 d _etext+0x296560 8	[elkeid]  # 内核函数指针槽
+0xffffffffc02d6078 d _etext+0xc8a3c0 8	[elkeid]  # 内核函数指针槽
+0xffffffffc02d6200 d memchr_inv+0xa0 8	[elkeid]  # 内核函数指针槽
+0xffffffffc02d6208 d ktime_get_real 8	[elkeid]  # 内核函数指针槽
+0xffffffffc02d64b8 d get_pid_task 8	[elkeid]  # 内核函数指针槽
+0xffffffffc02d64c8 d get_arg_page 8	[elkeid]  # 内核函数指针槽
+0xffffffffc02d64d0 d get_task_cred 8	[elkeid]  # 内核函数指针槽
+0xffffffffc02d64d8 d d_absolute_path 8	[elkeid]  # 内核函数指针槽
+0xffffffffc02d6538 d put_files_struct 8	[elkeid]  # 内核函数指针槽
+0xffffffffc02d6590 d find_module 8	[elkeid]  # 内核函数指针槽
+0xffffffffc02d65a0 d __module_address 8	[elkeid]  # 内核函数指针槽
+0xffffffffc02d65c8 d core_kernel_text 8	[elkeid]  # 内核函数指针槽
+0xffffffffc02d6628 d kallsyms_lookup_name 8	[elkeid]  # 内核函数指针槽
